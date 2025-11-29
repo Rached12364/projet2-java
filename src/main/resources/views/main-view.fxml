@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.MainController"
+            stylesheets="@main-view.css">
+
+    <left>
+        <VBox prefWidth="220" styleClass="sidebar">
+            <padding>
+                <Insets top="20" bottom="20" left="15" right="15"/>
+            </padding>
+
+            <Label text="🦷 Cabinet Dentaire" styleClass="logo-title"/>
+            <Separator styleClass="sidebar-separator"/>
+
+            <VBox spacing="8" styleClass="menu-section">
+                <!-- AJOUT DU BOUTON ACCUEIL -->
+                <Button text="🏠 Accueil" styleClass="menu-button" onAction="#handleHome"/>
+                <Button text="👥 Patients" styleClass="menu-button" onAction="#handlePatients"/>
+                <Button text="📅 Rendez-vous" styleClass="menu-button" onAction="#handleRendezVous"/>
+                <Button text="🏥 Traitements" styleClass="menu-button" onAction="#handleTraitements"/>
+                <Button text="📈 Rapports" styleClass="menu-button" onAction="#handleRapports"/>
+            </VBox>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="🚪 Déconnexion" styleClass="logout-button" onAction="#handleDeconnexion"/>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane fx:id="mainBorderPane" styleClass="main-content"/>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.TraitementController"
+            fitToWidth="true"
+            style="-fx-background-color: #f5f7fa;">
+
+    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f7fa;">
+
+        <Label text="🏥 Gestion des Traitements"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+        <!-- Formulaire de création -->
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+            <Label text="Nouveau Traitement" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10">
+                <!-- ✅ Remplacé "ID Patient" par "CIN du patient" -->
+                <Label text="CIN du patient:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="patientCinField" promptText="CIN (8 à 12 chiffres)" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Type d'acte:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="typeActeComboBox" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Coût (€):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="coutField" promptText="Montant du traitement" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Notes cliniques:"/>
+            <TextArea fx:id="notesCliniquesArea" promptText="Ajouter des notes..." prefRowCount="3"/>
+
+            <HBox spacing="10">
+                <Button text="➕ Créer Traitement" onAction="#creerTraitement"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="🔄 Rafraîchir" onAction="#rafraichir"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+
+        <!-- TableView des traitements -->
+        <VBox spacing="10">
+            <Label text="Liste des Traitements" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="traitementTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colPatient" text="Patient" prefWidth="180"/>
+                    <TableColumn fx:id="colType" text="Type d'acte" prefWidth="150"/>
+                    <TableColumn fx:id="colCout" text="Coût" prefWidth="100"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

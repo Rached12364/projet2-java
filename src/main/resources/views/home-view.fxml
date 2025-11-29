@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.HomeController"
+            styleClass="scroll-pane"
+            stylesheets="@home.css"
+            fitToWidth="true"
+            vbarPolicy="AS_NEEDED"
+            hbarPolicy="NEVER">
+
+    <content>
+        <VBox styleClass="home-background" spacing="50" alignment="CENTER">
+
+            <padding>
+                <Insets top="60" right="60" bottom="60" left="60"/>
+            </padding>
+
+            <!-- Titre principal en grand en haut à GAUCHE -->
+            <HBox alignment="TOP_LEFT" VBox.vgrow="NEVER">
+                <Label text="Where technology meets better dental care" styleClass="main-header-title"/>
+                <Pane HBox.hgrow="ALWAYS"/> <!-- Espace pousse le contenu à droite -->
+            </HBox>
+
+            <!-- Section Profil Docteur - Centrée et épurée -->
+            <VBox styleClass="profile-main-section" alignment="CENTER" spacing="15">
+                <!-- Photo de profil circulaire -->
+                <StackPane styleClass="profile-image-main-container">
+                    <ImageView fx:id="doctorProfile"
+                               fitWidth="120"
+                               fitHeight="120"
+                               preserveRatio="true"
+                               styleClass="profile-image-main">
+                        <image>
+                            <Image url="@1763193025056.png" />
+                        </image>
+                        <clip>
+                            <Circle radius="60" centerX="60" centerY="60"/>
+                        </clip>
+                    </ImageView>
+                    <!-- Bordure circulaire élégante -->
+                    <Circle radius="60" centerX="60" centerY="60" styleClass="profile-main-border"/>
+                </StackPane>
+
+                <!-- Nom du docteur -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Dr. Rached" styleClass="profile-main-name"/>
+                    <Label text="Chirurgien-Dentiste" styleClass="profile-main-title"/>
+                </VBox>
+            </VBox>
+
+            <!-- Section des 4 photos en cadre élégant -->
+            <VBox styleClass="gallery-section" alignment="CENTER" spacing="30">
+                <Label text="Notre Cabinet" styleClass="gallery-title"/>
+
+                <!-- Grille de 4 photos -->
+                <GridPane styleClass="gallery-grid" alignment="CENTER" VBox.vgrow="NEVER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="ALWAYS"/>
+                        <ColumnConstraints halignment="CENTER" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints valignment="CENTER" vgrow="ALWAYS"/>
+                        <RowConstraints valignment="CENTER" vgrow="ALWAYS"/>
+                    </rowConstraints>
+
+                    <!-- Ligne 1 -->
+                    <!-- Photo 1 - Appareils dentaires -->
+                    <VBox styleClass="gallery-item" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <ImageView fx:id="photo1"
+                                   fitWidth="280"
+                                   fitHeight="200"
+                                   preserveRatio="true"
+                                   styleClass="gallery-photo">
+                            <image>
+                                <Image url="@appareils-dentaire.png" />
+                            </image>
+                        </ImageView>
+                    </VBox>
+
+                    <!-- Photo 2 - Image principale -->
+                    <VBox styleClass="gallery-item" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <ImageView fx:id="photo2"
+                                   fitWidth="280"
+                                   fitHeight="200"
+                                   preserveRatio="true"
+                                   styleClass="gallery-photo">
+                            <image>
+                                <Image url="@image.png" />
+                            </image>
+                        </ImageView>
+                    </VBox>
+
+                    <!-- Ligne 2 -->
+                    <!-- Photo 3 - Soins dentaires -->
+                    <VBox styleClass="gallery-item" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <ImageView fx:id="photo3"
+                                   fitWidth="280"
+                                   fitHeight="200"
+                                   preserveRatio="true"
+                                   styleClass="gallery-photo">
+                            <image>
+                                <Image url="@photo-1588776814546-1ffcf47267a5.png" />
+                            </image>
+                        </ImageView>
+                    </VBox>
+
+                    <!-- Photo 4 - Radio dentaire -->
+                    <VBox styleClass="gallery-item" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <ImageView fx:id="photo4"
+                                   fitWidth="280"
+                                   fitHeight="200"
+                                   preserveRatio="true"
+                                   styleClass="gallery-photo">
+                            <image>
+                                <Image url="@radio-dentaire.png" />
+                            </image>
+                        </ImageView>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
