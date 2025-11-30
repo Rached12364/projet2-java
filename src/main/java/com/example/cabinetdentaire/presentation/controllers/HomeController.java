@@ -1,74 +1,76 @@
 package com.example.cabinetdentaire.presentation.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.image.ImageView;
-import javafx.scene.image.Image;
-import java.net.URL;
+import javafx.scene.control.ComboBox;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class HomeController {
 
     @FXML
-    private ImageView photo1, photo2, photo3, photo4, doctorProfile;
+    private ComboBox<String> periodSelector;
 
     @FXML
     public void initialize() {
-        System.out.println("🏠 HomeController initialisé - Version épurée");
+        System.out.println("🏠 Dashboard Controller initialisé");
 
-        // Chargement de la photo de profil
-        loadProfileImage();
+        // Initialiser les données du dashboard
+        initializeDashboardData();
 
-        // Chargement des photos de la galerie
-        loadGalleryImages();
+        // Configurer le sélecteur de période
+        initializePeriodSelector();
 
-        System.out.println("✅ Configuration de la vue d'accueil épurée terminée");
+        System.out.println("✅ Dashboard configuré avec succès");
     }
 
-    private void loadProfileImage() {
-        if (doctorProfile != null) {
-            try {
-                String profileImagePath = "/views/1763193025056.png";
-                URL imageUrl = getClass().getResource(profileImagePath);
+    private void initializeDashboardData() {
+        // Données simulées pour le dashboard
+        // Les labels sont maintenant directement dans le FXML
+        System.out.println("📊 Données du dashboard initialisées");
+    }
 
-                if (imageUrl != null) {
-                    Image profileImage = new Image(imageUrl.toString(), 120, 120, true, true);
-                    doctorProfile.setImage(profileImage);
-                    System.out.println("✅ Photo de profil circulaire chargée");
-                } else {
-                    System.err.println("❌ Photo de profil introuvable");
-                }
-            } catch (Exception e) {
-                System.err.println("💥 Erreur photo de profil : " + e.getMessage());
-            }
+    private void initializePeriodSelector() {
+        if (periodSelector != null) {
+            ObservableList<String> periods = FXCollections.observableArrayList(
+                    "7 derniers jours",
+                    "30 derniers jours",
+                    "6 derniers mois",
+                    "Cette année"
+            );
+            periodSelector.setItems(periods);
+            periodSelector.setValue("6 derniers mois");
+
+            // Écouteur pour les changements de période
+            periodSelector.valueProperty().addListener((observable, oldValue, newValue) -> {
+                System.out.println("📅 Période sélectionnée: " + newValue);
+                updateChartData(newValue);
+            });
         }
     }
 
-    private void loadGalleryImages() {
-        String[] imageFiles = {
-                "appareils-dentaire.png",
-                "image.png",
-                "photo-1588776814546-1ffcf47267a5.png",
-                "radio-dentaire.png"
-        };
+    private void updateChartData(String period) {
+        // Logique pour mettre à jour les données du graphique selon la période
+        System.out.println("🔄 Mise à jour des données pour: " + period);
+    }
 
-        ImageView[] imageViews = {photo1, photo2, photo3, photo4};
+    // Méthodes pour les actions rapides
+    @FXML
+    private void handleNewAppointment() {
+        System.out.println("📅 Nouveau rendez-vous demandé");
+    }
 
-        for (int i = 0; i < imageViews.length; i++) {
-            if (imageViews[i] != null) {
-                try {
-                    String imagePath = "/views/" + imageFiles[i];
-                    URL imageUrl = getClass().getResource(imagePath);
+    @FXML
+    private void handleNewPatient() {
+        System.out.println("👥 Nouveau patient demandé");
+    }
 
-                    if (imageUrl != null) {
-                        Image image = new Image(imageUrl.toString(), 280, 200, true, true);
-                        imageViews[i].setImage(image);
-                        System.out.println("✅ Photo galerie chargée : " + imageFiles[i]);
-                    } else {
-                        System.err.println("❌ Photo galerie introuvable : " + imageFiles[i]);
-                    }
-                } catch (Exception e) {
-                    System.err.println("💥 Erreur photo " + imageFiles[i] + " : " + e.getMessage());
-                }
-            }
-        }
+    @FXML
+    private void handleViewReports() {
+        System.out.println("📊 Voir rapports demandé");
+    }
+
+    @FXML
+    private void handleSeeAllActivities() {
+        System.out.println("📋 Voir toutes les activités");
     }
 }

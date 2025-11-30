@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.ParametresController"
+            styleClass="parametres-scroll-pane"
+            fitToWidth="true">
+
+    <VBox styleClass="parametres-container" spacing="20">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- EN-TÊTE -->
+        <VBox styleClass="parametres-header" spacing="10">
+            <Label text="⚙️ Paramètres" styleClass="parametres-title"/>
+            <Label text="Gérez les préférences et configurations de votre cabinet" styleClass="parametres-subtitle"/>
+            <Separator styleClass="parametres-separator"/>
+        </VBox>
+
+        <!-- PROFIL DOCTEUR -->
+        <VBox styleClass="parametres-section" spacing="15">
+            <Label text="👨‍⚕️ Profil Docteur" styleClass="section-title"/>
+
+            <GridPane styleClass="form-grid" hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <!-- Photo de profil -->
+                <Label text="Photo de profil:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                <HBox spacing="15" GridPane.rowIndex="0" GridPane.columnIndex="1" alignment="CENTER_LEFT">
+                    <ImageView fx:id="profileImageView" fitWidth="80" fitHeight="80" styleClass="profile-image-large"/>
+                    <VBox spacing="5">
+                        <Button text="📷 Changer la photo" styleClass="secondary-button" onAction="#handleChangePhoto"/>
+                        <Label text="PNG, JPG max. 5MB" styleClass="hint-text"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Informations personnelles -->
+                <Label text="Nom complet:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="nomField" promptText="Dr. Rachel" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-textfield"/>
+
+                <Label text="Spécialité:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="specialiteField" promptText="Chirurgien-Dentiste" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-textfield"/>
+
+                <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="emailField" promptText="dr.rachel@cabinet.com" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-textfield"/>
+
+                <Label text="Téléphone:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="telephoneField" promptText="+33 1 23 45 67 89" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="form-textfield"/>
+            </GridPane>
+        </VBox>
+
+        <!-- CABINET -->
+        <VBox styleClass="parametres-section" spacing="15">
+            <Label text="🏥 Informations du Cabinet" styleClass="section-title"/>
+
+            <GridPane styleClass="form-grid" hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <Label text="Nom du cabinet:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="cabinetNomField" promptText="Cabinet Dentaire Dr. Rachel" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-textfield"/>
+
+                <Label text="Adresse:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="adresseField" promptText="123 Avenue des Dentistes" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-textfield"/>
+
+                <Label text="Ville:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                    <TextField fx:id="villeField" promptText="Paris" styleClass="form-textfield" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="codePostalField" promptText="75000" styleClass="form-textfield" maxWidth="100"/>
+                </HBox>
+
+                <Label text="Site web:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="siteWebField" promptText="www.cabinet-rachel-dentiste.fr" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-textfield"/>
+            </GridPane>
+        </VBox>
+
+        <!-- PRÉFÉRENCES APPLICATION -->
+        <VBox styleClass="parametres-section" spacing="15">
+            <Label text="📱 Préférences Application" styleClass="section-title"/>
+
+            <VBox spacing="12">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="notificationsEmail" text="Notifications par email" styleClass="preference-checkbox" selected="true"/>
+                    <CheckBox fx:id="notificationsSMS" text="Notifications SMS" styleClass="preference-checkbox"/>
+                </HBox>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Rappels automatiques:" styleClass="preference-label" minWidth="150"/>
+                    <ComboBox fx:id="rappelComboBox" styleClass="preference-combo" prefWidth="200"/>
+                </HBox>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Thème de l'application:" styleClass="preference-label" minWidth="150"/>
+                    <ComboBox fx:id="themeComboBox" styleClass="preference-combo" prefWidth="200"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- SAUVEGARDE -->
+        <VBox styleClass="parametres-section" spacing="15">
+            <Label text="💾 Sauvegarde et Données" styleClass="section-title"/>
+
+            <VBox spacing="10">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Button text="📤 Exporter les données" styleClass="secondary-button" onAction="#handleExportData"/>
+                    <Button text="🗑️ Nettoyer le cache" styleClass="secondary-button" onAction="#handleClearCache"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- BOUTONS D'ACTION -->
+        <HBox styleClass="action-buttons" spacing="15" alignment="CENTER">
+            <Button text="❌ Annuler" styleClass="cancel-button" onAction="#handleCancel"/>
+            <Button text="💾 Enregistrer les modifications" styleClass="save-button" onAction="#handleSave"/>
+        </HBox>
+
+    </VBox>
+
+</ScrollPane>

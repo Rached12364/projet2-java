@@ -5,39 +5,48 @@
 
 <VBox spacing="20" xmlns="http://javafx.com/javafx/17.0.2"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.cabinetdentaire.presentation.controllers.RendezVousController">
+      fx:controller="com.example.cabinetdentaire.presentation.controllers.RendezVousController"
+      styleClass="content-container">
 
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label text="📅 Gestion des Rendez-vous"
-           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="📅 Gestion des Rendez-vous" styleClass="section-title"/>
 
     <!-- Formulaire -->
-    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
-        <Label text="Nouveau Rendez-vous" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <VBox spacing="15" styleClass="card">
+        <Label text="Nouveau Rendez-vous" styleClass="label-title"/>
 
         <GridPane hgap="10" vgap="10">
-            <!-- ✅ Remplacé "ID Patient" par "CIN du patient" -->
-            <Label text="CIN du patient:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="patientCinField" promptText="CIN (8 à 12 chiffres)" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150"/>
+                <ColumnConstraints prefWidth="250"/>
+            </columnConstraints>
 
-            <Label text="Date et Heure:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="dateHeureField" promptText="dd/MM/yyyy HH:mm" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="CIN du patient:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+            <TextField fx:id="patientCinField" promptText="CIN (8 à 12 chiffres)" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="text-field"/>
 
-            <Label text="Raison:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="raisonField" promptText="Raison du rendez-vous" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Date et Heure:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+            <TextField fx:id="dateHeureField" promptText="dd/MM/yyyy HH:mm" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="text-field"/>
+
+            <Label text="Raison:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+            <TextField fx:id="raisonField" promptText="Raison du rendez-vous" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="text-field"/>
+
+            <Label text="Durée (min):" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+            <TextField fx:id="dureeField" promptText="Durée en minutes" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="text-field" text="30"/>
         </GridPane>
 
-        <Button text="📅 Planifier Rendez-vous" onAction="#planifierRendezVous"
-                style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <HBox spacing="10">
+            <Button text="📅 Planifier Rendez-vous" onAction="#planifierRendezVous" styleClass="primary-button"/>
+        </HBox>
     </VBox>
 
     <!-- TableView -->
-    <VBox spacing="10">
-        <Label text="Liste des Rendez-vous" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-        <TableView fx:id="rdvTable" prefHeight="300">
+    <VBox spacing="15" styleClass="card">
+        <Label text="Liste des Rendez-vous" styleClass="label-title"/>
+
+        <TableView fx:id="rdvTable" prefHeight="300" styleClass="table-view">
             <columns>
                 <TableColumn fx:id="colPatient" text="Patient" prefWidth="200"/>
                 <TableColumn fx:id="colDate" text="Date/Heure" prefWidth="150"/>
@@ -45,8 +54,10 @@
                 <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
             </columns>
         </TableView>
-        <Button text="🔄 Actualiser" onAction="#actualiserRendezVous"
-                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+            <Button text="🔄 Actualiser" onAction="#actualiserRendezVous" styleClass="secondary-button"/>
+        </HBox>
     </VBox>
 
 </VBox>

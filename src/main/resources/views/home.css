@@ -1,384 +1,117 @@
 /* src/main/resources/com/example/cabinetdentaire/views/home.css */
 
-/* ===== VARIABLES DE COULEURS ===== */
-.root {
-    -fx-primary: #2563eb;
-    -fx-primary-dark: #1d4ed8;
-    -fx-primary-light: #3b82f6;
-    -fx-secondary: #06b6d4;
-    -fx-accent: #8b5cf6;
-    -fx-background: #f8fafc;
-    -fx-surface: #ffffff;
-    -fx-text-primary: #1e293b;
-    -fx-text-secondary: #64748b;
-    -fx-border: #e2e8f0;
-}
-
-/* ===== STYLES POUR LE SCROLLPANE ===== */
-.scroll-pane {
-    -fx-background-color: transparent;
+.dashboard-scroll-pane {
+    -fx-background: transparent;
     -fx-border-color: transparent;
-    -fx-padding: 0;
 }
 
-.scroll-pane .viewport {
-    -fx-background-color: transparent;
+.dashboard-background {
+    -fx-background-color: #0F0719;
 }
 
-.scroll-pane .scroll-bar:vertical {
-    -fx-background-color: transparent;
-}
-
-.scroll-pane .scroll-bar:vertical .thumb {
-    -fx-background-color: linear-gradient(to bottom, #2563eb, #8b5cf6);
-    -fx-background-radius: 10px;
-}
-
-.scroll-pane .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: linear-gradient(to bottom, #1d4ed8, #7c3aed);
-}
-
-/* ===== TITRE PRINCIPAL EN GRAND EN HAUT À GAUCHE ===== */
-.main-header-title {
-    -fx-font-size: 32px;
-    -fx-font-weight: 800;
-    -fx-text-fill: #1e293b;
-    -fx-alignment: center-left;
-    -fx-wrap-text: true;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.1), 8, 0, 0, 3);
-    -fx-padding: 10 0 20 0;
-    -fx-background-color: linear-gradient(to right, #2563eb, #8b5cf6);
-    -fx-background-radius: 0 25px 25px 0;
-    -fx-padding: 20 40 20 60;
-    -fx-text-fill: white;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.3), 15, 0, 0, 5);
-    -fx-translate-x: -60px; /* Déborde sur la gauche */
-    -fx-transition: all 0.4s ease;
-}
-
-.main-header-title:hover {
-    -fx-translate-x: -40px;
-    -fx-background-color: linear-gradient(to right, #1d4ed8, #7c3aed);
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.4), 20, 0, 0, 8);
-}
-
-/* Animation d'apparition pour le titre */
-@keyframes slide-in-left {
-    from {
-        -fx-opacity: 0;
-        -fx-translate-x: -80px;
-    }
-    to {
-        -fx-opacity: 1;
-        -fx-translate-x: -60px;
-    }
-}
-
-.main-header-title {
-    -fx-animation: slide-in-left 0.8s ease-out 0.1s both;
-}
-
-/* ===== ARRIÈRE-PLAN GÉNÉRAL ===== */
-.home-background {
-    -fx-background-color: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e0f2fe 100%);
-    -fx-min-height: 800px;
-}
-
-/* ===== SECTION PROFIL PRINCIPALE ===== */
-.profile-main-section {
-    -fx-alignment: center;
-    -fx-padding: 40 0 20 0;
-}
-
-.profile-image-main-container {
-    -fx-alignment: center;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 20, 0, 0, 8);
-}
-
-.profile-image-main {
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.15), 10, 0, 0, 3);
-}
-
-.profile-main-border {
-    -fx-fill: transparent;
-    -fx-stroke: linear-gradient(135deg, #2563eb, #8b5cf6, #06b6d4);
-    -fx-stroke-width: 4;
-    -fx-stroke-dash-array: 10 5;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.3), 15, 0, 0, 5);
-}
-
-/* Animation de la bordure */
-@keyframes rotate-border {
-    from {
-        -fx-rotate: 0;
-    }
-    to {
-        -fx-rotate: 360;
-    }
-}
-
-.profile-image-main-container:hover .profile-main-border {
-    -fx-animation: rotate-border 3s linear infinite;
-    -fx-stroke: linear-gradient(135deg, #8b5cf6, #06b6d4, #2563eb);
-}
-
-.profile-main-name {
-    -fx-font-size: 32px;
-    -fx-font-weight: 800;
-    -fx-text-fill: #1e293b;
-    -fx-alignment: center;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.1), 5, 0, 0, 2);
-}
-
-.profile-main-title {
-    -fx-font-size: 16px;
-    -fx-text-fill: #64748b;
-    -fx-font-weight: 600;
-    -fx-alignment: center;
-    -fx-background-color: linear-gradient(to right, #2563eb, #8b5cf6);
-    -fx-background-radius: 20px;
-    -fx-padding: 8 20;
-    -fx-text-fill: white;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 8, 0, 0, 3);
-}
-
-/* ===== SECTION GALLERIE ===== */
-.gallery-section {
-    -fx-alignment: center;
-    -fx-padding: 30 0 50 0;
-}
-
-.gallery-title {
+.dashboard-main-title {
     -fx-font-size: 28px;
-    -fx-font-weight: 700;
-    -fx-text-fill: #1e293b;
-    -fx-alignment: center;
-    -fx-padding: 0 0 30 0;
-    -fx-background-color: linear-gradient(to right, #2563eb, #8b5cf6);
-    -fx-background-radius: 15px;
-    -fx-padding: 15 40;
+    -fx-font-weight: bold;
     -fx-text-fill: white;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.3), 12, 0, 0, 4);
 }
 
-.gallery-grid {
-    -fx-hgap: 25;
-    -fx-vgap: 25;
-    -fx-padding: 20;
+.dashboard-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #B8A1D3;
 }
 
-.gallery-item {
-    -fx-background-color: white;
-    -fx-background-radius: 20px;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.15), 25, 0, 0, 10);
-    -fx-padding: 20;
-    -fx-border-radius: 20px;
-    -fx-border-color: #e2e8f0;
+.clinic-logo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C77DFF;
+    -fx-padding: 8 16;
+    -fx-background-color: rgba(199, 125, 255, 0.1);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.stat-card {
+    -fx-background-color: #2D1B47;
+    -fx-background-radius: 16;
+    -fx-border-color: #3A2A55;
     -fx-border-width: 1;
-    -fx-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    -fx-cursor: hand;
+    -fx-padding: 20;
 }
 
-.gallery-item:hover {
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.25), 35, 0, 0, 15);
-    -fx-scale-x: 1.05;
-    -fx-scale-y: 1.05;
-    -fx-border-color: #2563eb;
-    -fx-translate-y: -8;
+.patients-card {
+    -fx-border-color: #7B3BA7;
 }
 
-.gallery-photo {
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.1), 15, 0, 0, 5);
-    -fx-border-radius: 15px;
-    -fx-background-radius: 15px;
+.appointments-card {
+    -fx-border-color: #6A45D4;
 }
 
-/* Animation de flottement pour les photos */
-@keyframes float-gallery {
-    0%, 100% {
-        -fx-translate-y: 0;
-    }
-    50% {
-        -fx-translate-y: -5;
-    }
+.treatments-card {
+    -fx-border-color: #9C4DCC;
 }
 
-.gallery-item:nth-child(1) .gallery-photo {
-    -fx-animation: float-gallery 4s ease-in-out infinite;
+.pending-card {
+    -fx-border-color: #FF9671;
 }
 
-.gallery-item:nth-child(2) .gallery-photo {
-    -fx-animation: float-gallery 4s ease-in-out infinite 1s;
+.stat-number {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
 }
 
-.gallery-item:nth-child(3) .gallery-photo {
-    -fx-animation: float-gallery 4s ease-in-out infinite 2s;
+.stat-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #B8A1D3;
 }
 
-.gallery-item:nth-child(4) .gallery-photo {
-    -fx-animation: float-gallery 4s ease-in-out infinite 3s;
+.trend-up {
+    -fx-text-fill: #00C9A7;
+    -fx-font-weight: bold;
 }
 
-/* Effet de surbrillance au survol */
-.gallery-item:hover .gallery-photo {
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 20, 0, 0, 8);
+.trend-down {
+    -fx-text-fill: #FF6B6B;
+    -fx-font-weight: bold;
 }
 
-/* ===== ANIMATIONS GLOBALES ===== */
-@keyframes fade-in {
-    from {
-        -fx-opacity: 0;
-        -fx-translate-y: 30;
-    }
-    to {
-        -fx-opacity: 1;
-        -fx-translate-y: 0;
-    }
+.trend-neutral {
+    -fx-text-fill: #FF9671;
+    -fx-font-weight: bold;
 }
 
-.profile-main-section {
-    -fx-animation: fade-in 0.8s ease-out 0.3s both;
+.chart-container {
+    -fx-background-color: #2D1B47;
+    -fx-background-radius: 16;
+    -fx-border-color: #3A2A55;
+    -fx-padding: 20;
 }
 
-.gallery-section {
-    -fx-animation: fade-in 0.8s ease-out 0.5s both;
+.chart-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
 }
 
-/* Animation de pulsation pour le profil */
-@keyframes profile-pulse {
-    0%, 100% {
-        -fx-scale-x: 1;
-        -fx-scale-y: 1;
-    }
-    50% {
-        -fx-scale-x: 1.02;
-        -fx-scale-y: 1.02;
-    }
+.period-selector {
+    -fx-background-color: #2D1B47;
+    -fx-border-color: #3A2A55;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
 }
 
-.profile-image-main {
-    -fx-animation: profile-pulse 4s ease-in-out infinite;
+.quick-action-button {
+    -fx-background-color: rgba(156, 77, 204, 0.1);
+    -fx-text-fill: #C77DFF;
+    -fx-font-weight: 600;
+    -fx-padding: 10 15;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
 }
 
-/* ===== STYLES RESPONSIVES ===== */
-@media (max-width: 1024px) {
-    .main-header-title {
-        -fx-font-size: 28px;
-        -fx-padding: 18 35 18 50;
-        -fx-translate-x: -50px;
-    }
-
-    .main-header-title:hover {
-        -fx-translate-x: -35px;
-    }
-
-    .profile-main-name {
-        -fx-font-size: 28px;
-    }
-
-    .profile-image-main {
-        -fx-fit-width: 100;
-        -fx-fit-height: 100;
-    }
-
-    .gallery-photo {
-        -fx-fit-width: 240;
-        -fx-fit-height: 170;
-    }
-}
-
-@media (max-width: 768px) {
-    .home-background {
-        -fx-padding: 40 20 30 20;
-    }
-
-    .main-header-title {
-        -fx-font-size: 22px;
-        -fx-padding: 15 25 15 35;
-        -fx-translate-x: -35px;
-        -fx-background-radius: 0 20px 20px 0;
-    }
-
-    .main-header-title:hover {
-        -fx-translate-x: -25px;
-    }
-
-    .profile-main-section {
-        -fx-padding: 20 0;
-    }
-
-    .profile-main-name {
-        -fx-font-size: 24px;
-    }
-
-    .profile-main-title {
-        -fx-font-size: 14px;
-    }
-
-    .profile-image-main {
-        -fx-fit-width: 80;
-        -fx-fit-height: 80;
-    }
-
-    .gallery-title {
-        -fx-font-size: 22px;
-    }
-
-    .gallery-grid {
-        -fx-hgap: 15;
-        -fx-vgap: 15;
-    }
-
-    .gallery-item {
-        -fx-padding: 15;
-    }
-
-    .gallery-photo {
-        -fx-fit-width: 200;
-        -fx-fit-height: 140;
-    }
-}
-
-@media (max-width: 480px) {
-    .main-header-title {
-        -fx-font-size: 18px;
-        -fx-padding: 12 20 12 25;
-        -fx-translate-x: -25px;
-        -fx-background-radius: 0 15px 15px 0;
-    }
-
-    .main-header-title:hover {
-        -fx-translate-x: -15px;
-    }
-
-    .profile-main-name {
-        -fx-font-size: 20px;
-    }
-
-    .profile-main-title {
-        -fx-font-size: 12px;
-    }
-
-    .profile-image-main {
-        -fx-fit-width: 70;
-        -fx-fit-height: 70;
-    }
-
-    .gallery-title {
-        -fx-font-size: 20px;
-    }
-
-    .gallery-grid {
-        -fx-hgap: 10;
-        -fx-vgap: 10;
-    }
-
-    .gallery-item {
-        -fx-padding: 12;
-    }
-
-    .gallery-photo {
-        -fx-fit-width: 160;
-        -fx-fit-height: 120;
-    }
+.recent-activities {
+    -fx-background-color: #2D1B47;
+    -fx-background-radius: 16;
+    -fx-border-color: #3A2A55;
+    -fx-padding: 20;
 }

@@ -2,25 +2,22 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.text.*?>
 <?import javafx.scene.control.ScrollPane?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.cabinetdentaire.presentation.controllers.PatientController"
             fitToWidth="true"
+            styleClass="dashboard-scroll-pane"
             stylesheets="@main-view.css">
 
-    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f7fa;">
+    <VBox spacing="20" styleClass="content-container">
 
-        <!-- PROFIL MÉDECIN -->
-
-
-        <Label text="👥 Gestion des Patients" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="👥 Gestion des Patients" styleClass="section-title"/>
 
         <!-- Formulaire d'ajout -->
-        <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
-            <Label text="Nouveau Patient" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <VBox spacing="15" styleClass="card">
+            <Label text="Nouveau Patient" styleClass="label-title"/>
 
             <GridPane hgap="15" vgap="10">
                 <columnConstraints>
@@ -30,70 +27,67 @@
                     <ColumnConstraints prefWidth="200"/>
                 </columnConstraints>
 
-                <Label text="CIN:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCin" promptText="CIN (8 à 12 chiffres)" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="CIN:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+                <TextField fx:id="txtCin" promptText="CIN (8 à 12 chiffres)" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="text-field"/>
 
-                <Label text="Nom:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNom" promptText="Nom" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Nom:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+                <TextField fx:id="txtNom" promptText="Nom" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="text-field"/>
 
-                <Label text="Prénom:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-                <TextField fx:id="txtPrenom" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="Prénom:" GridPane.rowIndex="1" GridPane.columnIndex="2" styleClass="label-subtitle"/>
+                <TextField fx:id="txtPrenom" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="3" styleClass="text-field"/>
 
-                <Label text="Téléphone:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTelephone" promptText="Téléphone" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Téléphone:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+                <TextField fx:id="txtTelephone" promptText="Téléphone" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="text-field"/>
 
-                <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
-                <TextField fx:id="txtEmail" promptText="Email" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="2" styleClass="label-subtitle"/>
+                <TextField fx:id="txtEmail" promptText="Email" GridPane.rowIndex="2" GridPane.columnIndex="3" styleClass="text-field"/>
 
-                <Label text="Date de naissance:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="dateNaissance" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Date de naissance:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+                <DatePicker fx:id="dateNaissance" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="date-picker"/>
             </GridPane>
 
             <VBox spacing="5">
-                <Label text="Adresse:"/>
-                <TextArea fx:id="txtAdresse" promptText="Adresse complète" prefRowCount="2"/>
+                <Label text="Adresse:" styleClass="label-subtitle"/>
+                <TextArea fx:id="txtAdresse" promptText="Adresse complète" prefRowCount="2" styleClass="text-field"/>
             </VBox>
 
             <HBox spacing="15">
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
-                    <Label text="Allergies:"/>
-                    <TextArea fx:id="txtAllergies" promptText="Allergies connues" prefRowCount="2"/>
+                    <Label text="Allergies:" styleClass="label-subtitle"/>
+                    <TextArea fx:id="txtAllergies" promptText="Allergies connues" prefRowCount="2" styleClass="text-field"/>
                 </VBox>
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
-                    <Label text="Antécédents:"/>
-                    <TextArea fx:id="txtAntecedents" promptText="Antécédents médicaux" prefRowCount="2"/>
+                    <Label text="Antécédents:" styleClass="label-subtitle"/>
+                    <TextArea fx:id="txtAntecedents" promptText="Antécédents médicaux" prefRowCount="2" styleClass="text-field"/>
                 </VBox>
             </HBox>
 
-            <Button text="➕ AJOUTER PATIENT" onAction="#handleAjouterPatient"
-                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+            <Button text="➕ AJOUTER PATIENT" onAction="#handleAjouterPatient" styleClass="success-button"/>
         </VBox>
 
         <!-- Recherche -->
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <TextField fx:id="txtRecherche" promptText="Rechercher un patient..." HBox.hgrow="ALWAYS"/>
-            <Button text="🔍 Rechercher" onAction="#handleRechercherPatient"
-                    style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+            <TextField fx:id="txtRecherche" promptText="Rechercher un patient..." HBox.hgrow="ALWAYS" styleClass="text-field"/>
+            <Button text="🔍 Rechercher" onAction="#handleRechercherPatient" styleClass="primary-button"/>
         </HBox>
 
         <!-- Liste des patients -->
-        <VBox spacing="10">
-            <Label text="Liste des Patients" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <VBox spacing="10" styleClass="card">
+            <Label text="Liste des Patients" styleClass="label-title"/>
 
-            <TableView fx:id="patientsTable" style="-fx-background-color: white;">
+            <TableView fx:id="patientsTable" styleClass="table-view">
                 <columns>
                     <TableColumn text="CIN" fx:id="colCin" prefWidth="120"/>
                     <TableColumn text="Nom" fx:id="colNom" prefWidth="150"/>
                     <TableColumn text="Prénom" fx:id="colPrenom" prefWidth="150"/>
                     <TableColumn text="Téléphone" fx:id="colTelephone" prefWidth="150"/>
+                    <TableColumn text="Email" fx:id="colEmail" prefWidth="200"/>
                 </columns>
             </TableView>
 
             <HBox spacing="10">
-                <Button text="🔄 Actualiser" onAction="#handleRechercherPatient"
-                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
-                <Button text="🗑️ Supprimer" onAction="#handleSupprimerPatient"
-                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="🔄 Actualiser" onAction="#handleRechercherPatient" styleClass="secondary-button"/>
+                <Button text="🗑️ Supprimer" onAction="#handleSupprimerPatient" styleClass="error-button"/>
             </HBox>
         </VBox>
 

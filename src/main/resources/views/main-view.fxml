@@ -2,8 +2,11 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.Circle?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -19,17 +22,56 @@
             <Label text="🦷 Cabinet Dentaire" styleClass="logo-title"/>
             <Separator styleClass="sidebar-separator"/>
 
-            <VBox spacing="8" styleClass="menu-section">
-                <!-- AJOUT DU BOUTON ACCUEIL -->
-                <Button text="🏠 Accueil" styleClass="menu-button" onAction="#handleHome"/>
-                <Button text="👥 Patients" styleClass="menu-button" onAction="#handlePatients"/>
-                <Button text="📅 Rendez-vous" styleClass="menu-button" onAction="#handleRendezVous"/>
-                <Button text="🏥 Traitements" styleClass="menu-button" onAction="#handleTraitements"/>
-                <Button text="📈 Rapports" styleClass="menu-button" onAction="#handleRapports"/>
-            </VBox>
+            <!-- MENU DÉROULANT -->
+            <ScrollPane styleClass="menu-scroll-pane" fitToWidth="true">
+                <VBox spacing="8" styleClass="menu-section">
+                    <Button text="🏠 Accueil" styleClass="menu-button" onAction="#handleHome"/>
+                    <Button text="👥 Patients" styleClass="menu-button" onAction="#handlePatients"/>
+                    <Button text="📅 Rendez-vous" styleClass="menu-button" onAction="#handleRendezVous"/>
+                    <Button text="🏥 Traitements" styleClass="menu-button" onAction="#handleTraitements"/>
+                    <Button text="📈 Rapports" styleClass="menu-button" onAction="#handleRapports"/>
+
+                    <!-- Boutons supplémentaires pour démontrer le scroll -->
+                    <Button text="💊 Médicaments" styleClass="menu-button" onAction="#handleMedicaments"/>
+                    <Button text="💰 Facturation" styleClass="menu-button" onAction="#handleFacturation"/>
+                    <Button text="⚙️ Paramètres" styleClass="menu-button" onAction="#handleParametres"/>
+                    <Button text="📊 Statistiques" styleClass="menu-button" onAction="#handleStatistiques"/>
+                    <Button text="🔔 Notifications" styleClass="menu-button" onAction="#handleNotifications"/>
+                </VBox>
+            </ScrollPane>
 
             <Pane VBox.vgrow="ALWAYS"/>
-            <Button text="🚪 Déconnexion" styleClass="logout-button" onAction="#handleDeconnexion"/>
+
+            <!-- SECTION PROFIL EN BAS (FIXE) -->
+            <VBox styleClass="profile-sidebar-section" alignment="CENTER" spacing="10">
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- Photo de profil circulaire -->
+                <StackPane styleClass="profile-sidebar-container">
+                    <!-- Cercle pour le clip -->
+                    <Circle radius="25" centerX="25" centerY="25" styleClass="profile-clip-circle"/>
+
+                    <!-- Image de profil -->
+                    <ImageView fx:id="profileMenuImage"
+                               fitWidth="50"
+                               fitHeight="50"
+                               preserveRatio="true"
+                               pickOnBounds="true"
+                               styleClass="profile-image-sidebar"/>
+
+                    <!-- Bordure circulaire -->
+                    <Circle radius="25" centerX="25" centerY="25" styleClass="profile-sidebar-border"/>
+                </StackPane>
+
+                <!-- Informations du docteur -->
+                <VBox alignment="CENTER" spacing="2" styleClass="profile-info">
+                    <Label text="Dr. Rachel" styleClass="profile-name"/>
+                    <Label text="Chirurgien-Dentiste" styleClass="profile-title"/>
+                </VBox>
+
+                <!-- Bouton Déconnexion -->
+                <Button text="🚪 Déconnexion" styleClass="logout-sidebar-button" onAction="#handleDeconnexion"/>
+            </VBox>
         </VBox>
     </left>
 

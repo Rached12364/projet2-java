@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.MedicamentController"
+            styleClass="medicament-container">
+
+    <top>
+        <VBox styleClass="medicament-header" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="💊 Gestion des Médicaments" styleClass="medicament-title"/>
+                <Button text="➕ Nouveau Médicament" styleClass="primary-button" onAction="#handleNouveauMedicament"/>
+            </HBox>
+
+            <Label text="Gérez votre inventaire de médicaments et prescriptions" styleClass="medicament-subtitle"/>
+            <Separator styleClass="medicament-separator"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- BARRE DE RECHERCHE ET FILTRES -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher un médicament..." styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="categorieFilter" promptText="Toutes catégories" styleClass="filter-combo"/>
+                <ComboBox fx:id="statutFilter" promptText="Tous statuts" styleClass="filter-combo"/>
+                <Button text="🔍 Rechercher" styleClass="secondary-button" onAction="#handleRecherche"/>
+                <Button text="🔄 Actualiser" styleClass="secondary-button" onAction="#handleActualiser"/>
+            </HBox>
+
+            <!-- TABLEAU DES MÉDICAMENTS -->
+            <VBox styleClass="table-section" spacing="10">
+                <Label text="📋 Liste des Médicaments" styleClass="section-title"/>
+
+                <TableView fx:id="medicamentsTable" styleClass="medicament-table">
+                    <columns>
+                        <TableColumn fx:id="nomCol" text="Nom" prefWidth="150"/>
+                        <TableColumn fx:id="categorieCol" text="Catégorie" prefWidth="120"/>
+                        <TableColumn fx:id="stockCol" text="Stock" prefWidth="80"/>
+                        <TableColumn fx:id="seuilCol" text="Seuil Min" prefWidth="80"/>
+                        <TableColumn fx:id="prixCol" text="Prix" prefWidth="80"/>
+                        <TableColumn fx:id="statutCol" text="Statut" prefWidth="100"/>
+                        <TableColumn fx:id="actionsCol" text="Actions" prefWidth="150"/>
+                    </columns>
+                </TableView>
+
+                <!-- PAGINATION -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Page:" styleClass="pagination-label"/>
+                    <Button fx:id="prevPageBtn" text="◀ Précédent" styleClass="pagination-button" onAction="#handlePagePrecedente"/>
+                    <Label fx:id="pageInfoLabel" text="1/1" styleClass="pagination-info"/>
+                    <Button fx:id="nextPageBtn" text="Suivant ▶" styleClass="pagination-button" onAction="#handlePageSuivante"/>
+                </HBox>
+            </VBox>
+
+            <!-- STATISTIQUES RAPIDES -->
+            <HBox spacing="20" styleClass="stats-container">
+                <VBox styleClass="stat-card" spacing="5">
+                    <Label text="📦 Total Médicaments" styleClass="stat-title"/>
+                    <Label fx:id="totalMedicamentsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="stat-card warning" spacing="5">
+                    <Label text="⚠️ Stock Faible" styleClass="stat-title"/>
+                    <Label fx:id="stockFaibleLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="stat-card danger" spacing="5">
+                    <Label text="🚨 Rupture Stock" styleClass="stat-title"/>
+                    <Label fx:id="ruptureStockLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="stat-card success" spacing="5">
+                    <Label text="✅ Stock Optimal" styleClass="stat-title"/>
+                    <Label fx:id="stockOptimalLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
