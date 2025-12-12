@@ -1,4 +1,4 @@
-package com.example.cabinetdentaire.rapport;
+package rapport;
 
 public class RapportException extends RuntimeException {
     public RapportException(String message) { super(message); }

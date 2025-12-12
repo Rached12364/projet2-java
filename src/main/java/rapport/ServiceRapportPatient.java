@@ -1,6 +1,6 @@
 // src/main/java/com/example/cabinetdentaire/rapport/ServiceRapportPatient.java
 
-package com.example.cabinetdentaire.rapport;
+package rapport;
 
 import com.example.cabinetdentaire.database.PatientDAO;
 import com.example.cabinetdentaire.models.Patient;

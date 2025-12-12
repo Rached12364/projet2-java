@@ -1,0 +1,235 @@
+/* Chat Styles - Thème Cabinet Dentaire - VIOLET PROFESSIONNEL */
+
+.chat-container {
+    -fx-background-color: #2D1B69;
+}
+
+/* Header */
+.chat-header {
+    -fx-padding: 15 20;
+    -fx-background-color: #3A2A6D;
+    -fx-background-radius: 10;
+}
+
+.back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.chat-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.chat-subtitle {
+    -fx-text-fill: #CBD5E0;
+    -fx-font-size: 12px;
+}
+
+.online-status {
+    -fx-text-fill: #51CF66;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.header-button {
+    -fx-background-color: #5D4B8E;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-font-size: 16px;
+}
+
+.header-separator {
+    -fx-background-color: #5D4B8E;
+    -fx-padding: 5 0;
+}
+
+/* Recipient Bar */
+.recipient-bar {
+    -fx-padding: 10 20;
+    -fx-background-color: #352A55;
+}
+
+.recipient-label {
+    -fx-text-fill: #E2E8F0;
+    -fx-font-weight: bold;
+}
+
+.recipient-combo {
+    -fx-background-color: #4A3A7D;
+    -fx-text-fill: white;
+    -fx-border-color: #5D4B8E;
+    -fx-border-radius: 5;
+}
+
+.chat-action-button {
+    -fx-background-color: #5D4B8E;
+    -fx-text-fill: #E2E8F0;
+    -fx-padding: 5 15;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+}
+
+/* Messages Area */
+.chat-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.chat-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.chat-messages-container {
+    -fx-padding: 20;
+    -fx-background-color: transparent;
+}
+
+/* Message Bubbles */
+.message-bubble-sent {
+    -fx-background-color: #8B5FBF;
+    -fx-background-radius: 15 15 5 15;
+    -fx-padding: 10 15;
+    -fx-max-width: 400;
+}
+
+.message-bubble-received {
+    -fx-background-color: #3A2A6D;
+    -fx-background-radius: 15 15 15 5;
+    -fx-padding: 10 15;
+    -fx-max-width: 400;
+}
+
+.message-text {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+}
+
+.message-time {
+    -fx-text-fill: #CBD5E0;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+
+.message-sender {
+    -fx-text-fill: #A0AEC0;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Input Area */
+.input-container {
+    -fx-padding: 15 20;
+    -fx-background-color: #352A55;
+    -fx-background-radius: 10;
+}
+
+.input-separator {
+    -fx-background-color: #5D4B8E;
+}
+
+.input-button {
+    -fx-background-color: #5D4B8E;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+}
+
+.input-hint {
+    -fx-text-fill: #718096;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+
+.message-input {
+    -fx-background-color: #4A3A7D;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-border-color: #5D4B8E;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+    -fx-control-inner-background: #4A3A7D;
+}
+
+.message-input .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.message-input .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.message-input .scroll-pane .content {
+    -fx-background-color: transparent;
+}
+
+.send-button {
+    -fx-background-color: #8B5FBF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 15 30;
+    -fx-background-radius: 10;
+    -fx-font-size: 14px;
+}
+
+.tip-label {
+    -fx-text-fill: #FFA94D;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+.security-label {
+    -fx-text-fill: #51CF66;
+    -fx-font-size: 11px;
+}
+
+/* Hover Effects */
+.header-button:hover, .input-button:hover {
+    -fx-background-color: #6A5B8E;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.send-button:hover {
+    -fx-background-color: #9F7AEA;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.chat-action-button:hover {
+    -fx-background-color: #6A5B8E;
+}
+
+/* Scrollbar */
+.chat-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.chat-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #5D4B8E;
+    -fx-background-radius: 5;
+}
+
+.chat-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: #352A55;
+    -fx-background-radius: 5;
+}
+
+/* Date Separator */
+.date-separator {
+    -fx-text-fill: #718096;
+    -fx-font-size: 12px;
+    -fx-padding: 10 0;
+    -fx-alignment: center;
+    -fx-background-color: #352A55;
+    -fx-background-radius: 10;
+    -fx-padding: 5 15;
+}

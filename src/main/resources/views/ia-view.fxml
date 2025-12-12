@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+<?import javafx.collections.FXCollections?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.AIController"
+            prefWidth="1300" prefHeight="850"
+            style="-fx-background-color: #f8fafc;">
+
+    <!-- EN-TÊTE -->
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #1e3a8a, #3b82f6); -fx-padding: 15;">
+            <!-- Titre principal -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <ImageView fitWidth="45" fitHeight="45">
+                    <Image url="@/images/dental-ai.png" />
+                </ImageView>
+                <VBox spacing="2">
+                    <Label text="🤖 Cabinet Dentaire - Intelligence Artificielle"
+                           style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+                    <Label text="Analyse avancée des radiographies dentaires avec IA gratuite"
+                           style="-fx-text-fill: #dbeafe; -fx-font-size: 13px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="apiStatusLabel" text="API: 🔴 Non connectée"
+                       style="-fx-text-fill: #ef4444; -fx-font-weight: bold; -fx-font-size: 14px;
+                              -fx-background-color: rgba(255,255,255,0.1); -fx-padding: 5 10; -fx-background-radius: 20;"/>
+            </HBox>
+
+            <!-- Barre de configuration IA -->
+            <HBox spacing="15" style="-fx-padding: 15 0 0 0;" alignment="CENTER_LEFT">
+
+                <!-- Sélection du service -->
+                <VBox spacing="5">
+                    <Label text="Service IA:" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="apiComboBox" prefWidth="220" style="-fx-background-color: white;"/>
+                </VBox>
+
+                <!-- Sélection du modèle (visible seulement pour service gratuit) -->
+                <VBox spacing="5" fx:id="freeModelSection">
+                    <Label text="Modèle IA:" fx:id="freeModelLabel"
+                           style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="freeModelComboBox" prefWidth="220" style="-fx-background-color: white;"/>
+                </VBox>
+
+                <!-- Champ clé API (visible seulement pour services payants) -->
+                <VBox spacing="5" fx:id="apiKeySection" visible="false">
+                    <Label text="Clé API:" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="apiKeyField" prefWidth="300"
+                               promptText="Entrez votre clé API..." style="-fx-background-color: white;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Boutons d'action -->
+                <Button text="🔗 Tester connexion" onAction="#handleTestAPI"
+                        style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                <Button text="⚙️ Paramètres" onAction="#handleSettings"
+                        style="-fx-background-color: #6366f1; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                <Button text="🆘 Aide" onAction="#handleHelp"
+                        style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-background-radius: 5; -fx-padding: 8 15;"/>
+
+                <!-- Mode simulation -->
+                <CheckBox fx:id="simulationCheckBox" text="Mode simulation"
+                          style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENU PRINCIPAL AVEC SCROLL -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: transparent;">
+
+            <SplitPane dividerPositions="0.42"
+                       style="-fx-background-color: transparent;"
+                       minHeight="750">
+
+                <!-- PANEL GAUCHE : UPLOAD ET PARAMÈTRES -->
+                <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0;">
+
+                    <!-- Section Upload -->
+                    <VBox spacing="12">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="📤" style="-fx-font-size: 20px;"/>
+                            <Label text="1. Importer une radiographie"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+
+                        <Button fx:id="uploadButton" text="📁 Parcourir les fichiers..."
+                                onAction="#handleUploadImage"
+                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 14px;
+                                       -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 8;
+                                       -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.3), 5, 0, 0, 2);"/>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0;">
+                            <Label text="📄 Fichier:" style="-fx-text-fill: #64748b; -fx-font-weight: bold;"/>
+                            <Label fx:id="fileNameLabel" text="Aucun fichier sélectionné"
+                                   style="-fx-text-fill: #475569; -fx-font-style: italic;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Aperçu image -->
+                    <VBox spacing="12">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="🖼️" style="-fx-font-size: 20px;"/>
+                            <Label text="Aperçu de la radiographie"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+
+                        <StackPane style="-fx-border-color: #cbd5e1; -fx-border-width: 2; -fx-border-radius: 10;
+                                        -fx-background-color: #f8fafc; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);"
+                                   minHeight="280">
+                            <ImageView fx:id="imageView" fitHeight="280" preserveRatio="true" visible="false"
+                                       style="-fx-border-radius: 8;"/>
+                            <VBox alignment="CENTER" spacing="10" visible="true">
+                                <Label text="📷" style="-fx-font-size: 48px; -fx-text-fill: #cbd5e1;"/>
+                                <Label text="Aperçu de la radiographie"
+                                       style="-fx-text-fill: #94a3b8; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Sélectionnez une image pour voir l'aperçu"
+                                       style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+                            </VBox>
+                        </StackPane>
+
+                        <!-- Contrôles image -->
+                        <HBox spacing="8" alignment="CENTER" style="-fx-padding: 10 0;">
+                            <Button text="🔄 Rotation" onAction="#handleRotateImage"
+                                    style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            <Button text="🔍 Zoom +" onAction="#handleZoomIn"
+                                    style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            <Button text="🔍 Zoom -" onAction="#handleZoomOut"
+                                    style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            <Button text="🔄 Réinitialiser" onAction="#handleResetView"
+                                    style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Informations patient -->
+                    <VBox spacing="12">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="👤" style="-fx-font-size: 20px;"/>
+                            <Label text="2. Informations patient (optionnel)"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        </HBox>
+
+                        <GridPane hgap="12" vgap="12" style="-fx-padding: 10;">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="120"/>
+                                <ColumnConstraints prefWidth="250"/>
+                            </columnConstraints>
+
+                            <Label text="ID Patient:" style="-fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="patientIdField" promptText="PT-001"
+                                       style="-fx-background-radius: 5; -fx-border-color: #cbd5e1;" GridPane.columnIndex="1"/>
+
+                            <Label text="Type radiographie:" style="-fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <ComboBox fx:id="xrayTypeCombo" promptText="Sélectionnez un type"
+                                      style="-fx-background-radius: 5;" GridPane.columnIndex="1"/>
+
+                            <Label text="Notes cliniques:" style="-fx-text-fill: #475569; -fx-font-weight: bold;"
+                                   GridPane.rowIndex="2"/>
+                            <TextArea fx:id="descriptionTextArea"
+                                      promptText="Symptômes, antécédents, traitements en cours..."
+                                      wrapText="true" prefRowCount="3"
+                                      style="-fx-background-radius: 5; -fx-border-color: #cbd5e1; -fx-font-size: 13px;"
+                                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Statistiques rapides -->
+                    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #f1f5f9; -fx-border-radius: 8;">
+                        <Label text="📊 Statistiques rapides"
+                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                        <HBox spacing="20">
+                            <VBox spacing="3">
+                                <Label text="Cache:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <Label text="0 analyses" style="-fx-text-fill: #1e293b; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox spacing="3">
+                                <Label text="Temps moyen:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <Label text="-- secondes" style="-fx-text-fill: #1e293b; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox spacing="3">
+                                <Label text="Modèle actif:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                <Label fx:id="modelLabel" text="Claude 3 Haiku"
+                                       style="-fx-text-fill: #1e293b; -fx-font-weight: bold;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Bouton Analyse principal -->
+                    <VBox spacing="10">
+                        <Button fx:id="analyzeButton" text="🔬 LANCER L'ANALYSE IA GRATUITE"
+                                onAction="#handleAnalyze"
+                                style="-fx-background-color: linear-gradient(to right, #10b981, #059669);
+                                       -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;
+                                       -fx-padding: 16; -fx-background-radius: 10;
+                                       -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.4), 8, 0, 0, 3);"
+                                disable="true"/>
+
+                        <Label fx:id="statusLabel" text="🟡 Sélectionnez une radiographie"
+                               style="-fx-text-fill: #64748b; -fx-font-weight: bold; -fx-font-size: 14px;
+                                      -fx-alignment: CENTER;"/>
+
+                        <ProgressIndicator fx:id="progressIndicator" visible="false"
+                                           style="-fx-progress-color: #3b82f6;" prefWidth="40" prefHeight="40"/>
+                    </VBox>
+                </VBox>
+
+                <!-- PANEL DROIT : RÉSULTATS ET ANALYSE -->
+                <VBox spacing="15" style="-fx-padding: 25; -fx-background-color: #f8fafc;">
+
+                    <!-- En-tête résultats -->
+                    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 0 0 10 0;">
+                        <VBox>
+                            <Label text="📋 Résultats de l'analyse IA"
+                                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                            <Label text="Rapport détaillé généré par l'intelligence artificielle"
+                                   style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Service:" style="-fx-text-fill: #64748b;"/>
+                            <Label text="🆓 OpenRouter Gratuit"
+                                   style="-fx-text-fill: #059669; -fx-font-weight: bold;
+                                          -fx-background-color: #dcfce7; -fx-padding: 3 10; -fx-background-radius: 20;"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Onglets de résultats -->
+                    <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: transparent; -fx-border-color: #e2e8f0;">
+
+                        <!-- Onglet 1: Rapport complet -->
+                        <Tab text="📄 Rapport complet">
+                            <ScrollPane fitToWidth="true" fitToHeight="true"
+                                        style="-fx-background-color: transparent;">
+                                <VBox spacing="10" style="-fx-padding: 5;">
+                                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 10 0;">
+                                        <Label text="🤖 Analyse détaillée générée par l'IA"
+                                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="📋 Copier le rapport"
+                                                style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                        <Button text="💾 Sauvegarder"
+                                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                    </HBox>
+
+                                    <TextArea fx:id="aiResultTextArea"
+                                              editable="false" wrapText="true"
+                                              style="-fx-font-family: 'Segoe UI', 'Arial', sans-serif;
+                                                     -fx-font-size: 13.5px; -fx-background-color: white;
+                                                     -fx-border-color: #e2e8f0; -fx-padding: 15;"
+                                              VBox.vgrow="ALWAYS"/>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+
+                        <!-- Onglet 2: Diagnostic -->
+                        <Tab text="⚕️ Diagnostic">
+                            <ScrollPane fitToWidth="true" fitToHeight="true">
+                                <VBox spacing="20" style="-fx-padding: 20;">
+                                    <!-- Indicateurs de santé -->
+                                    <HBox spacing="20">
+                                        <VBox spacing="8" style="-fx-padding: 20; -fx-background-color: white;
+                                                                -fx-border-radius: 10; -fx-border-color: #e2e8f0;
+                                                                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);">
+                                            <Label text="Niveau d'urgence"
+                                                   style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #475569;"/>
+                                            <Label text="Niveau 2/5"
+                                                   style="-fx-font-size: 32px; -fx-text-fill: #f59e0b; -fx-font-weight: bold;"/>
+                                            <ProgressBar progress="0.4" prefWidth="200"
+                                                         style="-fx-accent: #f59e0b; -fx-background-color: #fef3c7;"/>
+                                            <Label text="Urgence modérée"
+                                                   style="-fx-text-fill: #92400e; -fx-font-size: 12px;"/>
+                                        </VBox>
+
+                                        <VBox spacing="8" style="-fx-padding: 20; -fx-background-color: white;
+                                                                -fx-border-radius: 10; -fx-border-color: #e2e8f0;
+                                                                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);">
+                                            <Label text="Score de santé"
+                                                   style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #475569;"/>
+                                            <Label text="78/100"
+                                                   style="-fx-font-size: 32px; -fx-text-fill: #10b981; -fx-font-weight: bold;"/>
+                                            <ProgressBar progress="0.78" prefWidth="200"
+                                                         style="-fx-accent: #10b981; -fx-background-color: #d1fae5;"/>
+                                            <Label text="État satisfaisant"
+                                                   style="-fx-text-fill: #065f46; -fx-font-size: 12px;"/>
+                                        </VBox>
+                                    </HBox>
+
+                                    <!-- Pathologies détectées -->
+                                    <VBox spacing="10">
+                                        <Label text="🔍 Pathologies détectées"
+                                               style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #1e293b;"/>
+                                        <VBox spacing="8" style="-fx-background-color: white; -fx-border-color: #e2e8f0;
+                                                               -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 15px;">
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="•" style="-fx-text-fill: #dc2626; -fx-font-size: 16px;"/>
+                                                <Label text="Caries dentaires" style="-fx-text-fill: #374151; -fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Niveau 1" style="-fx-text-fill: #dc2626; -fx-font-size: 12px;"/>
+                                            </HBox>
+
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="•" style="-fx-text-fill: #ea580c; -fx-font-size: 16px;"/>
+                                                <Label text="Parodontite débutante" style="-fx-text-fill: #374151; -fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Niveau 2" style="-fx-text-fill: #ea580c; -fx-font-size: 12px;"/>
+                                            </HBox>
+
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="•" style="-fx-text-fill: #d97706; -fx-font-size: 16px;"/>
+                                                <Label text="Granulome apical" style="-fx-text-fill: #374151; -fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Niveau 2" style="-fx-text-fill: #d97706; -fx-font-size: 12px;"/>
+                                            </HBox>
+
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="•" style="-fx-text-fill: #ca8a04; -fx-font-size: 16px;"/>
+                                                <Label text="Lésion osseuse légère" style="-fx-text-fill: #374151; -fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Niveau 3" style="-fx-text-fill: #ca8a04; -fx-font-size: 12px;"/>
+                                            </HBox>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Actions de diagnostic -->
+                                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                                        <Button text="📊 Générer PDF de diagnostic"
+                                                style="-fx-background-color: #f59e0b; -fx-text-fill: white;
+                                                       -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                                        <Button text="💾 Sauvegarder diagnostic"
+                                                style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                                                       -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                                    </HBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+
+                        <!-- Onglet 3: Recommandations -->
+                        <Tab text="💡 Recommandations">
+                            <ScrollPane fitToWidth="true" fitToHeight="true">
+                                <VBox spacing="20" style="-fx-padding: 20;">
+                                    <!-- Traitements recommandés -->
+                                    <VBox spacing="10">
+                                        <Label text="🩺 Traitements recommandés"
+                                               style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #1e293b;"/>
+                                        <VBox spacing="8" style="-fx-background-color: white; -fx-border-color: #e2e8f0;
+                                                               -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 15px;">
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="1." style="-fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                                                <Label text="Détartrage complet" style="-fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Priorité: Haute" style="-fx-text-fill: #ef4444; -fx-font-size: 12px;"/>
+                                            </HBox>
+
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="2." style="-fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                                                <Label text="Soin conservateur molaire 36" style="-fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Priorité: Moyenne" style="-fx-text-fill: #f59e0b; -fx-font-size: 12px;"/>
+                                            </HBox>
+
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="3." style="-fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                                                <Label text="Surveillance prémolaire 24" style="-fx-font-weight: bold;"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label text="Priorité: Basse" style="-fx-text-fill: #10b981; -fx-font-size: 12px;"/>
+                                            </HBox>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Conseils patient -->
+                                    <VBox spacing="10">
+                                        <Label text="👤 Conseils pour le patient"
+                                               style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #1e293b;"/>
+                                        <TextArea editable="false" wrapText="true" prefRowCount="5"
+                                                  text="• Brossage minutieux 2 fois par jour
+• Utilisation du fil dentaire quotidien
+• Réduction des sucres entre les repas
+• Consultation annuelle systématique
+• Hydratation régulière tout au long de la journée"
+                                                  style="-fx-background-color: white; -fx-border-color: #e2e8f0;
+                                                         -fx-font-size: 13px;"/>
+                                    </VBox>
+
+                                    <!-- Plan de traitement -->
+                                    <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #e0f2fe;
+                                                              -fx-border-radius: 10; -fx-border-color: #bae6fd;">
+                                        <Label text="📅 Plan de traitement proposé"
+                                               style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #0369a1;"/>
+                                        <TextArea editable="false" wrapText="true" prefRowCount="8"
+                                                  text="SEMAINE 1-2:
+• Détartrage et polissage
+• Éducation à l'hygiène bucco-dentaire
+• Prescription de dentifrice fluoré
+
+SEMAINE 3-4:
+• Soin conservateur molaire 36
+• Application de vernis fluoré
+
+MOIS 3:
+• Contrôle radiographique
+• Évaluation de la cicatrisation
+
+MOIS 6:
+• Contrôle clinique complet
+• Nettoyage de maintenance"
+                                                  style="-fx-background-color: white; -fx-font-family: 'Consolas', monospace;
+                                                         -fx-font-size: 12px;"/>
+                                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                                            <Button text="📋 Copier le plan"
+                                                    style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                            <Button text="🖨️ Imprimer"
+                                                    style="-fx-background-color: #475569; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                                        </HBox>
+                                    </VBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+
+                        <!-- Onglet 4: Historique -->
+                        <Tab text="📈 Historique">
+                            <ScrollPane fitToWidth="true" fitToHeight="true">
+                                <VBox spacing="15" style="-fx-padding: 20;">
+                                    <Label text="📊 Historique des analyses"
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                    <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #e2e8f0;
+                                                             -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 15px;">
+                                        <HBox spacing="20" alignment="CENTER_LEFT">
+                                            <VBox spacing="3">
+                                                <Label text="Aujourd'hui, 14:30" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                                <Label text="Patient PT-045 • Panoramique" style="-fx-font-weight: bold;"/>
+                                            </VBox>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Button text="Voir" style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                                                                      -fx-padding: 5 15; -fx-font-size: 12px;"/>
+                                        </HBox>
+
+                                        <Separator style="-fx-background-color: #e2e8f0;"/>
+
+                                        <HBox spacing="20" alignment="CENTER_LEFT">
+                                            <VBox spacing="3">
+                                                <Label text="Hier, 10:15" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                                <Label text="Patient PT-028 • Périapical" style="-fx-font-weight: bold;"/>
+                                            </VBox>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Button text="Voir" style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                                                                      -fx-padding: 5 15; -fx-font-size: 12px;"/>
+                                        </HBox>
+
+                                        <Separator style="-fx-background-color: #e2e8f0;"/>
+
+                                        <HBox spacing="20" alignment="CENTER_LEFT">
+                                            <VBox spacing="3">
+                                                <Label text="05/12/2024, 16:45" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                                <Label text="Patient PT-017 • Bite-wing" style="-fx-font-weight: bold;"/>
+                                            </VBox>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Button text="Voir" style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                                                                      -fx-padding: 5 15; -fx-font-size: 12px;"/>
+                                        </HBox>
+                                    </VBox>
+
+                                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                                        <Button text="🔄 Actualiser"
+                                                style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                        <Button text="🗑️ Effacer l'historique"
+                                                style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                    </HBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+
+                    </TabPane>
+
+                    <!-- Actions rapides -->
+                    <HBox spacing="15" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                        <Button text="📄 Générer rapport PDF"
+                                style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="📤 Exporter résultats"
+                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="🔄 Nouvelle analyse"
+                                style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="🗑️ Effacer tout" onAction="#handleClear"
+                                style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
+                                       -fx-background-radius: 5;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="🆓 Service gratuit OpenRouter"
+                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <!-- Barre d'information -->
+                    <HBox spacing="15" alignment="CENTER" style="-fx-padding: 15; -fx-background-color: #f1f5f9;
+                                                                 -fx-border-radius: 8; -fx-border-color: #e2e8f0;">
+                        <VBox spacing="3">
+                            <Label text="⏱️ Temps d'analyse moyen:" style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+                            <Label text="-- secondes" style="-fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Separator orientation="VERTICAL" style="-fx-padding: 0 10;"/>
+                        <VBox spacing="3">
+                            <Label text="📊 Analyses effectuées:" style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+                            <Label text="0" style="-fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Separator orientation="VERTICAL" style="-fx-padding: 0 10;"/>
+                        <VBox spacing="3">
+                            <Label text="🤖 Modèle actif:" style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+                            <Label fx:id="currentModelLabel" text="Claude 3 Haiku"
+                                   style="-fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="📈 Voir statistiques"
+                                style="-fx-background-color: transparent; -fx-text-fill: #3b82f6; -fx-font-size: 12px;"/>
+                    </HBox>
+                </VBox>
+            </SplitPane>
+        </ScrollPane>
+    </center>
+
+    <!-- PIED DE PAGE -->
+    <bottom>
+        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 12; -fx-background-color: #1e293b;">
+            <Label text="© 2024 Cabinet Dentaire Pro - Analyse IA Dentaire v2.0"
+                   style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="🤖 IA: OpenRouter API (Gratuit)"
+                   style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;"/>
+            <Label text="|" style="-fx-text-fill: #475569;"/>
+            <Label text="📊 Modèles: Claude 3 Haiku, GPT-4o Mini, DeepSeek"
+                   style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;"/>
+            <Label text="|" style="-fx-text-fill: #475569;"/>
+            <Label text="⚕️ Analyse informatique - Consultation dentaire requise"
+                   style="-fx-text-fill: #fbbf24; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,5 +1,5 @@
 // src/main/java/com/example/cabinetdentaire/rapport/GenerateurRapport.java
-package com.example.cabinetdentaire.rapport;
+package rapport;
 
 import java.util.List;
 import java.util.function.Predicate;

@@ -2,9 +2,9 @@
 
 package com.example.cabinetdentaire.presentation.controllers;
 
-import com.example.cabinetdentaire.rapport.ServiceRapportFinancier;
-import com.example.cabinetdentaire.rapport.ServiceRapportMedical; // ✅ IMPORT AJOUTÉ
-import com.example.cabinetdentaire.rapport.ServiceRapportPatient;
+import rapport.ServiceRapportFinancier;
+import rapport.ServiceRapportMedical; // ✅ IMPORT AJOUTÉ
+import rapport.ServiceRapportPatient;
 import javafx.fxml.FXML;
 import javafx.scene.chart.*;
 import javafx.scene.control.Label;

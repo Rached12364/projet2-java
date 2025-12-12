@@ -1,0 +1,399 @@
+/* Notification View Styles - Dark Violet Theme */
+
+.notification-container {
+    -fx-background-color: #2D1B69;
+    -fx-padding: 25;
+}
+
+/* Header */
+.notification-header-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.mark-all-read-button {
+    -fx-background-color: #8B5FBF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.delete-all-button {
+    -fx-background-color: #C44569;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+/* Filters */
+.filter-button {
+    -fx-background-color: #3A2A6D;
+    -fx-text-fill: #E2E8F0;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-border-color: #5D4B8E;
+    -fx-border-radius: 6;
+    -fx-border-width: 2;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.filter-button.active {
+    -fx-background-color: #8B5FBF;
+    -fx-text-fill: white;
+    -fx-border-color: #9F7AEA;
+}
+
+.filter-button:hover {
+    -fx-background-color: #4A3A7D;
+}
+
+/* Statistics */
+.stat-number {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.stat-number.unread {
+    -fx-text-fill: #FFA94D;
+}
+
+.stat-number.urgent {
+    -fx-text-fill: #FF6B6B;
+}
+
+.stat-label {
+    -fx-text-fill: #CBD5E0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Separator */
+.section-separator {
+    -fx-background-color: #5D4B8E;
+    -fx-padding: 2 0 2 0;
+}
+
+/* Notifications List */
+.notifications-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5;
+}
+
+.notifications-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.notifications-list {
+    -fx-padding: 10;
+}
+
+/* Notification Item */
+.notification-item {
+    -fx-background-color: #3A2A6D;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-border-color: #5D4B8E;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);
+}
+
+.notification-item.unread {
+    -fx-border-color: #8B5FBF;
+    -fx-border-width: 3;
+    -fx-background-color: #4A3A7D;
+}
+
+.notification-item.urgent {
+    -fx-border-color: #FF6B6B;
+    -fx-border-width: 3;
+    -fx-background-color: #5A2A3A;
+}
+
+.notification-item.reminder {
+    -fx-border-color: #FFA94D;
+    -fx-background-color: #5A4A2A;
+}
+
+.notification-item.message {
+    -fx-border-color: #4FC3F7;
+    -fx-background-color: #2A4A5A;
+}
+
+.notification-item.system {
+    -fx-border-color: #9F7AEA;
+    -fx-background-color: #4A3A7D;
+}
+
+.notification-item.read {
+    -fx-opacity: 0.7;
+    -fx-background-color: #352A55;
+}
+
+/* Notification Header */
+.notification-header {
+    -fx-spacing: 15;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.notification-icon {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-alignment: center;
+    -fx-background-radius: 16;
+}
+
+.notification-icon.urgent {
+    -fx-background-color: #FF6B6B;
+}
+
+.notification-icon.reminder {
+    -fx-background-color: #FFA94D;
+}
+
+.notification-icon.message {
+    -fx-background-color: #4FC3F7;
+}
+
+.notification-icon.system {
+    -fx-background-color: #9F7AEA;
+}
+
+.notification-type-emoji {
+    -fx-font-size: 16px;
+}
+
+.notification-content {
+    -fx-spacing: 8;
+    -fx-pref-width: 500;
+}
+
+.notification-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.notification-message {
+    -fx-text-fill: #E2E8F0;
+    -fx-font-size: 16px;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 4px;
+}
+
+.notification-time {
+    -fx-text-fill: #A0AEC0;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* Notification Actions */
+.notification-actions {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 15 0 0 0;
+}
+
+.action-button {
+    -fx-background-color: #5D4B8E;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.action-button.confirm {
+    -fx-background-color: #51CF66;
+    -fx-text-fill: #1A202C;
+}
+
+.action-button.postpone {
+    -fx-background-color: #FFA94D;
+    -fx-text-fill: #1A202C;
+}
+
+.action-button.view {
+    -fx-background-color: #4FC3F7;
+    -fx-text-fill: #1A202C;
+}
+
+.action-button.reply {
+    -fx-background-color: #8B5FBF;
+    -fx-text-fill: white;
+}
+
+.action-button.mark-read {
+    -fx-background-color: #718096;
+    -fx-text-fill: white;
+}
+
+/* Footer */
+.notification-footer {
+    -fx-padding: 20 0 0 0;
+    -fx-border-color: #5D4B8E;
+    -fx-border-width: 2 0 0 0;
+}
+
+.refresh-button {
+    -fx-background-color: #8B5FBF;
+    -fx-text-fill: white;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.settings-button {
+    -fx-background-color: #5D4B8E;
+    -fx-text-fill: #E2E8F0;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.last-update-label {
+    -fx-text-fill: #A0AEC0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Hover Effects */
+.filter-button:hover {
+    -fx-background-color: #6A5B8E;
+}
+
+.action-button:hover {
+    -fx-opacity: 0.9;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.notification-item:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 15, 0, 0, 3);
+    -fx-background-color: #4A3A7D;
+}
+
+.mark-all-read-button:hover, .delete-all-button:hover, .refresh-button:hover {
+    -fx-opacity: 0.9;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Focus effects */
+.button:focused {
+    -fx-border-color: #9F7AEA;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+/* Améliorations de lisibilité */
+
+/* Meilleur contraste pour le texte */
+.notification-title {
+    -fx-text-fill: #FFFFFF !important;
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold !important;
+    -fx-wrap-text: true;
+}
+
+.notification-message {
+    -fx-fill: #E0E0E0 !important;
+    -fx-font-size: 14px !important;
+    -fx-line-spacing: 6px;
+}
+
+/* Espacement amélioré */
+.notification-item {
+    -fx-padding: 16px !important;
+    -fx-spacing: 12px;
+}
+
+/* Bordures plus visibles */
+.notification-item.unread {
+    -fx-border-color: #8B5FBF !important;
+    -fx-border-width: 3px !important;
+}
+
+.notification-item.urgent {
+    -fx-border-color: #FF6B6B !important;
+    -fx-border-width: 3px !important;
+}
+
+/* Couleurs de type améliorées */
+.type-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.type-urgent {
+    -fx-text-fill: #FF6B6B;
+}
+
+.type-reminder {
+    -fx-text-fill: #FFA94D;
+}
+
+.type-message {
+    -fx-text-fill: #4FC3F7;
+}
+
+.type-system {
+    -fx-text-fill: #9F7AEA;
+}
+
+/* Boutons plus lisibles */
+.action-button {
+    -fx-padding: 8px 16px !important;
+    -fx-font-size: 13px !important;
+    -fx-font-weight: bold !important;
+}
+
+/* Scrollbar personnalisée */
+.notifications-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.notifications-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #5D4B8E;
+    -fx-background-radius: 5px;
+}
+
+.notifications-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: #3A2A6D;
+    -fx-background-radius: 5px;
+}
+
+/* État vide amélioré */
+.empty-state {
+    -fx-alignment: center;
+    -fx-padding: 60px 0;
+}
+
+.empty-icon {
+    -fx-font-size: 48px;
+    -fx-text-fill: #8B5FBF;
+}
+
+.empty-title {
+    -fx-text-fill: #A0AEC0;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 15 0 5 0;
+}
+
+.empty-subtitle {
+    -fx-text-fill: #718096;
+    -fx-font-size: 14px;
+}

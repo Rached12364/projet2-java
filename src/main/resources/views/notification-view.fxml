@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Line?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.cabinetdentaire.controllers.NotificationController"
+      styleClass="notification-container"
+      stylesheets="@notification.css"
+      spacing="20"
+      prefWidth="800" prefHeight="600">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="🔔 Notifications" styleClass="notification-header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Marquer tout comme lu" styleClass="mark-all-read-button" onAction="#handleMarkAllAsRead"/>
+            <Button text="Supprimer tout" styleClass="delete-all-button" onAction="#handleDeleteAll"/>
+        </HBox>
+    </HBox>
+
+    <!-- FILTRES ET STATISTIQUES -->
+    <HBox spacing="25" alignment="CENTER_LEFT">
+        <!-- Filtres -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="filterAllButton" text="Tous" styleClass="filter-button active" onAction="#handleFilterAll"/>
+            <Button fx:id="filterUnreadButton" text="Non lus" styleClass="filter-button" onAction="#handleFilterUnread"/>
+            <Button fx:id="filterUrgentButton" text="Urgent" styleClass="filter-button" onAction="#handleFilterUrgent"/>
+            <Button fx:id="filterRemindersButton" text="Rappels" styleClass="filter-button" onAction="#handleFilterReminders"/>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Statistiques -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <VBox spacing="3" alignment="CENTER_RIGHT">
+                <Label fx:id="totalNotificationsLabel" text="7" styleClass="stat-number"/>
+                <Label text="Total" styleClass="stat-label"/>
+            </VBox>
+            <VBox spacing="3" alignment="CENTER_RIGHT">
+                <Label fx:id="unreadNotificationsLabel" text="5" styleClass="stat-number unread"/>
+                <Label text="Non lus" styleClass="stat-label"/>
+            </VBox>
+            <VBox spacing="3" alignment="CENTER_RIGHT">
+                <Label fx:id="urgentNotificationsLabel" text="2" styleClass="stat-number urgent"/>
+                <Label text="Urgent" styleClass="stat-label"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- SÉPARATEUR -->
+    <Separator styleClass="section-separator"/>
+
+    <!-- LISTE DES NOTIFICATIONS -->
+    <ScrollPane styleClass="notifications-scroll-pane" fitToWidth="true" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+        <VBox fx:id="notificationsList" styleClass="notifications-list" spacing="15">
+            <!-- Les notifications seront ajoutées dynamiquement ici -->
+        </VBox>
+    </ScrollPane>
+
+    <!-- FOOTER -->
+    <HBox alignment="CENTER" spacing="20" styleClass="notification-footer">
+        <Button text="🔄 Actualiser" styleClass="refresh-button" onAction="#handleRefresh"/>
+        <Label fx:id="lastUpdateLabel" text="Dernière mise à jour: --:--" styleClass="last-update-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="⚙️ Paramètres" styleClass="settings-button" onAction="#handleNotificationSettings"/>
+    </HBox>
+
+</VBox>

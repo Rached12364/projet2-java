@@ -2,16 +2,17 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.ScrollPane?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.cabinetdentaire.presentation.controllers.PatientController"
             fitToWidth="true"
-            styleClass="dashboard-scroll-pane"
-            stylesheets="@main-view.css">
+            styleClass="dashboard-scroll-pane">
 
     <VBox spacing="20" styleClass="content-container">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
 
         <Label text="👥 Gestion des Patients" styleClass="section-title"/>
 
@@ -21,10 +22,10 @@
 
             <GridPane hgap="15" vgap="10">
                 <columnConstraints>
-                    <ColumnConstraints prefWidth="150"/>
-                    <ColumnConstraints prefWidth="200"/>
-                    <ColumnConstraints prefWidth="150"/>
-                    <ColumnConstraints prefWidth="200"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
                 </columnConstraints>
 
                 <Label text="CIN:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="label-subtitle"/>
@@ -48,17 +49,17 @@
 
             <VBox spacing="5">
                 <Label text="Adresse:" styleClass="label-subtitle"/>
-                <TextArea fx:id="txtAdresse" promptText="Adresse complète" prefRowCount="2" styleClass="text-field"/>
+                <TextArea fx:id="txtAdresse" promptText="Adresse complète" prefHeight="60" styleClass="text-field"/>
             </VBox>
 
             <HBox spacing="15">
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
                     <Label text="Allergies:" styleClass="label-subtitle"/>
-                    <TextArea fx:id="txtAllergies" promptText="Allergies connues" prefRowCount="2" styleClass="text-field"/>
+                    <TextArea fx:id="txtAllergies" promptText="Allergies connues" prefHeight="60" styleClass="text-field"/>
                 </VBox>
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
                     <Label text="Antécédents:" styleClass="label-subtitle"/>
-                    <TextArea fx:id="txtAntecedents" promptText="Antécédents médicaux" prefRowCount="2" styleClass="text-field"/>
+                    <TextArea fx:id="txtAntecedents" promptText="Antécédents médicaux" prefHeight="60" styleClass="text-field"/>
                 </VBox>
             </HBox>
 
@@ -67,7 +68,7 @@
 
         <!-- Recherche -->
         <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
-            <TextField fx:id="txtRecherche" promptText="Rechercher un patient..." HBox.hgrow="ALWAYS" styleClass="text-field"/>
+            <TextField fx:id="txtRecherche" promptText="Rechercher un patient (nom ou prénom)..." HBox.hgrow="ALWAYS" styleClass="text-field"/>
             <Button text="🔍 Rechercher" onAction="#handleRechercherPatient" styleClass="primary-button"/>
         </HBox>
 
@@ -75,17 +76,17 @@
         <VBox spacing="10" styleClass="card">
             <Label text="Liste des Patients" styleClass="label-title"/>
 
-            <TableView fx:id="patientsTable" styleClass="table-view">
+            <TableView fx:id="patientsTable" styleClass="table-view" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn text="CIN" fx:id="colCin" prefWidth="120"/>
-                    <TableColumn text="Nom" fx:id="colNom" prefWidth="150"/>
-                    <TableColumn text="Prénom" fx:id="colPrenom" prefWidth="150"/>
-                    <TableColumn text="Téléphone" fx:id="colTelephone" prefWidth="150"/>
-                    <TableColumn text="Email" fx:id="colEmail" prefWidth="200"/>
+                    <TableColumn fx:id="colCin" text="CIN" prefWidth="120"/>
+                    <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+                    <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="150"/>
+                    <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="150"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
                 </columns>
             </TableView>
 
-            <HBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_RIGHT">
                 <Button text="🔄 Actualiser" onAction="#handleRechercherPatient" styleClass="secondary-button"/>
                 <Button text="🗑️ Supprimer" onAction="#handleSupprimerPatient" styleClass="error-button"/>
             </HBox>

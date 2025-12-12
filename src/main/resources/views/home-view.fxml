@@ -1,280 +1,330 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.chart.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
 
-<ScrollPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.cabinetdentaire.presentation.controllers.HomeController"
-            styleClass="dashboard-scroll-pane"
+<?import javafx.scene.Group?>
+<BorderPane fx:controller="com.example.cabinetdentaire.presentation.controllers.HomeController"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:id="dashboardPane"
             stylesheets="@home.css"
-            fitToWidth="true"
-            vbarPolicy="AS_NEEDED"
-            hbarPolicy="NEVER">
+            styleClass="dashboard-container">
 
-    <content>
-        <VBox styleClass="dashboard-background" spacing="25" alignment="TOP_CENTER">
-
-            <padding>
-                <Insets top="30" right="30" bottom="30" left="30"/>
-            </padding>
-
-            <!-- En-tête du Dashboard -->
-            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="dashboard-header">
-                <VBox alignment="CENTER_LEFT" spacing="5">
-                    <Label text="Tableau de Bord Dentaire" styleClass="dashboard-main-title"/>
-                    <Label text="Bienvenue dans votre système de gestion dentaire" styleClass="dashboard-subtitle"/>
+    <top>
+        <HBox styleClass="dashboard-header" spacing="20" alignment="CENTER">
+            <HBox styleClass="header-left" spacing="15" alignment="CENTER_LEFT">
+                <StackPane styleClass="logo-container">
+                    <Circle radius="25" styleClass="logo-circle"/>
+                    <Text styleClass="logo-text" text="D" />
+                </StackPane>
+                <VBox spacing="2" alignment="CENTER_LEFT">
+                    <Text styleClass="header-title" text="Dental Care Pro" />
+                    <Text styleClass="header-subtitle" text="Tableau de Bord Dentaire" />
                 </VBox>
-                <Pane HBox.hgrow="ALWAYS"/>
-                <Label text="🦷 Cabinet Dentaire" styleClass="clinic-logo"/>
             </HBox>
 
-            <!-- Cartes de Statistiques -->
-            <GridPane styleClass="stats-grid" hgap="20" vgap="20">
-                <columnConstraints>
-                    <ColumnConstraints percentWidth="25"/>
-                    <ColumnConstraints percentWidth="25"/>
-                    <ColumnConstraints percentWidth="25"/>
-                    <ColumnConstraints percentWidth="25"/>
-                </columnConstraints>
+            <Region HBox.hgrow="ALWAYS"/>
 
-                <!-- Carte 1: Patients du Mois - Violet -->
-                <VBox styleClass="stat-card patients-card" GridPane.columnIndex="0">
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-                        <StackPane styleClass="stat-icon-container">
-                            <Circle radius="25" fill="rgba(123, 59, 167, 0.2)"/>
-                            <Label text="👥" styleClass="stat-emoji"/>
+            <HBox styleClass="header-right" spacing="15" alignment="CENTER">
+                <Button styleClass="icon-btn" fx:id="notificationBtn">
+                    <graphic>
+                        <Text text="🔔" style="-fx-font-size: 18px;"/>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="user-btn" text="Dr. Rached">
+                    <graphic>
+                        <Circle radius="20" styleClass="user-avatar"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane" vbarPolicy="AS_NEEDED">
+            <VBox spacing="20" styleClass="main-content">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <HBox spacing="20" styleClass="top-section">
+                    <VBox styleClass="model3d-container" spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Text styleClass="section-title" text="Modèle 3D Dentaire" />
+                            <Label fx:id="viewModeLabel" text="Vue: Bouche Complète" styleClass="view-mode-label"/>
+                            <Label fx:id="renderModeLabel" text="Mode: Réel" styleClass="render-mode-label"/>
+                        </HBox>
+
+                        <StackPane styleClass="model3d-view" fx:id="model3dPane">
+                            <WebView fx:id="model3dWebView" prefWidth="500" prefHeight="350"/>
                         </StackPane>
-                        <VBox spacing="2">
-                            <Label text="156" styleClass="stat-number"/>
-                            <Label text="Patients Ce Mois" styleClass="stat-label"/>
+
+                        <GridPane styleClass="advanced-controls-grid" hgap="10" vgap="10">
+                            <Label text="Rotation:" styleClass="control-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <HBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Button styleClass="control-btn-small" text="Auto" onAction="#toggleAutoRotation" fx:id="autoRotateBtn"/>
+                                <Button styleClass="control-btn-small" text="Arrêter" onAction="#stopRotation" fx:id="stopRotationBtn"/>
+                                <Button styleClass="control-btn-small" text="Reset" onAction="#resetView" fx:id="resetRotationBtn"/>
+                            </HBox>
+
+                            <Label text="Zoom:" styleClass="control-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                <Button styleClass="icon-btn-small" onAction="#zoomOut" text="−"/>
+                                <Slider fx:id="zoomSlider" min="30" max="200" value="100" showTickMarks="true" showTickLabels="false" majorTickUnit="50" minorTickCount="4" styleClass="zoom-control-slider"/>
+                                <Button styleClass="icon-btn-small" onAction="#zoomIn" text="+"/>
+                                <Label fx:id="zoomValueLabel" text="100%" styleClass="value-label"/>
+                            </HBox>
+
+                            <Label text="Vue:" styleClass="control-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <HBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                <ToggleButton text="Complète" styleClass="view-toggle-btn" fx:id="fullViewBtn" selected="true" onAction="#setFullView"/>
+                                <ToggleButton text="Supérieure" styleClass="view-toggle-btn" fx:id="upperViewBtn" onAction="#setUpperView"/>
+                                <ToggleButton text="Inférieure" styleClass="view-toggle-btn" fx:id="lowerViewBtn" onAction="#setLowerView"/>
+                                <ToggleButton text="Explosée" styleClass="view-toggle-btn" fx:id="explodedViewBtn" onAction="#setExplodedView"/>
+                            </HBox>
+
+                            <Label text="Affichage:" styleClass="control-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                <ToggleButton fx:id="wireframeToggle" text="Fil de Fer" styleClass="toggle-btn-small" onAction="#toggleWireframe"/>
+                                <Label text="Opacité:" styleClass="sub-control-label"/>
+                                <Slider fx:id="opacitySlider" min="10" max="100" value="80" showTickMarks="false" styleClass="small-slider"/>
+                                <Label fx:id="opacityValueLabel" text="80%" styleClass="value-label"/>
+                            </HBox>
+
+                            <Label text="Couleur:" styleClass="control-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <HBox spacing="5" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                <Button styleClass="color-btn" fx:id="colorBtnBlue" onAction="#setColorBlue">
+                                    <graphic>
+                                        <Circle radius="8" fill="#2196F3"/>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="color-btn" fx:id="colorBtnGreen" onAction="#setColorGreen">
+                                    <graphic>
+                                        <Circle radius="8" fill="#00C853"/>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="color-btn" fx:id="colorBtnPink" onAction="#setColorPink">
+                                    <graphic>
+                                        <Circle radius="8" fill="#FF4081"/>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="color-btn" fx:id="colorBtnPurple" onAction="#setColorPurple">
+                                    <graphic>
+                                        <Circle radius="8" fill="#8A2BE2"/>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="color-btn" fx:id="colorBtnOrange" onAction="#setColorOrange">
+                                    <graphic>
+                                        <Circle radius="8" fill="#FF9800"/>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="color-btn" fx:id="colorBtnCyan" onAction="#setColorCyan">
+                                    <graphic>
+                                        <Circle radius="8" fill="#00BCD4"/>
+                                    </graphic>
+                                </Button>
+                            </HBox>
+                        </GridPane>
+
+                        <HBox spacing="15" alignment="CENTER">
+                            <GridPane styleClass="model-stats-grid" hgap="10" vgap="5">
+                                <Label text="Triangles:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="triangleCountLabel" text="15,600" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Vertices:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="vertexCountLabel" text="23,400" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="FPS:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="fpsLabel" text="60" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                <Label text="Mémoire:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <Label fx:id="memoryLabel" text="128 MB" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                            </GridPane>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button styleClass="action-btn-secondary" text="Capture 📸" onAction="#takeScreenshot" fx:id="screenshotBtn"/>
+                                <Button styleClass="action-btn-secondary" text="Plein Écran ⛶" onAction="#toggleFullscreen" fx:id="fullscreenBtn"/>
+                                <Button styleClass="action-btn-secondary" text="Réinitialiser 🔄" onAction="#resetAll" fx:id="resetAllBtn"/>
+                            </HBox>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="15" styleClass="right-side-container">
+                        <VBox styleClass="cube3d-window" spacing="10">
+                            <Text styleClass="section-title" text="Cube 3D Tournant" />
+
+                            <StackPane styleClass="cube3d-view-container">
+                                <Rectangle width="250" height="180" styleClass="cube3d-window-bg"/>
+                                <StackPane styleClass="cube3d-main-container" fx:id="cube3dContainer">
+                                    <Group fx:id="cubeGroup">
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-back" fx:id="cubeBack"/>
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-front" fx:id="cubeFront"/>
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-left" fx:id="cubeLeft"/>
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-right" fx:id="cubeRight"/>
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-top" fx:id="cubeTop"/>
+                                        <Rectangle width="60" height="60" styleClass="cube-face cube-bottom" fx:id="cubeBottom"/>
+                                    </Group>
+                                </StackPane>
+                            </StackPane>
+
+                            <HBox spacing="10" alignment="CENTER" styleClass="cube-controls">
+                                <Button styleClass="cube-control-btn" text="▶️" onAction="#toggleCubeRotation" fx:id="cubeToggleBtn"/>
+                                <Button styleClass="cube-control-btn" text="🔄" onAction="#resetCube" fx:id="cubeResetBtn"/>
+                                <Button styleClass="cube-control-btn" text="🎨" onAction="#changeCubeColor" fx:id="cubeColorBtn"/>
+                                <Button styleClass="cube-control-btn" text="🌐" onAction="#toggleRotationAxis" fx:id="axisToggleBtn"/>
+                            </HBox>
+
+                            <GridPane styleClass="cube-info-grid" hgap="10" vgap="5">
+                                <Label text="Rotation:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="cubeRotationLabel" text="3D Active (XYZ)" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Couleur:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="cubeColorLabel" text="Violet" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="FPS:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="cubeFpsLabel" text="60" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                <Label text="Mode:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <Label fx:id="cubeModeLabel" text="3D Multi-Axes" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                            </GridPane>
                         </VBox>
-                    </HBox>
-                    <HBox spacing="5" alignment="CENTER_LEFT" styleClass="stat-trend">
-                        <Label text="↑ 12%" styleClass="trend-up"/>
-                        <Label text="vs mois dernier" styleClass="trend-label"/>
-                    </HBox>
-                </VBox>
 
-                <!-- Carte 2: Rendez-vous - Violet/Bleu -->
-                <VBox styleClass="stat-card appointments-card" GridPane.columnIndex="1">
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-                        <StackPane styleClass="stat-icon-container">
-                            <Circle radius="25" fill="rgba(106, 69, 212, 0.2)"/>
-                            <Label text="📅" styleClass="stat-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="48" styleClass="stat-number"/>
-                            <Label text="Rendez-vous" styleClass="stat-label"/>
-                        </VBox>
-                    </HBox>
-                    <HBox spacing="5" alignment="CENTER_LEFT" styleClass="stat-trend">
-                        <Label text="↑ 8%" styleClass="trend-up"/>
-                        <Label text="cette semaine" styleClass="trend-label"/>
-                    </HBox>
-                </VBox>
+                        <GridPane styleClass="stats-grid" hgap="15" vgap="15">
+                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="0" spacing="5">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Circle radius="20" styleClass="stat-icon patients-icon"/>
+                                    <VBox spacing="2">
+                                        <Text styleClass="stat-value" text="156" fx:id="statValue1"/>
+                                        <Text styleClass="stat-label" text="Consultations Totales" />
+                                    </VBox>
+                                </HBox>
+                                <Text styleClass="stat-trend positive" text="↑ 13% ce mois" />
+                            </VBox>
 
-                <!-- Carte 3: Traitements - Violet Accent -->
-                <VBox styleClass="stat-card treatments-card" GridPane.columnIndex="2">
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-                        <StackPane styleClass="stat-icon-container">
-                            <Circle radius="25" fill="rgba(156, 77, 204, 0.2)"/>
-                            <Label text="🦷" styleClass="stat-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="23" styleClass="stat-number"/>
-                            <Label text="Traitements Actifs" styleClass="stat-label"/>
-                        </VBox>
-                    </HBox>
-                    <HBox spacing="5" alignment="CENTER_LEFT" styleClass="stat-trend">
-                        <Label text="→ Stable" styleClass="trend-neutral"/>
-                        <Label text="en cours" styleClass="trend-label"/>
-                    </HBox>
-                </VBox>
+                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="5">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Circle radius="20" styleClass="stat-icon treatments-icon"/>
+                                    <VBox spacing="2">
+                                        <Text styleClass="stat-value" text="48" fx:id="statValue2"/>
+                                        <Text styleClass="stat-label" text="Traitements" />
+                                    </VBox>
+                                </HBox>
+                                <Text styleClass="stat-trend positive" text="↑ 8% ce mois" />
+                            </VBox>
 
-                <!-- Carte 4: En Attente - Orange Saumon -->
-                <VBox styleClass="stat-card pending-card" GridPane.columnIndex="3">
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-                        <StackPane styleClass="stat-icon-container">
-                            <Circle radius="25" fill="rgba(255, 150, 113, 0.2)"/>
-                            <Label text="⏳" styleClass="stat-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="12" styleClass="stat-number"/>
-                            <Label text="En Attente" styleClass="stat-label"/>
-                        </VBox>
-                    </HBox>
-                    <HBox spacing="5" alignment="CENTER_LEFT" styleClass="stat-trend">
-                        <Label text="↓ 3%" styleClass="trend-down"/>
-                        <Label text="à traiter" styleClass="trend-label"/>
-                    </HBox>
-                </VBox>
-            </GridPane>
+                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="5">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Circle radius="20" styleClass="stat-icon active-patients-icon"/>
+                                    <VBox spacing="2">
+                                        <Text styleClass="stat-value" text="23" fx:id="statValue3"/>
+                                        <Text styleClass="stat-label" text="Patients Actifs" />
+                                    </VBox>
+                                </HBox>
+                                <Text styleClass="stat-trend positive" text="↑ 5% ce mois" />
+                            </VBox>
 
-            <!-- Graphiques et Métriques -->
-            <HBox spacing="20" alignment="CENTER">
-                <!-- Graphique des tendances -->
-                <VBox styleClass="chart-container" HBox.hgrow="ALWAYS" spacing="15">
-                    <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Label text="Tendance des Rendez-vous" styleClass="chart-title"/>
-                        <Pane HBox.hgrow="ALWAYS"/>
-                        <ComboBox fx:id="periodSelector" styleClass="period-selector" promptText="6 derniers mois"/>
-                    </HBox>
+                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="5">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Circle radius="20" styleClass="stat-icon reminders-icon"/>
+                                    <VBox spacing="2">
+                                        <Text styleClass="stat-value" text="12" fx:id="statValue4"/>
+                                        <Text styleClass="stat-label" text="Rappels" />
+                                    </VBox>
+                                </HBox>
+                                <Text styleClass="stat-trend warning" text="1 à planifier" />
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                </HBox>
 
-                    <!-- Graphique de ligne simulé -->
-                    <StackPane styleClass="line-chart-placeholder">
-                        <Rectangle arcWidth="10" arcHeight="10" styleClass="chart-background"/>
-                        <VBox alignment="CENTER" spacing="10">
-                            <Label text="📊 Graphique des Rendez-vous" styleClass="chart-placeholder-text"/>
-                            <Label text="Évolution sur les 6 derniers mois" styleClass="chart-subtitle"/>
-                            <!-- Points simulés pour le graphique avec couleurs violet -->
-                            <HBox alignment="BOTTOM_CENTER" spacing="30" styleClass="simulated-chart">
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="40" arcWidth="5" arcHeight="5" fill="#9C4DCC"/>
-                                    <Label text="Jan" styleClass="chart-axis-label"/>
+                <HBox spacing="20" styleClass="bottom-section">
+                    <VBox styleClass="chart-container" spacing="10">
+                        <Text styleClass="section-title" text="Tendance des Consultations" />
+                        <LineChart fx:id="consultationChart" styleClass="trend-chart" prefHeight="250">
+                            <xAxis>
+                                <CategoryAxis label="Mois" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Nombre" />
+                            </yAxis>
+                        </LineChart>
+                    </VBox>
+
+                    <VBox styleClass="notifications-container" spacing="10">
+                        <Text styleClass="section-title" text="Notifications Récentes" />
+                        <VBox styleClass="notifications-list" spacing="8">
+                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" styleClass="notification-indicator new"/>
+                                <VBox spacing="2">
+                                    <Text styleClass="notification-title" text="Paiement Reçu ✓" />
+                                    <Text styleClass="notification-desc" text="Votre paiement a été traité avec succès." />
+                                    <Text styleClass="notification-time" text="10/07/2024 - 14:30" />
                                 </VBox>
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="60" arcWidth="5" arcHeight="5" fill="#7B3BA7"/>
-                                    <Label text="Fév" styleClass="chart-axis-label"/>
+                            </HBox>
+
+                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" styleClass="notification-indicator info"/>
+                                <VBox spacing="2">
+                                    <Text styleClass="notification-title" text="Mise à Jour Système" />
+                                    <Text styleClass="notification-desc" text="Correctifs de sécurité appliqués." />
+                                    <Text styleClass="notification-time" text="10/07/2024 - 11:15" />
                                 </VBox>
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="80" arcWidth="5" arcHeight="5" fill="#6A45D4"/>
-                                    <Label text="Mar" styleClass="chart-axis-label"/>
-                                </VBox>
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="65" arcWidth="5" arcHeight="5" fill="#9C4DCC"/>
-                                    <Label text="Avr" styleClass="chart-axis-label"/>
-                                </VBox>
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="90" arcWidth="5" arcHeight="5" fill="#7B3BA7"/>
-                                    <Label text="Mai" styleClass="chart-axis-label"/>
-                                </VBox>
-                                <VBox alignment="BOTTOM_CENTER" spacing="5">
-                                    <Rectangle width="15" height="75" arcWidth="5" arcHeight="5" fill="#6A45D4"/>
-                                    <Label text="Juin" styleClass="chart-axis-label"/>
+                            </HBox>
+
+                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" styleClass="notification-indicator warning"/>
+                                <VBox spacing="2">
+                                    <Text styleClass="notification-title" text="Rappel Rendez-vous" />
+                                    <Text styleClass="notification-desc" text="M. Dupont à 15h00 demain." />
+                                    <Text styleClass="notification-time" text="09/07/2024 - 16:45" />
                                 </VBox>
                             </HBox>
                         </VBox>
-                    </StackPane>
-                </VBox>
-
-                <!-- Distribution des statuts -->
-                <VBox styleClass="chart-container" HBox.hgrow="ALWAYS" spacing="15">
-                    <Label text="Distribution des Statuts" styleClass="chart-title"/>
-
-                    <VBox styleClass="distribution-container" spacing="12">
-                        <!-- Statut 1: Confirmé -->
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" styleClass="status-indicator confirmed"/>
-                            <VBox spacing="2">
-                                <Label text="Confirmé" styleClass="status-label"/>
-                                <Label text="45 patients" styleClass="status-count"/>
-                            </VBox>
-                            <Pane HBox.hgrow="ALWAYS"/>
-                            <Label text="35%" styleClass="status-percentage"/>
-                        </HBox>
-
-                        <!-- Statut 2: En attente -->
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" styleClass="status-indicator pending"/>
-                            <VBox spacing="2">
-                                <Label text="En attente" styleClass="status-label"/>
-                                <Label text="28 patients" styleClass="status-count"/>
-                            </VBox>
-                            <Pane HBox.hgrow="ALWAYS"/>
-                            <Label text="22%" styleClass="status-percentage"/>
-                        </HBox>
-
-                        <!-- Statut 3: En traitement -->
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" styleClass="status-indicator in-treatment"/>
-                            <VBox spacing="2">
-                                <Label text="En traitement" styleClass="status-label"/>
-                                <Label text="32 patients" styleClass="status-count"/>
-                            </VBox>
-                            <Pane HBox.hgrow="ALWAYS"/>
-                            <Label text="25%" styleClass="status-percentage"/>
-                        </HBox>
-
-                        <!-- Statut 4: Terminé -->
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" styleClass="status-indicator completed"/>
-                            <VBox spacing="2">
-                                <Label text="Terminé" styleClass="status-label"/>
-                                <Label text="23 patients" styleClass="status-count"/>
-                            </VBox>
-                            <Pane HBox.hgrow="ALWAYS"/>
-                            <Label text="18%" styleClass="status-percentage"/>
-                        </HBox>
                     </VBox>
-
-                    <!-- Actions rapides -->
-                    <VBox styleClass="quick-actions" spacing="10">
-                        <Label text="Actions Rapides" styleClass="actions-title"/>
-                        <Button text="➕ Nouveau Rendez-vous" styleClass="quick-action-button" onAction="#handleNewAppointment"/>
-                        <Button text="👥 Ajouter Patient" styleClass="quick-action-button" onAction="#handleNewPatient"/>
-                        <Button text="📊 Voir Rapports" styleClass="quick-action-button" onAction="#handleViewReports"/>
-                    </VBox>
-                </VBox>
-            </HBox>
-
-            <!-- Section des activités récentes -->
-            <VBox styleClass="recent-activities" spacing="15">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="Activités Récentes" styleClass="section-title"/>
-                    <Pane HBox.hgrow="ALWAYS"/>
-                    <Button text="Voir tout" styleClass="see-all-button" onAction="#handleSeeAllActivities"/>
                 </HBox>
 
-                <VBox styleClass="activities-list" spacing="8">
-                    <!-- Activité 1 -->
-                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="activity-item">
-                        <StackPane styleClass="activity-icon">
-                            <Circle radius="20" fill="rgba(156, 77, 204, 0.2)"/>
-                            <Label text="📅" styleClass="activity-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="Nouveau rendez-vous programmé" styleClass="activity-title"/>
-                            <Label text="Dr. Bachad - Aujourd'hui, 10:30" styleClass="activity-details"/>
-                        </VBox>
-                        <Pane HBox.hgrow="ALWAYS"/>
-                        <Label text="Il y a 2h" styleClass="activity-time"/>
-                    </HBox>
+                <HBox spacing="20" styleClass="actions-section">
+                    <VBox styleClass="distribution-container" spacing="10">
+                        <Text styleClass="section-title" text="Distribution des Statuts" />
+                        <PieChart fx:id="statusChart" styleClass="distribution-chart" prefHeight="250"/>
+                    </VBox>
 
-                    <!-- Activité 2 -->
-                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="activity-item">
-                        <StackPane styleClass="activity-icon">
-                            <Circle radius="20" fill="rgba(0, 201, 167, 0.2)"/>
-                            <Label text="🦷" styleClass="activity-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="Traitement terminé" styleClass="activity-title"/>
-                            <Label text="Soin dentaire - Patient: M. Smith" styleClass="activity-details"/>
-                        </VBox>
-                        <Pane HBox.hgrow="ALWAYS"/>
-                        <Label text="Il y a 4h" styleClass="activity-time"/>
-                    </HBox>
-
-                    <!-- Activité 3 -->
-                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="activity-item">
-                        <StackPane styleClass="activity-icon">
-                            <Circle radius="20" fill="rgba(123, 59, 167, 0.2)"/>
-                            <Label text="👥" styleClass="activity-emoji"/>
-                        </StackPane>
-                        <VBox spacing="2">
-                            <Label text="Nouveau patient enregistré" styleClass="activity-title"/>
-                            <Label text="Mme. Johnson - Première visite" styleClass="activity-details"/>
-                        </VBox>
-                        <Pane HBox.hgrow="ALWAYS"/>
-                        <Label text="Il y a 6h" styleClass="activity-time"/>
-                    </HBox>
-                </VBox>
+                    <VBox styleClass="quick-actions" spacing="10">
+                        <Text styleClass="section-title" text="Actions Rapides" />
+                        <Button styleClass="action-btn primary" text="📅 Nouveau Rendez-vous"/>
+                        <Button styleClass="action-btn secondary" text="👤 Nouveau Patient"/>
+                        <Button styleClass="action-btn tertiary" text="💰 Gérer Paiements"/>
+                        <Button styleClass="action-btn" text="📊 Générer Rapport"/>
+                    </VBox>
+                </HBox>
             </VBox>
+        </ScrollPane>
+    </center>
 
-        </VBox>
-    </content>
-</ScrollPane>
+    <bottom>
+        <HBox styleClass="status-bar" spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="25" bottom="10" left="25"/>
+            </padding>
+
+            <Text styleClass="status-text" text="Dental Care Pro v2.1 | Cube 3D Tournant Actif" />
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Circle radius="4" fill="#00C853" styleClass="status-indicator"/>
+                <Label fx:id="rotationStatusText" styleClass="status-text" text="Cube: Rotation Multi-Axes"/>
+                <Text styleClass="status-text" text="|" />
+                <Label fx:id="fpsStatusText" styleClass="status-text" text="FPS: 60"/>
+                <Text styleClass="status-text" text="|" />
+                <Label fx:id="triangleStatusText" styleClass="status-text" text="Transparence: 60%"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+        </HBox>
+    </bottom>
+</BorderPane>

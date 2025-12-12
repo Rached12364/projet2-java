@@ -1,117 +1,1178 @@
-/* src/main/resources/com/example/cabinetdentaire/views/home.css */
+/* ===== VARIABLES COULEURS ===== */
+.root {
+    -fx-primary-color: #6A11CB;
+    -fx-secondary-color: #2575FC;
+    -fx-accent-color: #8A2BE2;
+    -fx-dark-bg: #0F0719;
+    -fx-card-bg: #1A0B2E;
+    -fx-light-purple: #8B5CF6;
+    -fx-text-color: #FFFFFF;
+    -fx-text-secondary: #B4A5D8;
+    -fx-success: #00C853;
+    -fx-warning: #FF9800;
+    -fx-danger: #FF4081;
+    -fx-info: #2196F3;
+    -fx-canvas-border: rgba(106, 17, 203, 0.5);
+    -fx-tooth-healthy: rgba(240, 248, 255, 0.9);
+    -fx-tooth-cavity: rgba(255, 100, 100, 0.9);
+    -fx-tooth-filling: rgba(255, 215, 0, 0.9);
+    -fx-gum-color: rgba(255, 105, 180, 0.4);
+    -fx-grid-color: rgba(74, 58, 101, 0.15);
 
-.dashboard-scroll-pane {
-    -fx-background: transparent;
-    -fx-border-color: transparent;
+    /* Nouvelles couleurs pour WebView */
+    -fx-webview-blue: #2196F3;
+    -fx-webview-green: #00C853;
+    -fx-webview-pink: #FF4081;
+    -fx-webview-purple: #8A2BE2;
+    -fx-webview-orange: #FF9800;
+    -fx-webview-cyan: #00BCD4;
 }
 
-.dashboard-background {
-    -fx-background-color: #0F0719;
+/* ===== DASHBOARD CONTAINER ===== */
+.dashboard-container {
+    -fx-background-color: -fx-dark-bg;
+    -fx-background-image: radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.15) 0%, transparent 20%),
+                          radial-gradient(circle at 90% 80%, rgba(37, 117, 252, 0.1) 0%, transparent 20%);
 }
 
-.dashboard-main-title {
-    -fx-font-size: 28px;
+/* ===== HEADER ===== */
+.dashboard-header {
+    -fx-background-color: rgba(26, 11, 46, 0.95);
+    -fx-border-color: linear-gradient(to right, -fx-primary-color, -fx-secondary-color);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 15 25;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 10, 0, 0, 3);
+}
+
+.header-left {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.logo-container {
+    -fx-alignment: CENTER;
+}
+
+.logo-circle {
+    -fx-fill: linear-gradient(to bottom right, -fx-primary-color, -fx-secondary-color);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 15, 0, 0, 0);
+}
+
+.logo-text {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 24;
     -fx-font-weight: bold;
+    -fx-fill: white;
+}
+
+.header-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+}
+
+.header-subtitle {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12;
+    -fx-fill: -fx-text-secondary;
+}
+
+.header-right {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.icon-btn:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 10, 0, 0, 0);
+}
+
+.user-btn {
+    -fx-background-color: rgba(138, 43, 226, 0.2);
+    -fx-background-radius: 20;
+    -fx-border-color: -fx-accent-color;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 5 15 5 5;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14;
+    -fx-cursor: hand;
+}
+
+.user-btn:hover {
+    -fx-background-color: rgba(138, 43, 226, 0.4);
+    -fx-border-color: rgba(138, 43, 226, 0.8);
+    -fx-effect: dropshadow(gaussian, rgba(138, 43, 226, 0.4), 10, 0, 0, 0);
+}
+
+.user-avatar {
+    -fx-fill: linear-gradient(to bottom, -fx-primary-color, -fx-secondary-color);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 10, 0, 0, 0);
+}
+
+/* ===== MODÈLE 3D DENTAIRE ===== */
+.model3d-container {
+    -fx-background-color: linear-gradient(to bottom, #1a0b2e, #140a25);
+    -fx-background-radius: 15;
+    -fx-border-color: linear-gradient(to right, rgba(106, 17, 203, 0.3), rgba(37, 117, 252, 0.3));
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-min-width: 500;
+    -fx-max-width: 500;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0, 0, 5);
+    -fx-spacing: 15;
+}
+
+.model3d-view {
+    -fx-background-color: linear-gradient(to bottom, #0a0615, #140a25);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(138, 43, 226, 0.5);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+    -fx-alignment: CENTER;
+    -fx-min-height: 350;
+    -fx-max-height: 350;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.2), 10, 0, 0, 0);
+}
+
+/* Labels de mode de vue */
+.view-mode-label {
+    -fx-text-fill: -fx-accent-color;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-background-color: rgba(106, 17, 203, 0.15);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.render-mode-label {
+    -fx-text-fill: #8a2be2;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-background-color: rgba(106, 17, 203, 0.1);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(106, 17, 203, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+/* ===== CONTRÔLES AVANCÉS ===== */
+.advanced-controls-grid {
+    -fx-padding: 15;
+    -fx-background-color: rgba(15, 7, 25, 0.7);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0, 0, 2);
+}
+
+.control-label {
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 5 10 5 0;
+}
+
+.sub-control-label {
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-padding: 5 10 5 0;
+}
+
+.value-label {
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-min-width: 40;
+    -fx-padding: 5 0 5 10;
+}
+
+/* Boutons de contrôle */
+.control-btn-small {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-background-radius: 6;
+    -fx-border-color: #6a11cb;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 5 10;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-width: 60;
+}
+
+.control-btn-small:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.4);
+    -fx-border-color: #8a2be2;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 5, 0, 0, 2);
+}
+
+.control-btn-small:armed {
+    -fx-background-color: rgba(106, 17, 203, 0.6);
+}
+
+.control-btn-small.active {
+    -fx-background-color: linear-gradient(to right, #6a11cb, #2575fc);
+    -fx-border-color: #8a2be2;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 5, 0, 0, 0);
+}
+
+/* Boutons icônes */
+.icon-btn-small {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.icon-btn-small:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.2), 3, 0, 0, 1);
+}
+
+/* Sliders */
+.zoom-control-slider {
+    -fx-pref-width: 120;
+}
+
+.zoom-control-slider .track {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-background-radius: 2;
+    -fx-pref-height: 4;
+}
+
+.zoom-control-slider .thumb {
+    -fx-background-color: #8a2be2;
+    -fx-background-radius: 8;
+    -fx-pref-height: 16;
+    -fx-pref-width: 16;
+    -fx-effect: dropshadow(gaussian, rgba(138, 43, 226, 0.5), 5, 0, 0, 0);
+}
+
+.zoom-control-slider .thumb:hover {
+    -fx-background-color: #9b3cf2;
+    -fx-effect: dropshadow(gaussian, rgba(138, 43, 226, 0.7), 7, 0, 0, 0);
+}
+
+.small-slider {
+    -fx-pref-width: 80;
+}
+
+.small-slider .track {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-background-radius: 2;
+    -fx-pref-height: 3;
+}
+
+.small-slider .thumb {
+    -fx-background-color: #8a2be2;
+    -fx-background-radius: 6;
+    -fx-pref-height: 12;
+    -fx-pref-width: 12;
+}
+
+/* Boutons de vue */
+.view-toggle-btn {
+    -fx-background-color: rgba(106, 17, 203, 0.1);
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 5 8;
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-width: 70;
+}
+
+.view-toggle-btn:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
     -fx-text-fill: white;
 }
 
-.dashboard-subtitle {
-    -fx-font-size: 14px;
-    -fx-text-fill: #B8A1D3;
+.view-toggle-btn:selected {
+    -fx-background-color: linear-gradient(to right, #6a11cb, #2575fc);
+    -fx-border-color: #8a2be2;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 5, 0, 0, 0);
 }
 
-.clinic-logo {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #C77DFF;
-    -fx-padding: 8 16;
-    -fx-background-color: rgba(199, 125, 255, 0.1);
+/* Boutons toggle */
+.toggle-btn-small {
+    -fx-background-color: rgba(106, 17, 203, 0.1);
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 5 10;
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-min-width: 80;
+}
+
+.toggle-btn-small:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-text-fill: white;
+}
+
+.toggle-btn-small:selected {
+    -fx-background-color: rgba(106, 17, 203, 0.4);
+    -fx-border-color: #8a2be2;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 3, 0, 0, 1);
+}
+
+/* Boutons de couleur */
+.color-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-padding: 2;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.color-btn:hover {
+    -fx-scale-x: 1.2;
+    -fx-scale-y: 1.2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.5), 5, 0, 0, 0);
+}
+
+.color-btn:armed {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* ===== FENÊTRE CUBE 3D ===== */
+.cube3d-window {
+    -fx-background-color: linear-gradient(to bottom, #1a0b2e, #140a25);
+    -fx-background-radius: 15;
+    -fx-border-color: linear-gradient(to right, rgba(106, 17, 203, 0.3), rgba(138, 43, 226, 0.3));
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-pref-width: 300;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0, 0, 5);
+    -fx-spacing: 15;
+}
+
+.cube3d-view-container {
+    -fx-background-color: linear-gradient(to bottom, #0a0615, #0d0820);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(138, 43, 226, 0.5);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-alignment: CENTER;
+    -fx-min-height: 250;
+    -fx-max-height: 250;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.2), 10, 0, 0, 0);
+}
+
+.cube3d-window-bg {
+    -fx-fill: linear-gradient(to bottom, #090515, #0b061b);
+    -fx-arc-width: 10;
+    -fx-arc-height: 10;
+}
+
+.cube3d-main-container {
+    -fx-alignment: CENTER;
+}
+
+/* Faces du cube 3D */
+.cube-face {
+    -fx-stroke: rgba(255, 255, 255, 0.8);
+    -fx-stroke-width: 1.5;
+    -fx-arc-width: 5;
+    -fx-arc-height: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 8, 0.3, 2, 2);
+}
+
+.cube-front {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(138, 43, 226, 0.9),
+        rgba(106, 17, 203, 0.8),
+        rgba(74, 20, 140, 0.9));
+}
+
+.cube-back {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(106, 17, 203, 0.7),
+        rgba(138, 43, 226, 0.6),
+        rgba(90, 25, 160, 0.7));
+}
+
+.cube-top {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(155, 60, 242, 0.8),
+        rgba(138, 43, 226, 0.7),
+        rgba(120, 30, 200, 0.8));
+}
+
+.cube-bottom {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(90, 25, 160, 0.7),
+        rgba(106, 17, 203, 0.6),
+        rgba(74, 20, 140, 0.7));
+}
+
+.cube-left {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(120, 30, 200, 0.8),
+        rgba(106, 17, 203, 0.7),
+        rgba(90, 25, 160, 0.8));
+}
+
+.cube-right {
+    -fx-fill: linear-gradient(to bottom right,
+        rgba(155, 60, 242, 0.8),
+        rgba(138, 43, 226, 0.7),
+        rgba(120, 30, 200, 0.8));
+}
+
+/* Contrôles du cube */
+.cube-controls {
+    -fx-padding: 10 0 0 0;
+    -fx-background-color: rgba(15, 7, 25, 0.5);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(138, 43, 226, 0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+}
+
+.cube-control-btn {
+    -fx-background-color: rgba(106, 17, 203, 0.3);
     -fx-background-radius: 20;
+    -fx-border-color: #8a2be2;
     -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-width: 50;
+}
+
+.cube-control-btn:hover {
+    -fx-background-color: rgba(138, 43, 226, 0.5);
+    -fx-border-color: #9b3cf2;
+    -fx-effect: dropshadow(gaussian, rgba(138, 43, 226, 0.4), 8, 0, 0, 0);
+    -fx-translate-y: -1;
+}
+
+.cube-control-btn:armed {
+    -fx-background-color: rgba(155, 60, 242, 0.7);
+}
+
+/* Informations du cube */
+.cube-info-grid {
+    -fx-padding: 10;
+    -fx-background-color: rgba(15, 7, 25, 0.4);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(106, 17, 203, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-hgap: 10;
+    -fx-vgap: 5;
+}
+
+.cube-info-label {
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 2 5 2 0;
+}
+
+.cube-info-value {
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 2 0 2 5;
+}
+
+/* ===== CARTES STATISTIQUES ===== */
+.stats-grid {
+    -fx-padding: 0 0 0 20;
+    -fx-hgap: 15;
+    -fx-vgap: 15;
 }
 
 .stat-card {
-    -fx-background-color: #2D1B47;
-    -fx-background-radius: 16;
-    -fx-border-color: #3A2A55;
+    -fx-background-color: linear-gradient(135deg, rgba(42, 11, 74, 0.9), rgba(26, 11, 46, 0.9));
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(138, 43, 226, 0.2);
+    -fx-border-radius: 12;
     -fx-border-width: 1;
     -fx-padding: 20;
+    -fx-min-width: 200;
+    -fx-min-height: 120;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+    -fx-cursor: hand;
 }
 
-.patients-card {
-    -fx-border-color: #7B3BA7;
+.stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 20, 0, 0, 5);
+    -fx-border-color: rgba(106, 17, 203, 0.5);
+    -fx-background-color: rgba(26, 11, 46, 0.9);
+    -fx-translate-y: -2;
 }
 
-.appointments-card {
-    -fx-border-color: #6A45D4;
+.stat-icon {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 2);
 }
 
-.treatments-card {
-    -fx-border-color: #9C4DCC;
+.patients-icon {
+    -fx-fill: linear-gradient(to bottom right, #2196F3, #21CBF3);
 }
 
-.pending-card {
-    -fx-border-color: #FF9671;
+.treatments-icon {
+    -fx-fill: linear-gradient(to bottom right, #00C853, #64DD17);
 }
 
-.stat-number {
-    -fx-font-size: 32px;
+.active-patients-icon {
+    -fx-fill: linear-gradient(to bottom right, #FF4081, #F50057);
+}
+
+.reminders-icon {
+    -fx-fill: linear-gradient(to bottom right, #FF9800, #FFB74D);
+}
+
+.stat-value {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 28;
     -fx-font-weight: bold;
-    -fx-text-fill: white;
+    -fx-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 2, 0, 0, 1);
 }
 
 .stat-label {
-    -fx-font-size: 14px;
-    -fx-text-fill: #B8A1D3;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12;
+    -fx-fill: -fx-text-secondary;
 }
 
-.trend-up {
-    -fx-text-fill: #00C9A7;
+.stat-trend {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11;
     -fx-font-weight: bold;
+    -fx-padding: 5 0 0 0;
 }
 
-.trend-down {
-    -fx-text-fill: #FF6B6B;
+.positive {
+    -fx-fill: -fx-success;
+}
+
+.warning {
+    -fx-fill: -fx-warning;
+}
+
+/* ===== SECTIONS ===== */
+.section-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 18;
     -fx-font-weight: bold;
+    -fx-fill: white;
+    -fx-padding: 0 0 10 0;
 }
 
-.trend-neutral {
-    -fx-text-fill: #FF9671;
-    -fx-font-weight: bold;
+.top-section {
+    -fx-padding: 0 0 20 0;
 }
 
-.chart-container {
-    -fx-background-color: #2D1B47;
-    -fx-background-radius: 16;
-    -fx-border-color: #3A2A55;
+.bottom-section {
+    -fx-padding: 0 0 20 0;
+}
+
+.actions-section {
+    -fx-padding: 0 0 20 0;
+}
+
+/* Container côté droit */
+.right-side-container {
+    -fx-spacing: 20;
+    -fx-pref-width: 320;
+}
+
+/* ===== GRAPHIQUES ===== */
+.chart-container, .distribution-container {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
     -fx-padding: 20;
+    -fx-pref-width: 500;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
 }
 
-.chart-title {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
+.trend-chart {
+    -fx-background-color: transparent;
+    -fx-legend-visible: false;
+    -fx-padding: 10;
+}
+
+.trend-chart .chart-series-line {
+    -fx-stroke: -fx-primary-color;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+}
+
+.trend-chart .chart-line-symbol {
+    -fx-background-color: -fx-secondary-color, white;
+    -fx-background-radius: 5;
+    -fx-padding: 4;
+    -fx-background-insets: 0, 2;
+}
+
+.trend-chart .chart-line-symbol:hover {
+    -fx-background-color: -fx-accent-color, white;
+}
+
+.trend-chart .axis {
+    -fx-tick-label-fill: -fx-text-secondary;
+    -fx-tick-length: 5;
+    -fx-minor-tick-length: 3;
+}
+
+.trend-chart .axis-label {
     -fx-text-fill: white;
+    -fx-font-weight: bold;
 }
 
-.period-selector {
-    -fx-background-color: #2D1B47;
-    -fx-border-color: #3A2A55;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+.trend-chart .axis-tick-mark {
+    -fx-stroke: rgba(180, 165, 216, 0.3);
 }
 
-.quick-action-button {
-    -fx-background-color: rgba(156, 77, 204, 0.1);
-    -fx-text-fill: #C77DFF;
-    -fx-font-weight: 600;
-    -fx-padding: 10 15;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+.trend-chart .axis-minor-tick-mark {
+    -fx-stroke: rgba(180, 165, 216, 0.1);
 }
 
-.recent-activities {
-    -fx-background-color: #2D1B47;
-    -fx-background-radius: 16;
-    -fx-border-color: #3A2A55;
+.distribution-chart {
+    -fx-background-color: transparent;
+    -fx-legend-visible: false;
+    -fx-padding: 10;
+}
+
+.distribution-chart .chart-pie {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-stroke: -fx-card-bg;
+    -fx-stroke-width: 2;
+}
+
+/* ===== NOTIFICATIONS ===== */
+.notifications-container {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
     -fx-padding: 20;
+    -fx-pref-width: 350;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+}
+
+.notifications-list {
+    -fx-padding: 10 0 0 0;
+    -fx-spacing: 10;
+}
+
+.notification-item {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-spacing: 15;
+    -fx-cursor: hand;
+}
+
+.notification-item:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.1);
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-translate-y: -1;
+}
+
+.notification-indicator {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 5, 0, 0, 1);
+}
+
+.new {
+    -fx-fill: -fx-danger;
+    -fx-effect: dropshadow(gaussian, rgba(255, 64, 129, 0.8), 5, 0, 0, 0);
+}
+
+.info {
+    -fx-fill: -fx-info;
+}
+
+.warning {
+    -fx-fill: -fx-warning;
+}
+
+.notification-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+}
+
+.notification-desc {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12;
+    -fx-fill: -fx-text-secondary;
+    -fx-wrap-text: true;
+}
+
+.notification-time {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 10;
+    -fx-fill: -fx-text-secondary;
+    -fx-font-style: italic;
+}
+
+/* ===== ACTIONS RAPIDES ===== */
+.quick-actions {
+    -fx-background-color: -fx-card-bg;
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(106, 17, 203, 0.3);
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-pref-width: 250;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+}
+
+.action-btn {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-primary-color;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-spacing: 10;
+    -fx-content-display: LEFT;
+}
+
+.action-btn:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.4), 10, 0, 0, 0);
+    -fx-translate-y: -1;
+}
+
+.action-btn .graphic {
+    -fx-padding: 0 5 0 0;
+}
+
+.action-btn.primary {
+    -fx-background-color: linear-gradient(to right, -fx-primary-color, -fx-secondary-color);
+    -fx-border-width: 0;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 10, 0, 0, 0);
+}
+
+.action-btn.primary:hover {
+    -fx-background-color: linear-gradient(to right, #7A2BDB, #3585FC);
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.7), 15, 0, 0, 0);
+}
+
+.action-btn.secondary {
+    -fx-background-color: rgba(33, 150, 243, 0.2);
+    -fx-border-color: -fx-info;
+}
+
+.action-btn.secondary:hover {
+    -fx-background-color: rgba(33, 150, 243, 0.4);
+}
+
+.action-btn.tertiary {
+    -fx-background-color: rgba(0, 200, 83, 0.2);
+    -fx-border-color: -fx-success;
+}
+
+.action-btn.tertiary:hover {
+    -fx-background-color: rgba(0, 200, 83, 0.4);
+}
+
+/* ===== STATISTIQUES MODÈLE 3D ===== */
+.model-stats-grid {
+    -fx-padding: 10;
+    -fx-background-color: rgba(15, 7, 25, 0.6);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(106, 17, 203, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-hgap: 10;
+    -fx-vgap: 5;
+}
+
+.model-stat-label {
+    -fx-text-fill: #b4a5d8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 2 5 2 0;
+}
+
+.model-stat-value {
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 2 0 2 5;
+}
+
+/* ===== BOUTONS ACTION SECONDAIRES ===== */
+.action-btn-secondary {
+    -fx-background-color: rgba(106, 17, 203, 0.2);
+    -fx-background-radius: 8;
+    -fx-border-color: #6a11cb;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-spacing: 8;
+    -fx-content-display: LEFT;
+}
+
+.action-btn-secondary:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.4);
+    -fx-border-color: #8a2be2;
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.3), 5, 0, 0, 2);
+}
+
+.action-btn-secondary:armed {
+    -fx-background-color: rgba(106, 17, 203, 0.6);
+}
+
+.action-btn-secondary .graphic {
+    -fx-padding: 0 5 0 0;
+}
+
+/* ===== STATUS BAR ===== */
+.status-bar {
+    -fx-background-color: rgba(15, 7, 25, 0.95);
+    -fx-border-color: linear-gradient(to right, -fx-primary-color, transparent);
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 25;
+    -fx-alignment: CENTER;
+    -fx-spacing: 20;
+}
+
+.status-text {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11;
+    -fx-fill: -fx-text-secondary;
+}
+
+.status-text.highlight {
+    -fx-fill: -fx-accent-color;
+    -fx-font-weight: bold;
+}
+
+.status-indicator {
+    -fx-fill: #00C853;
+    -fx-effect: dropshadow(gaussian, rgba(0, 200, 83, 0.8), 5, 0, 0, 0);
+}
+
+/* ===== SCROLL PANE ===== */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 20;
+    -fx-fit-to-width: true;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(106, 17, 203, 0.3);
+    -fx-background-radius: 5;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: rgba(106, 17, 203, 0.5);
+}
+
+.scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.main-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+/* ===== TOOLTIPS ===== */
+.tooltip {
+    -fx-background-color: rgba(26, 11, 46, 0.95);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(106, 17, 203, 0.5);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { -fx-opacity: 0; }
+    to { -fx-opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { -fx-translate-y: 20; -fx-opacity: 0; }
+    to { -fx-translate-y: 0; -fx-opacity: 1; }
+}
+
+@keyframes cube-spin {
+    0% {
+        -fx-rotate: 0;
+    }
+    25% {
+        -fx-rotate: 90;
+    }
+    50% {
+        -fx-rotate: 180;
+    }
+    75% {
+        -fx-rotate: 270;
+    }
+    100% {
+        -fx-rotate: 360;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        -fx-opacity: 1;
+        -fx-effect: dropshadow(gaussian, rgba(0, 200, 83, 0.8), 5, 0, 0, 0);
+    }
+    50% {
+        -fx-opacity: 0.6;
+        -fx-effect: dropshadow(gaussian, rgba(0, 200, 83, 0.4), 3, 0, 0, 0);
+    }
+    100% {
+        -fx-opacity: 1;
+        -fx-effect: dropshadow(gaussian, rgba(0, 200, 83, 0.8), 5, 0, 0, 0);
+    }
+}
+
+@keyframes rotate {
+    from { -fx-rotate: 0; }
+    to { -fx-rotate: 360; }
+}
+
+.animated-fade-in {
+    -fx-animation: fadeIn 0.5s ease-in;
+}
+
+.animated-slide-in {
+    -fx-animation: slideIn 0.3s ease-out;
+}
+
+.cube-rotating {
+    -fx-animation: cube-spin 8s linear infinite;
+}
+
+.cube-paused {
+    -fx-opacity: 0.7;
+}
+
+/* ===== CLASSES UTILITAIRES ===== */
+.text-glow {
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 10, 0, 0, 0);
+}
+
+.pulse-animation {
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.8), 15, 0, 0, 0);
+}
+
+.gradient-border {
+    -fx-border-color: linear-gradient(to right, -fx-primary-color, -fx-secondary-color);
+    -fx-border-width: 2;
+}
+
+.shadow-light {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.shadow-medium {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 5);
+}
+
+.shadow-heavy {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 15, 0, 0, 8);
+}
+
+.glass-effect {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1;
+}
+
+/* ===== EFFETS DE SURVOL ===== */
+.hover-scale:hover {
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.hover-lift:hover {
+    -fx-translate-y: -2;
+}
+
+.hover-glow:hover {
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.5), 15, 0, 0, 0);
+}
+
+/* ===== TRANSITIONS ===== */
+.smooth-transition {
+    -fx-transition: all 0.3s ease;
+}
+
+/* ===== AIDES VISIBILITÉ ===== */
+.hidden {
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.visible {
+    -fx-opacity: 1;
+    -fx-visible: true;
+}
+
+.fade-in {
+    -fx-opacity: 0;
+    -fx-transition: opacity 0.5s ease-in;
+}
+
+.fade-in.visible {
+    -fx-opacity: 1;
+}
+
+/* ===== STYLES SPÉCIFIQUES POUR WEBVIEW ===== */
+.webview-container {
+    -fx-background-color: transparent;
+}
+
+/* ===== STYLES POUR LES BOUTONS DE COULEUR ACTIFS ===== */
+.color-btn.active {
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.8), 8, 0, 0, 0);
+}
+
+/* ===== ANIMATION DE CHARGEMENT ===== */
+.loading-spinner {
+    -fx-effect: dropshadow(gaussian, rgba(106, 17, 203, 0.8), 20, 0, 0, 0);
+    -fx-animation: rotate 2s linear infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .model3d-container {
+        -fx-min-width: 450;
+        -fx-max-width: 450;
+    }
+
+    .view-toggle-btn {
+        -fx-min-width: 65;
+        -fx-font-size: 9px;
+        -fx-padding: 4 6;
+    }
+
+    .chart-container, .distribution-container {
+        -fx-pref-width: 400;
+    }
+
+    .cube3d-window {
+        -fx-pref-width: 250;
+    }
+}
+
+@media (max-width: 1000px) {
+    .model3d-container {
+        -fx-min-width: 400;
+        -fx-max-width: 400;
+    }
+
+    .advanced-controls-grid {
+        -fx-hgap: 8;
+        -fx-vgap: 8;
+    }
+
+    .control-label {
+        -fx-font-size: 11px;
+    }
+
+    .view-toggle-btn {
+        -fx-min-width: 60;
+        -fx-font-size: 8px;
+        -fx-padding: 3 4;
+    }
+
+    .cube3d-window {
+        -fx-pref-width: 220;
+    }
 }

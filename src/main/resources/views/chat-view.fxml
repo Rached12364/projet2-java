@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+<?import javafx.collections.FXCollections?>
+
+<?import java.lang.String?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.AIController"
+            stylesheets="@ia.css">
+
+    <!-- EN-TÊTE -->
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #2c3e50, #4a6491); -fx-padding: 20;">
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <ImageView>
+                    <Image url="@/images/ai-icon.png" />
+                </ImageView>
+                <VBox>
+                    <Label text="🤖 Intelligence Artificielle Dentaire"
+                           style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="Analyse automatique des radiographies et diagnostics assistés"
+                           style="-fx-text-fill: #bdc3c7; -fx-font-size: 14px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Navigation rapide -->
+            <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                <Button text="📁 Nouvelle analyse"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="📊 Historique"
+                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white;"/>
+                <Button text="⚙️ Paramètres IA"
+                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Status: " style="-fx-text-fill: white;"/>
+                <Label fx:id="statusLabel" text="🟢 Connecté"
+                       style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <SplitPane dividerPositions="0.4" style="-fx-background-color: #f5f7fa;">
+
+            <!-- PANEL GAUCHE : UPLOAD ET IMAGE -->
+            <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: white;">
+
+                <!-- Section Upload -->
+                <VBox spacing="10">
+                    <Label text="1. Importer une radiographie"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <Button fx:id="uploadButton" text="📤 Parcourir les fichiers..."
+                            onAction="#handleUploadImage"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20;"/>
+
+                    <Label fx:id="fileNameLabel" text="Aucun fichier sélectionné"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+                </VBox>
+
+                <!-- Aperçu image -->
+                <VBox spacing="10">
+                    <Label text="Aperçu de la radiographie"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <StackPane fx:id="imageContainer"
+                               style="-fx-border-color: #ddd; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-color: #f8f9fa;">
+                        <ImageView fx:id="imageView"
+                                   fitHeight="300"
+                                   preserveRatio="true">
+                            <image>
+                                <Image url="@/images/placeholder-xray.png" />
+                            </image>
+                        </ImageView>
+                        <Label fx:id="imagePlaceholder" text="📷 Aperçu de la radiographie"
+                               style="-fx-text-fill: #95a5a6; -fx-font-size: 16px;"
+                               visible="true"/>
+                    </StackPane>
+
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="🔄 Rotation" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                        <Button text="🔍 Zoom" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                        <Button text="✂️ Recadrer" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Informations patient -->
+                <VBox spacing="10">
+                    <Label text="2. Informations patient"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="ID Patient:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="patientIdField" promptText="PT-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Type radiographie:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="xrayTypeCombo" promptText="Sélectionnez un type" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String value="Panoramique"/>
+                                    <String value="Rétro-alvéolaire"/>
+                                    <String value="Bite-wing"/>
+                                    <String value="Périapicale"/>
+                                    <String value="Céphalométrique"/>
+                                    <String value="CBCT (3D)"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <Label text="Description:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="descriptionTextArea"
+                                  promptText="Notes cliniques, symptômes, antécédents..."
+                                  wrapText="true"
+                                  prefRowCount="4"
+                                  GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                  GridPane.columnSpan="2"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Bouton Analyse -->
+                <Button fx:id="analyzeButton" text="🔬 Lancer l'analyse IA"
+                        onAction="#handleAnalyze"
+                        style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15;"
+                        disable="true"/>
+            </VBox>
+
+            <!-- PANEL DROIT : RÉSULTATS -->
+            <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #f8f9fa;">
+
+                <!-- En-tête résultats -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="📋 Résultats de l'analyse"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ProgressIndicator fx:id="progressIndicator" visible="false"/>
+                    <Label fx:id="analysisTimeLabel" text="Temps: --"
+                           style="-fx-text-fill: #7f8c8d;"/>
+                </HBox>
+
+                <!-- Onglets résultats -->
+                <TabPane tabClosingPolicy="UNAVAILABLE">
+
+                    <!-- Tab 1 : Rapport complet -->
+                    <Tab text="📄 Rapport détaillé">
+                        <VBox spacing="10">
+                            <TextArea fx:id="aiResultTextArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="20"
+                                      style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab 2 : Diagnostic -->
+                    <Tab text="⚕️ Diagnostic">
+                        <VBox spacing="15" style="-fx-padding: 15;">
+                            <HBox spacing="20">
+                                <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8;">
+                                    <Label text="Niveau d'urgence" style="-fx-font-weight: bold;"/>
+                                    <Label fx:id="urgencyLabel" text="Niveau 2"
+                                           style="-fx-font-size: 24px; -fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
+                                    <ProgressBar fx:id="urgencyBar" progress="0.4" prefWidth="200"/>
+                                    <Label text="Surveillance recommandée" style="-fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+
+                                <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8;">
+                                    <Label text="Score de santé" style="-fx-font-weight: bold;"/>
+                                    <Label fx:id="healthScoreLabel" text="78/100"
+                                           style="-fx-font-size: 24px; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                                    <ProgressBar fx:id="healthScoreBar" progress="0.78" prefWidth="200"/>
+                                    <Label text="Bon état général" style="-fx-text-fill: #7f8c8d;"/>
+                                </VBox>
+                            </HBox>
+
+                            <Label text="Pathologies détectées:" style="-fx-font-weight: bold;"/>
+                            <ListView fx:id="pathologiesList" prefHeight="150">
+                                <!-- Items seront ajoutés dynamiquement -->
+                            </ListView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab 3 : Recommandations -->
+                    <Tab text="💡 Recommandations">
+                        <VBox spacing="15" style="-fx-padding: 15;">
+                            <Label text="Traitements recommandés:" style="-fx-font-weight: bold;"/>
+                            <TableView fx:id="treatmentsTable" prefHeight="200">
+                                <columns>
+                                    <TableColumn text="Traitement" prefWidth="200"/>
+                                    <TableColumn text="Priorité" prefWidth="100"/>
+                                    <TableColumn text="Coût estimé" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+
+                            <Label text="Conseils patient:" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="patientAdviceTextArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="4"
+                                      style="-fx-background-color: white;"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+
+                <!-- Actions -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="📄 Générer rapport PDF"
+                            onAction="#handleGenerateReport"
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-padding: 10 20;"/>
+
+                    <Button text="📤 Exporter résultats"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20;"/>
+
+                    <Button text="🗑️ Effacer tout"
+                            onAction="#handleClear"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 10 20;"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <CheckBox fx:id="simulationCheckBox"
+                              text="Mode simulation"
+                              selected="true"
+                              style="-fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- PIED DE PAGE -->
+    <bottom>
+        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 15; -fx-background-color: #2c3e50;">
+            <Label text="🤖 Cabinet Dentaire AI v1.0"
+                   style="-fx-text-fill: #ecf0f1;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="apiStatusLabel" text="API: 🟢 Connectée"
+                   style="-fx-text-fill: #2ecc71;"/>
+            <Label text="|" style="-fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="modelLabel" text="Modèle: GPT-4 Vision"
+                   style="-fx-text-fill: #ecf0f1;"/>
+            <Label text="|" style="-fx-text-fill: #7f8c8d;"/>
+            <Label text="Dernière mise à jour: Aujourd'hui"
+                   style="-fx-text-fill: #bdc3c7;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

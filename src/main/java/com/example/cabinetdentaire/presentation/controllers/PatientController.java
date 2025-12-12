@@ -20,12 +20,16 @@ import java.util.List;
 
 public class PatientController {
 
+    // 🔹 TABLE VIEW & COLONNES (toutes doivent être déclarées !)
     @FXML private TableView<Patient> patientsTable;
+    @FXML private TableColumn<Patient, String> colCin;        // ✅ ajoutée
     @FXML private TableColumn<Patient, String> colNom;
     @FXML private TableColumn<Patient, String> colPrenom;
     @FXML private TableColumn<Patient, String> colTelephone;
+    @FXML private TableColumn<Patient, String> colEmail;      // ✅ ajoutée
 
-    @FXML private TextField txtCin; // ✅ Ajouté le champ CIN
+    // 🔹 CHAMPS DU FORMULAIRE
+    @FXML private TextField txtCin;
     @FXML private TextField txtNom, txtPrenom, txtTelephone, txtEmail, txtRecherche;
     @FXML private TextArea txtAdresse, txtAllergies, txtAntecedents;
     @FXML private DatePicker dateNaissance;
@@ -33,18 +37,23 @@ public class PatientController {
     private final PatientDAO patientDAO = new PatientDAO();
     private final ObservableList<Patient> patientsData = FXCollections.observableArrayList();
 
+    // 🔹 INITIALISATION
     @FXML
     private void initialize() {
+        // 🔸 Lier TOUTES les colonnes
+        colCin.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("cin"));
         colNom.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("nom"));
         colPrenom.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("prenom"));
         colTelephone.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("telephone"));
+        colEmail.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("email"));
+
         patientsTable.setItems(patientsData);
         chargerPatients();
     }
 
+    // 🔹 GESTION DES ACTIONS
     @FXML
     private void handleAjouterPatient() {
-        // ✅ Validation du CIN
         String cin = txtCin.getText().trim();
         if (cin.isEmpty()) {
             showAlert("Erreur", "Le CIN est obligatoire.");
@@ -59,9 +68,8 @@ public class PatientController {
 
         new Thread(() -> {
             try {
-                // ✅ Utilisation du constructeur avec CIN
                 Patient nouveauPatient = new Patient(
-                        cin, // ✅ CIN comme premier paramètre
+                        cin,
                         txtNom.getText(),
                         txtPrenom.getText(),
                         dateNaissance.getValue(),
@@ -133,7 +141,6 @@ public class PatientController {
 
             new Thread(() -> {
                 try {
-                    // ✅ Suppression par CIN (à implémenter dans PatientDAO)
                     patientDAO.deleteByCin(selected.getCin());
                     Platform.runLater(() -> {
                         hideLoading();
@@ -152,6 +159,7 @@ public class PatientController {
         }
     }
 
+    // 🔹 UTILITAIRES
     private void chargerPatients() {
         new Thread(() -> {
             try {
@@ -168,7 +176,7 @@ public class PatientController {
     }
 
     private void viderFormulaire() {
-        txtCin.clear(); // ✅ Effacer aussi le CIN
+        txtCin.clear();
         txtNom.clear();
         txtPrenom.clear();
         txtTelephone.clear();
@@ -187,7 +195,7 @@ public class PatientController {
         alert.showAndWait();
     }
 
-    // === MÉTHODES DE CHARGEMENT AVEC DÉLAI MINIMUM GARANTI (300ms) ===
+    // 🔹 CHARGEMENT AVEC MINIMUM DE VISIBILITÉ
     private Stage loadingStage;
     private long loadingStartTime;
 
@@ -223,14 +231,14 @@ public class PatientController {
         }
 
         long elapsedTime = System.currentTimeMillis() - loadingStartTime;
-        long remainingTime = 600 - elapsedTime; // Minimum 300ms
+        long remainingTime = 300 - elapsedTime; // Minimum 300ms (corrigé)
 
         if (remainingTime <= 0) {
             loadingStage.close();
         } else {
             new Thread(() -> {
                 try {
-                    Thread.sleep(remainingTime);
+                    Thread.sleep(Math.max(0, remainingTime));
                     Platform.runLater(() -> {
                         if (loadingStage != null && loadingStage.isShowing()) {
                             loadingStage.close();
