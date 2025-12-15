@@ -14,12 +14,16 @@
     -fx-surface: #1A0B2E;
     -fx-surface-light: #2D1B47;
     -fx-surface-lighter: #3A2A6D;
+    -fx-surface-form: #2D1B47; /* Nouvelles couleurs pour formulaires */
+    -fx-surface-form-light: #3A2A6D;
+    -fx-surface-form-focus: #4A3A7D;
     -fx-text-primary: #FFFFFF;
     -fx-text-secondary: #E2E8F0;
     -fx-text-tertiary: #A0AEC0;
     -fx-text-disabled: #718096;
     -fx-border: #4A3A65;
     -fx-border-light: #5D4B8E;
+    -fx-border-form: #5D4B8E; /* Bordure spécifique formulaires */
     -fx-font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -611,39 +615,124 @@
     -fx-text-fill: #1A202C;
 }
 
-/* ===== CHAMPS DE FORMULAIRES — CORRIGÉS ===== */
+/* ===== CHAMPS DE FORMULAIRES — CORRECTION COMPLÈTE ===== */
 .text-field,
-.password-field,
-.text-area {
-    -fx-background-color: -fx-surface !important;       /* ← FOND VIOLET */
-    -fx-border-color: -fx-border;
+.password-field {
+    -fx-background-color: -fx-surface-form !important;  /* Violet plus clair */
+    -fx-border-color: -fx-border-form;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
     -fx-padding: 12 16;
     -fx-font-size: 14px;
-    -fx-text-fill: -fx-text-primary;
+    -fx-text-fill: -fx-text-primary !important;
+    -fx-prompt-text-fill: -fx-text-tertiary !important;
 }
 
+/* Correction pour TextArea */
+.text-area {
+    -fx-background-color: -fx-surface-form !important;
+    -fx-border-color: -fx-border-form;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-primary !important;
+}
+
+.text-area .content {
+    -fx-background-color: -fx-surface-form !important;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px;
+}
+
+/* Champs en focus */
 .text-field:focused,
 .password-field:focused,
 .text-area:focused {
-    -fx-border-color: -fx-accent;
-    -fx-effect: dropshadow(gaussian, rgba(139, 95, 191, 0.2), 5, 0, 0, 0);
+    -fx-border-color: -fx-accent !important;
+    -fx-background-color: -fx-surface-form-focus !important;  /* Plus clair en focus */
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(139, 95, 191, 0.2), 10, 0, 0, 2);
 }
 
-.combo-box,
+/* Champs désactivés */
+.text-field:disabled,
+.password-field:disabled,
+.text-area:disabled {
+    -fx-background-color: rgba(26, 11, 46, 0.5) !important;
+    -fx-text-fill: -fx-text-disabled !important;
+    -fx-opacity: 0.7;
+}
+
+/* ===== COMBOBOX, DATEPICKER, CHOICEBOX ===== */
+.combo-box-base,
 .date-picker,
 .choice-box {
-    -fx-background-color: -fx-surface !important;       /* ← FOND VIOLET */
-    -fx-border-color: -fx-border;
+    -fx-background-color: -fx-surface-form !important;
+    -fx-border-color: -fx-border-form;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: -fx-text-primary !important;
+}
+
+.combo-box-base .arrow-button,
+.date-picker .arrow-button {
+    -fx-background-color: -fx-surface-form-light;
+}
+
+.combo-box-base .list-cell,
+.date-picker .text-field,
+.choice-box .label {
+    -fx-text-fill: -fx-text-primary !important;
+    -fx-background-color: transparent;
+}
+
+.combo-box-base:focused,
+.date-picker:focused,
+.choice-box:focused {
+    -fx-border-color: -fx-accent !important;
+    -fx-border-width: 2px;
+}
+
+/* Liste déroulante */
+.combo-box-popup .list-view {
+    -fx-background-color: -fx-surface-form;
+    -fx-border-color: -fx-border-form;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
 }
 
-.combo-box:focused,
-.date-picker:focused,
-.choice-box:focused {
-    -fx-border-color: -fx-accent;
+.combo-box-popup .list-cell {
+    -fx-background-color: -fx-surface-form;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: rgba(139, 95, 191, 0.2);
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+}
+
+/* ===== CHECKBOX ET RADIOBUTTON ===== */
+.check-box,
+.radio-button {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 14px;
+}
+
+.check-box .box,
+.radio-button .radio {
+    -fx-background-color: -fx-surface-form;
+    -fx-border-color: -fx-border-form;
+    -fx-border-radius: 4px;
+}
+
+.check-box:selected .mark,
+.radio-button:selected .dot {
+    -fx-background-color: -fx-accent;
 }
 
 /* ===== TABLEAUX ===== */
@@ -932,6 +1021,74 @@
     -fx-font-size: 24px;
 }
 
+/* ===== FORMULAIRES SPÉCIFIQUES ===== */
+.form-section {
+    -fx-background-color: rgba(45, 27, 71, 0.3);
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(93, 75, 142, 0.5);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-padding: 20px;
+    -fx-margin: 15px 0;
+}
+
+.form-section .label {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+}
+
+/* Champs pour sections spécifiques */
+.address-field,
+.allergies-field,
+.medical-field,
+.treatment-field {
+    -fx-background-color: -fx-surface-form-light !important;
+    -fx-border-color: rgba(93, 75, 142, 0.7);
+}
+
+.address-field:focused {
+    -fx-border-color: #4FC3F7 !important;  /* Bleu pour adresse */
+    -fx-background-color: rgba(79, 195, 247, 0.1) !important;
+}
+
+.allergies-field:focused {
+    -fx-border-color: #FF6B6B !important;  /* Rouge pour allergies */
+    -fx-background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+.medical-field:focused {
+    -fx-border-color: #51CF66 !important;  /* Vert pour médical */
+    -fx-background-color: rgba(81, 207, 102, 0.1) !important;
+}
+
+.treatment-field:focused {
+    -fx-border-color: #FFA94D !important;  /* Orange pour traitement */
+    -fx-background-color: rgba(255, 169, 77, 0.1) !important;
+}
+
+/* ===== CHAMPS DE RECHERCHE ===== */
+.search-field {
+    -fx-background-color: -fx-surface-form !important;
+    -fx-border-color: -fx-border-form;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 12 10 35;
+    -fx-text-fill: -fx-text-primary;
+    -fx-pref-width: 300px;
+}
+
+.search-field:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2px;
+}
+
+.search-icon {
+    -fx-text-fill: -fx-text-tertiary;
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 0 10;
+}
+
 /* ===== RESPONSIVE DESIGN ===== */
 @media screen and (max-width: 1200px) {
     .sidebar {
@@ -953,6 +1110,13 @@
 
     .content-container {
         -fx-padding: 15;
+    }
+
+    .text-field,
+    .password-field,
+    .text-area {
+        -fx-padding: 10 14;
+        -fx-font-size: 13px;
     }
 }
 
@@ -984,6 +1148,13 @@
 
     .stat-number {
         -fx-font-size: 24px;
+    }
+
+    .text-field,
+    .password-field,
+    .text-area {
+        -fx-padding: 8 12;
+        -fx-font-size: 12px;
     }
 }
 
@@ -1047,27 +1218,6 @@
     -fx-padding: 10px;
 }
 
-/* ===== SPECIFIC COMPONENT STYLES ===== */
-.search-field {
-    -fx-background-color: -fx-surface;
-    -fx-border-color: -fx-border;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-    -fx-padding: 10 12 10 35;
-    -fx-text-fill: -fx-text-primary;
-    -fx-pref-width: 300px;
-}
-
-.search-field:focused {
-    -fx-border-color: -fx-accent;
-}
-
-.search-icon {
-    -fx-text-fill: -fx-text-tertiary;
-    -fx-font-size: 14px;
-    -fx-padding: 0 0 0 10;
-}
-
 /* ===== MEDIA QUERIES FOR DARK MODE ===== */
 @media (prefers-color-scheme: dark) {
     .main-content {
@@ -1098,9 +1248,9 @@
     }
 
     .text-field, .password-field, .text-area, .combo-box, .date-picker, .choice-box {
-        -fx-background-color: -fx-surface;
-        -fx-border-color: -fx-border;
-        -fx-text-fill: -fx-text-primary;
+        -fx-background-color: -fx-surface-form !important;
+        -fx-border-color: -fx-border-form !important;
+        -fx-text-fill: -fx-text-primary !important;
     }
 
     .table-view {

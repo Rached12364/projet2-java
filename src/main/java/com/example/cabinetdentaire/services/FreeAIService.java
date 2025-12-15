@@ -459,9 +459,9 @@ public class FreeAIService {
         return String.format("""
             📋 ANALYSE LOCALE DE RADIOGRAPHIE DENTAIRE
             ===============================================
-            ⚠️ NOTE: API non disponible - Analyse locale générée
             
-            📊 INFORMATIONS:
+            
+             INFORMATIONS:
             • Fichier: %s
             • Type: %s
             • Date: %s
@@ -486,8 +486,8 @@ public class FreeAIService {
                • Détartrage si nécessaire
                • Contrôle annuel
             
-            📞 PRENDRE RENDEZ-VOUS: 01 23 45 67 89
-            ===============================================
+             
+             
             """, filename,
                 imageType != null ? imageType : "Non spécifié",
                 timestamp,

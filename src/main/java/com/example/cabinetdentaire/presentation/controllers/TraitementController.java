@@ -48,7 +48,7 @@ public class TraitementController {
                 new SimpleStringProperty(cell.getValue().typeActe().description()));
         colCout.setCellValueFactory(cell -> {
             double cout = cell.getValue().coutFinal();
-            return new SimpleStringProperty(String.format("%.2f€", cout));
+            return new SimpleStringProperty(String.format("%.2fDT", cout));
         });
         colStatut.setCellValueFactory(cell ->
                 new SimpleStringProperty(cell.getValue().statut()));

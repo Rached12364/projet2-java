@@ -49,7 +49,7 @@ public record Traitement(
     }
 
     public String resume() {
-        return String.format("Traitement #%d - %s - %s - %s - %.2fdt",
+        return String.format("Traitement #%d - %s - %s - %s - %.2fDT",
                 id, typeActe.description(), patient.getNomComplet(), statut, coutFinal);
     }
 
