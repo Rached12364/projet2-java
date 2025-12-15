@@ -85,11 +85,7 @@
         </VBox>
     </HBox>
 
-    <!-- Boutons d'export -->
-    <HBox spacing="15" alignment="CENTER">
-        <Button text="📄 Exporter PDF" styleClass="primary-button"/>
-        <Button text="📊 Exporter Excel" styleClass="secondary-button"/>
-        <Button text="🔄 Actualiser" styleClass="gradient-button"/>
-    </HBox>
+
+
 
 </VBox>

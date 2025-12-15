@@ -27,7 +27,7 @@
                            style="-fx-text-fill: #dbeafe; -fx-font-size: 13px;"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="apiStatusLabel" text="API: 🔴 Non connectée"
+                <Label fx:id="apiStatusLabel" text="API:connectée"
                        style="-fx-text-fill: #ef4444; -fx-font-weight: bold; -fx-font-size: 14px;
                               -fx-background-color: rgba(255,255,255,0.1); -fx-padding: 5 10; -fx-background-radius: 20;"/>
             </HBox>
@@ -35,18 +35,9 @@
             <!-- Barre de configuration IA -->
             <HBox spacing="15" style="-fx-padding: 15 0 0 0;" alignment="CENTER_LEFT">
 
-                <!-- Sélection du service -->
-                <VBox spacing="5">
-                    <Label text="Service IA:" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
-                    <ComboBox fx:id="apiComboBox" prefWidth="220" style="-fx-background-color: white;"/>
-                </VBox>
 
-                <!-- Sélection du modèle (visible seulement pour service gratuit) -->
-                <VBox spacing="5" fx:id="freeModelSection">
-                    <Label text="Modèle IA:" fx:id="freeModelLabel"
-                           style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
-                    <ComboBox fx:id="freeModelComboBox" prefWidth="220" style="-fx-background-color: white;"/>
-                </VBox>
+
+
 
                 <!-- Champ clé API (visible seulement pour services payants) -->
                 <VBox spacing="5" fx:id="apiKeySection" visible="false">
@@ -249,10 +240,7 @@
                                         <Label text="🤖 Analyse détaillée générée par l'IA"
                                                style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
                                         <Region HBox.hgrow="ALWAYS"/>
-                                        <Button text="📋 Copier le rapport"
-                                                style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-background-radius: 5;"/>
-                                        <Button text="💾 Sauvegarder"
-                                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+
                                     </HBox>
 
                                     <TextArea fx:id="aiResultTextArea"
@@ -486,12 +474,7 @@ MOIS 6:
 
                     <!-- Actions rapides -->
                     <HBox spacing="15" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
-                        <Button text="📄 Générer rapport PDF"
-                                style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
-                                       -fx-background-radius: 5;"/>
-                        <Button text="📤 Exporter résultats"
-                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
-                                       -fx-background-radius: 5;"/>
+
                         <Button text="🔄 Nouvelle analyse"
                                 style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
                                        -fx-background-radius: 5;"/>
@@ -499,8 +482,7 @@ MOIS 6:
                                 style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-weight: bold;
                                        -fx-background-radius: 5;"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="🆓 Service gratuit OpenRouter"
-                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+
                     </HBox>
 
                     <!-- Barre d'information -->

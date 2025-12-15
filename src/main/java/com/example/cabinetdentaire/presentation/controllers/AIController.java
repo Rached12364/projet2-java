@@ -5,24 +5,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import java.io.File;
 
 public class AIController {
 
-    // Déclaration des composants FXML
-    @FXML private ComboBox<String> serviceComboBox;
-    @FXML private CheckBox simulationCheckBox;
-    @FXML private TextField apiKeyField;
+    // Composants FXML
     @FXML private Button testConnectionButton;
     @FXML private TextArea resultArea;
-
-    // Nouveaux composants de ia-view.fxml
-    @FXML private ComboBox<String> apiComboBox;
-    @FXML private ComboBox<String> freeModelComboBox;
-    @FXML private VBox freeModelSection;
-    @FXML private VBox apiKeySection;
     @FXML private Label apiStatusLabel;
     @FXML private Button uploadButton;
     @FXML private Label fileNameLabel;
@@ -33,10 +23,8 @@ public class AIController {
     @FXML private Button analyzeButton;
     @FXML private Label statusLabel;
     @FXML private ProgressIndicator progressIndicator;
-    @FXML private Label modelLabel;
     @FXML private Label currentModelLabel;
     @FXML private TextArea aiResultTextArea;
-    @FXML private Label freeModelLabel;
 
     private AIServiceManager aiManager;
     private File selectedImageFile;
@@ -46,23 +34,6 @@ public class AIController {
     @FXML
     public void initialize() {
         aiManager = new AIServiceManager();
-
-        // Initialiser le comboBox principal
-        apiComboBox.getItems().addAll(
-                "IA Gratuite (OpenRouter)",
-                "Google Gemini Pro",
-                "OpenAI GPT-4 Vision"
-        );
-        apiComboBox.getSelectionModel().selectFirst();
-
-        // Initialiser le comboBox de modèles gratuits
-        freeModelComboBox.getItems().addAll(
-                "Claude 3 Haiku (gratuit)",
-                "GPT-4o Mini (gratuit)",
-                "DeepSeek Chat (gratuit)",
-                "Llama 3.1 8B (gratuit)"
-        );
-        freeModelComboBox.getSelectionModel().selectFirst();
 
         // Initialiser le comboBox du type de radiographie
         xrayTypeCombo.getItems().addAll(
@@ -75,202 +46,77 @@ public class AIController {
                 "Autre"
         );
 
-        // Gestionnaire d'événements
-        apiComboBox.setOnAction(e -> updateUIForSelectedService());
-        simulationCheckBox.setOnAction(e -> handleSimulationModeChange());
-
-        // Mettre à jour le modèle affiché
-        freeModelComboBox.setOnAction(e -> updateModelLabel());
-
-        // Mettre à jour l'UI initiale
-        updateUIForSelectedService();
-        updateModelLabel();
-
         // Initialiser les labels
         apiStatusLabel.setText("API: 🔴 Non connectée");
+        currentModelLabel.setText("Gemini 2.5 Flash");
         statusLabel.setText("🟡 Sélectionnez une radiographie");
         statusLabel.setStyle("-fx-text-fill: #64748b;");
-    }
 
-    private void updateUIForSelectedService() {
-        String selectedService = apiComboBox.getValue();
-
-        if (selectedService == null) return;
-
-        if ("IA Gratuite (OpenRouter)".equals(selectedService)) {
-            // Service gratuit - montre les modèles gratuits
-            freeModelSection.setVisible(true);
-            freeModelSection.setManaged(true);
-            apiKeySection.setVisible(false);
-            apiKeySection.setManaged(false);
-            apiKeyField.clear();
-            freeModelLabel.setText("Modèle IA:");
-
-            // Mettre à jour le service dans le manager
-            aiManager.setCurrentService("IA Gratuite (OpenRouter)");
-
-        } else if ("Google Gemini Pro".equals(selectedService)) {
-            // Google AI
-            freeModelSection.setVisible(false);
-            freeModelSection.setManaged(false);
-            apiKeySection.setVisible(true);
-            apiKeySection.setManaged(true);
-            apiKeyField.setPromptText("Entrez votre clé Google AI (commence par AIza...)");
-            apiKeyField.clear();
-
-            // Mettre à jour le service dans le manager
-            aiManager.setCurrentService("Google Gemini Pro");
-
-        } else if ("OpenAI GPT-4 Vision".equals(selectedService)) {
-            // OpenAI
-            freeModelSection.setVisible(false);
-            freeModelSection.setManaged(false);
-            apiKeySection.setVisible(true);
-            apiKeySection.setManaged(true);
-            apiKeyField.setPromptText("Entrez votre clé OpenAI (commence par sk-...)");
-            apiKeyField.clear();
-
-            // Mettre à jour le service dans le manager
-            aiManager.setCurrentService("OpenAI GPT-4 Vision");
-        }
-    }
-
-    private void updateModelLabel() {
-        String selectedModel = freeModelComboBox.getValue();
-        if (selectedModel != null) {
-            modelLabel.setText(selectedModel);
-            currentModelLabel.setText(selectedModel);
-
-            // Mettre à jour le modèle dans le service gratuit
-            if ("IA Gratuite (OpenRouter)".equals(apiComboBox.getValue())) {
-                aiManager.getFreeAIService().setCurrentModel(convertDisplayNameToModelId(selectedModel));
-            }
-        }
-    }
-
-    private String convertDisplayNameToModelId(String displayName) {
-        switch (displayName) {
-            case "Claude 3 Haiku (gratuit)":
-                return "anthropic/claude-3-haiku:beta";
-            case "GPT-4o Mini (gratuit)":
-                return "openai/gpt-4o-mini";
-            case "DeepSeek Chat (gratuit)":
-                return "deepseek/deepseek-chat";
-            case "Llama 3.1 8B (gratuit)":
-                return "meta-llama/llama-3.1-8b-instruct";
-            default:
-                return "anthropic/claude-3-haiku:beta";
-        }
-    }
-
-    private void handleSimulationModeChange() {
-        boolean simulationMode = simulationCheckBox.isSelected();
-        String selectedService = apiComboBox.getValue();
-
-        if (selectedService == null) return;
-
-        if ("Google Gemini Pro".equals(selectedService)) {
-            aiManager.getGoogleAIService().setSimulationMode(simulationMode);
-        } else if ("OpenAI GPT-4 Vision".equals(selectedService)) {
-            aiManager.getOpenAIService().setSimulationMode(simulationMode);
-        }
-        // FreeAIService n'a pas de mode simulation
+        // Désactiver le bouton d'analyse au démarrage
+        analyzeButton.setDisable(true);
     }
 
     // Méthodes appelées depuis FXML
 
     @FXML
     private void handleTestAPI() {
-        String selectedService = apiComboBox.getValue();
-        String apiKey = apiKeyField.getText();
-        boolean simulationMode = simulationCheckBox.isSelected();
-
-        if (selectedService == null) {
-            updateResult("❌ Veuillez sélectionner un service");
-            return;
-        }
-
         try {
-            boolean success = false;
+            updateResult("🔍 Test de connexion à Gemini Flash...");
 
-            if ("IA Gratuite (OpenRouter)".equals(selectedService)) {
-                // Service gratuit
-                success = aiManager.getFreeAIService().testConnection();
-                if (success) {
-                    apiStatusLabel.setText("API: 🟢 Connectée");
-                    updateResult("✅ Connexion au service gratuit établie!");
-                } else {
-                    apiStatusLabel.setText("API: 🔴 Non connectée");
-                    updateResult("❌ Échec de connexion au service gratuit");
-                }
+            boolean success = aiManager.testConnection();
 
-            } else if ("Google Gemini Pro".equals(selectedService)) {
-                if (!simulationMode && (apiKey == null || apiKey.trim().isEmpty())) {
-                    updateResult("❌ Veuillez entrer une clé API Google AI");
-                    return;
-                }
-
-                // Configurer le service Google AI
-                if (!simulationMode) {
-                    aiManager.getGoogleAIService().setApiKey(apiKey);
-                }
-                aiManager.getGoogleAIService().setSimulationMode(simulationMode);
-
-                // Tester la connexion
-                success = aiManager.getGoogleAIService().testConnection();
-                if (success) {
-                    apiStatusLabel.setText("API: 🟢 Connectée");
-                    updateResult("✅ Connexion Google AI établie!");
-                } else {
-                    apiStatusLabel.setText("API: 🔴 Non connectée");
-                    updateResult("❌ Échec de connexion Google AI");
-                }
-
-            } else if ("OpenAI GPT-4 Vision".equals(selectedService)) {
-                if (!simulationMode && (apiKey == null || apiKey.trim().isEmpty())) {
-                    updateResult("❌ Veuillez entrer une clé API OpenAI");
-                    return;
-                }
-
-                // Configurer le service OpenAI
-                if (!simulationMode) {
-                    aiManager.getOpenAIService().setApiKey(apiKey);
-                }
-                aiManager.getOpenAIService().setSimulationMode(simulationMode);
-
-                // Tester la connexion
-                success = aiManager.getOpenAIService().testConnection();
-                if (success) {
-                    apiStatusLabel.setText("API: 🟢 Connectée");
-                    updateResult("✅ Connexion OpenAI établie!");
-                } else {
-                    apiStatusLabel.setText("API: 🔴 Non connectée");
-                    updateResult("❌ Échec de connexion OpenAI");
-                }
+            if (success) {
+                apiStatusLabel.setText("API: 🟢 Connectée");
+                apiStatusLabel.setStyle("-fx-text-fill: #059669;");
+                updateResult("✅ Connexion Gemini Flash établie avec succès!");
+            } else {
+                apiStatusLabel.setText("API: 🔴 Non connectée");
+                apiStatusLabel.setStyle("-fx-text-fill: #ef4444;");
+                updateResult("❌ Échec de connexion à Gemini Flash");
             }
 
         } catch (Exception e) {
             apiStatusLabel.setText("API: 🔴 Erreur");
-            updateResult("❌ Erreur: " + e.getMessage());
+            apiStatusLabel.setStyle("-fx-text-fill: #ef4444;");
+            updateResult("❌ Erreur de connexion: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
     @FXML
     private void handleSettings() {
-        updateResult("⚙️ Paramètres IA - Cette fonctionnalité est en développement");
+        // Afficher les paramètres Gemini
+        String stats = aiManager.getCacheStatistics();
+        updateResult("⚙️ PARAMÈTRES GEMINI FLASH\n" +
+                "================================\n" +
+                "🌡️ Température: " + aiManager.getTemperature() + "\n" +
+                "📝 Max Tokens: " + aiManager.getMaxTokens() + "\n\n" +
+                stats + "\n\n" +
+                "💡 Utilisez les méthodes du AIServiceManager pour\n" +
+                "   modifier la température et le nombre de tokens.");
     }
 
     @FXML
     private void handleHelp() {
-        updateResult("🆘 Aide IA\n\n" +
-                "1. Sélectionnez un service IA\n" +
-                "2. Configurez votre clé API si nécessaire\n" +
-                "3. Importez une radiographie\n" +
+        updateResult("🆘 AIDE - ANALYSE IA DENTAIRE\n" +
+                "================================\n\n" +
+                "📋 ÉTAPES:\n" +
+                "1. Testez la connexion à Gemini Flash\n" +
+                "2. Importez une radiographie dentaire\n" +
+                "3. Sélectionnez le type de radiographie\n" +
                 "4. Ajoutez les informations du patient (optionnel)\n" +
                 "5. Lancez l'analyse\n\n" +
-                "Service gratuit: Utilise OpenRouter API avec modèles gratuits\n" +
-                "Services payants: Requièrent une clé API valide");
+                "🤖 SERVICE:\n" +
+                "• Modèle: Gemini 2.5 Flash\n" +
+                "• Analyse d'images: ✅\n" +
+                "• Cache intelligent: ✅\n\n" +
+                "🔧 FONCTIONNALITÉS:\n" +
+                "• Rotation d'image (90°)\n" +
+                "• Zoom avant/arrière\n" +
+                "• Réinitialisation de la vue\n\n" +
+                "⚠️ IMPORTANT:\n" +
+                "L'analyse IA est fournie à titre informatif.\n" +
+                "Consultez toujours un dentiste qualifié.");
     }
 
     @FXML
@@ -280,7 +126,7 @@ public class AIController {
 
         // Filtres pour les images
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif"),
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.webp"),
                 new FileChooser.ExtensionFilter("Tous les fichiers", "*.*")
         );
 
@@ -307,7 +153,7 @@ public class AIController {
             statusLabel.setStyle("-fx-text-fill: #059669;");
 
             updateResult("✅ Image chargée: " + selectedImageFile.getName() +
-                    "\n📏 Taille: " + (selectedImageFile.length() / 1024) + " KB");
+                    "\n📏 Taille: " + String.format("%.1f", selectedImageFile.length() / 1024.0) + " KB");
         } else {
             updateResult("❌ Aucun fichier sélectionné");
         }
@@ -318,7 +164,7 @@ public class AIController {
         if (imageView.getImage() != null) {
             imageRotation += 90;
             imageView.setRotate(imageRotation);
-            updateResult("↻ Image pivotée de 90°");
+            updateResult("↻ Image pivotée de 90° (rotation totale: " + imageRotation + "°)");
         }
     }
 
@@ -328,7 +174,7 @@ public class AIController {
             imageScale *= 1.2;
             imageView.setScaleX(imageScale);
             imageView.setScaleY(imageScale);
-            updateResult("🔍 Zoom avant");
+            updateResult("🔍 Zoom avant (x" + String.format("%.1f", imageScale) + ")");
         }
     }
 
@@ -338,7 +184,7 @@ public class AIController {
             imageScale /= 1.2;
             imageView.setScaleX(imageScale);
             imageView.setScaleY(imageScale);
-            updateResult("🔍 Zoom arrière");
+            updateResult("🔍 Zoom arrière (x" + String.format("%.1f", imageScale) + ")");
         }
     }
 
@@ -350,7 +196,7 @@ public class AIController {
             imageView.setRotate(0);
             imageView.setScaleX(1.0);
             imageView.setScaleY(1.0);
-            updateResult("🔄 Vue réinitialisée");
+            updateResult("🔄 Vue réinitialisée (rotation: 0°, zoom: x1.0)");
         }
     }
 
@@ -358,12 +204,13 @@ public class AIController {
     private void handleAnalyze() {
         if (selectedImageFile == null) {
             updateResult("❌ Veuillez d'abord sélectionner une image");
+            statusLabel.setText("❌ Aucune image sélectionnée");
+            statusLabel.setStyle("-fx-text-fill: #ef4444;");
             return;
         }
 
         // Variables finales pour le lambda
         final File imageFile = selectedImageFile;
-        final String selectedService = apiComboBox.getValue();
         final String patientId = patientIdField.getText();
         final String xrayType = xrayTypeCombo.getValue() != null ? xrayTypeCombo.getValue() : "Non spécifié";
         final String patientInfo = descriptionTextArea.getText();
@@ -376,45 +223,19 @@ public class AIController {
         // Afficher l'indicateur de progression
         progressIndicator.setVisible(true);
         analyzeButton.setDisable(true);
-        statusLabel.setText("🔬 Analyse en cours...");
+        statusLabel.setText("🔬 Analyse en cours avec Gemini Flash...");
         statusLabel.setStyle("-fx-text-fill: #f59e0b;");
+        updateResult("🔬 Démarrage de l'analyse IA...");
 
         // Lancer l'analyse dans un thread séparé
         new Thread(() -> {
             try {
-                String result = "";
-
-                if (selectedService == null) {
-                    result = "❌ Veuillez sélectionner un service IA";
-                } else if ("IA Gratuite (OpenRouter)".equals(selectedService)) {
-                    // Utiliser le service gratuit
-                    result = aiManager.getFreeAIService().analyzeImage(
-                            imageFile,
-                            xrayType,
-                            fullPatientInfo
-                    );
-
-                } else if ("Google Gemini Pro".equals(selectedService)) {
-                    // Utiliser Google AI
-                    result = aiManager.getGoogleAIService().analyzeImage(
-                            imageFile,
-                            xrayType,
-                            fullPatientInfo
-                    );
-
-                } else if ("OpenAI GPT-4 Vision".equals(selectedService)) {
-                    // Utiliser OpenAI
-                    result = aiManager.getOpenAIService().analyzeImage(
-                            imageFile,
-                            xrayType,
-                            fullPatientInfo
-                    );
-
-                } else {
-                    result = "❌ Service IA non reconnu";
-                }
-
-                final String finalResult = result;
+                // Analyser avec Gemini Flash
+                String result = aiManager.analyzeImage(
+                        imageFile,
+                        xrayType,
+                        fullPatientInfo
+                );
 
                 // Mettre à jour l'UI dans le thread JavaFX
                 javafx.application.Platform.runLater(() -> {
@@ -424,8 +245,9 @@ public class AIController {
                     statusLabel.setStyle("-fx-text-fill: #059669;");
 
                     // Afficher le résultat
-                    aiResultTextArea.setText(finalResult);
-                    updateResult("✅ Analyse terminée avec succès!");
+                    aiResultTextArea.setText(result);
+                    updateResult("✅ Analyse terminée avec succès!\n" +
+                            "📊 Résultats affichés dans la zone de texte principale.");
                 });
 
             } catch (Exception e) {
@@ -437,8 +259,18 @@ public class AIController {
                     statusLabel.setText("❌ Échec de l'analyse");
                     statusLabel.setStyle("-fx-text-fill: #ef4444;");
 
-                    updateResult("❌ Erreur lors de l'analyse: " + errorMessage);
-                    aiResultTextArea.setText("❌ Erreur d'analyse:\n" + errorMessage);
+                    String errorReport = "❌ ERREUR D'ANALYSE\n" +
+                            "================================\n" +
+                            "Message: " + errorMessage + "\n\n" +
+                            "💡 Vérifiez:\n" +
+                            "• La connexion à l'API Gemini\n" +
+                            "• Le format de l'image\n" +
+                            "• Votre connexion internet\n\n" +
+                            "Si le problème persiste, utilisez\n" +
+                            "l'analyse de secours générée automatiquement.";
+
+                    updateResult(errorReport);
+                    aiResultTextArea.setText(errorReport);
                     e.printStackTrace();
                 });
             }
@@ -457,10 +289,14 @@ public class AIController {
         descriptionTextArea.clear();
         aiResultTextArea.clear();
         analyzeButton.setDisable(true);
+        imageRotation = 0;
+        imageScale = 1.0;
+
         statusLabel.setText("🟡 Sélectionnez une radiographie");
         statusLabel.setStyle("-fx-text-fill: #64748b;");
 
-        updateResult("🗑️ Interface réinitialisée");
+        updateResult("🗑️ Interface réinitialisée\n" +
+                "Prêt pour une nouvelle analyse.");
     }
 
     @FXML
@@ -470,37 +306,21 @@ public class AIController {
 
     @FXML
     private void handleSaveConfiguration() {
-        String selectedService = apiComboBox.getValue();
-        String apiKey = apiKeyField.getText();
-        boolean simulationMode = simulationCheckBox.isSelected();
-
-        if (selectedService == null) {
-            updateResult("❌ Veuillez sélectionner un service");
-            return;
-        }
-
         try {
-            if ("Google Gemini Pro".equals(selectedService)) {
-                aiManager.getGoogleAIService().setApiKey(apiKey);
-                aiManager.getGoogleAIService().setSimulationMode(simulationMode);
-                updateResult("✅ Configuration Google AI sauvegardée");
+            // Afficher les statistiques actuelles
+            aiManager.printStatistics();
 
-            } else if ("OpenAI GPT-4 Vision".equals(selectedService)) {
-                aiManager.getOpenAIService().setApiKey(apiKey);
-                aiManager.getOpenAIService().setSimulationMode(simulationMode);
-                updateResult("✅ Configuration OpenAI sauvegardée");
-
-            } else {
-                // Sauvegarder le modèle sélectionné pour le service gratuit
-                String selectedModel = freeModelComboBox.getValue();
-                if (selectedModel != null) {
-                    aiManager.getFreeAIService().setCurrentModel(convertDisplayNameToModelId(selectedModel));
-                }
-                updateResult("✅ Configuration service gratuit sauvegardée");
-            }
+            updateResult("✅ CONFIGURATION GEMINI FLASH\n" +
+                    "================================\n" +
+                    "🌡️ Température: " + aiManager.getTemperature() + "\n" +
+                    "📝 Max Tokens: " + aiManager.getMaxTokens() + "\n" +
+                    "💾 Cache: " + aiManager.getCacheSize() + " analyses\n\n" +
+                    "Configuration en mémoire active.\n" +
+                    "Les paramètres peuvent être modifiés via\n" +
+                    "setTemperature() et setMaxTokens().");
 
         } catch (Exception e) {
-            updateResult("❌ Erreur lors de la sauvegarde: " + e.getMessage());
+            updateResult("❌ Erreur lors de l'affichage de la configuration: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -508,6 +328,18 @@ public class AIController {
     @FXML
     private void handleAnalyzeImage() {
         handleAnalyze();
+    }
+
+    @FXML
+    private void handleClearCache() {
+        try {
+            int cacheSize = aiManager.getCacheSize();
+            aiManager.clearAllCaches();
+            updateResult("🗑️ Cache vidé avec succès\n" +
+                    "Nombre d'analyses supprimées: " + cacheSize);
+        } catch (Exception e) {
+            updateResult("❌ Erreur lors du vidage du cache: " + e.getMessage());
+        }
     }
 
     // Méthode utilitaire pour mettre à jour la zone de résultat

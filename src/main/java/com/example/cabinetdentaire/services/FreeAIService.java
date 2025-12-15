@@ -7,6 +7,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.URI;
+
+import com.google.genai.types.Image;
 import org.json.JSONObject;
 import org.json.JSONArray;
 import java.time.LocalDateTime;
@@ -32,10 +34,6 @@ public class FreeAIService {
     // Modèles gratuits disponibles
     public enum FreeModel {
         // Modèles OpenRouter
-        CLAUDE_3_HAIKU("anthropic/claude-3-haiku:beta", "Claude 3 Haiku (gratuit)", true, true, ModelProvider.OPENROUTER),
-        GPT_4O_MINI("openai/gpt-4o-mini", "GPT-4o Mini (gratuit)", true, true, ModelProvider.OPENROUTER),
-        DEEPSEEK_CHAT("deepseek/deepseek-chat", "DeepSeek Chat (gratuit)", true, false, ModelProvider.OPENROUTER),
-        LLAMA_3_1_8B("meta-llama/llama-3.1-8b-instruct", "Llama 3.1 8B (gratuit)", true, false, ModelProvider.OPENROUTER),
 
         // Modèles Gemini
         GEMINI_2_FLASH("gemini-2.0-flash-exp", "Gemini 2.0 Flash ⚡ (Google)", true, true, ModelProvider.GEMINI),
@@ -77,7 +75,7 @@ public class FreeAIService {
     public FreeAIService() {
         System.out.println("🤖 Service IA gratuit (OpenRouter + Gemini) initialisé");
         try {
-            geminiClient = new Client(GEMINI_API_KEY);
+            geminiClient = new Client();
             System.out.println("✅ Client Gemini initialisé");
         } catch (Exception e) {
             System.err.println("⚠️ Erreur initialisation Gemini: " + e.getMessage());
@@ -135,40 +133,26 @@ public class FreeAIService {
 
             String prompt = buildImageAnalysisPrompt(imageType, patientInfo);
 
-            GenerateContentResponse response;
+            // Lire les octets de l'image
+            byte[] imageBytes = Files.readAllBytes(imageFile.toPath());
+            String mimeType = getMimeType(imageFile);
 
-            if (model.supportsImages()) {
-                // Analyser avec image
-                byte[] imageBytes = Files.readAllBytes(imageFile.toPath());
-                String base64Image = Base64.getEncoder().encodeToString(imageBytes);
-                String mimeType = getMimeType(imageFile);
+            // Créer le contenu multimodal : texte + image
+            Content content = Content.fromParts(
+                    Part.fromText(prompt),
+                    Part.fromBytes(imageBytes, mimeType) // image inline via bytes
+            );
 
-                // Créer le contenu avec texte + image
-                Content content = Content.newBuilder()
-                        .addPart(Part.text(prompt))
-                        .addPart(Part.inlineData(mimeType, base64Image))
-                        .build();
-
-                response = geminiClient.models.generateContent(
-                        model.getModelId(),
-                        content,
-                        null
-                );
-            } else {
-                // Analyser en mode texte uniquement
-                response = geminiClient.models.generateContent(
-                        model.getModelId(),
-                        prompt,
-                        null
-                );
-            }
+            GenerateContentResponse response = geminiClient.models.generateContent(
+                    model.getModelId(),
+                    content,
+                    null
+            );
 
             long elapsedTime = System.currentTimeMillis() - startTime;
             System.out.println("✅ Réponse Gemini reçue en " + elapsedTime + "ms");
 
-            String resultText = response.text();
-
-            return formatGeminiResponse(resultText, model, elapsedTime, model.supportsImages());
+            return formatGeminiResponse(response.text(), model, elapsedTime, true);
 
         } catch (Exception e) {
             System.err.println("❌ Erreur Gemini: " + e.getMessage());

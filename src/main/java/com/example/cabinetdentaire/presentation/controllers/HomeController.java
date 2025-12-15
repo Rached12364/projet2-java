@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.web.WebView;
 import javafx.scene.web.WebEngine;
+import javafx.concurrent.Worker;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
@@ -136,9 +137,42 @@ public class HomeController implements Initializable {
         webEngine = model3dWebView.getEngine();
         webEngine.setJavaScriptEnabled(true);
 
-        // Charger la page 3D
+        // Charger la page 3D avec gestion de l'état
         URL modelUrl = getClass().getResource("/web/3d-mouth.html");
         if (modelUrl != null) {
+            webEngine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
+                if (newState == Worker.State.SUCCEEDED) {
+                    System.out.println("✅ Page HTML chargée avec succès");
+                    // Attendre que la page soit complètement chargée avant d'exécuter le script
+                    Platform.runLater(() -> {
+                        try {
+                            // Vérifier si la fonction existe avant de l'appeler
+                            Object result = webEngine.executeScript("typeof setupCube3D");
+                            if (result != null && "function".equals(result.toString())) {
+                                webEngine.executeScript("setupCube3D();");
+                                System.out.println("✅ Fonction setupCube3D appelée avec succès");
+                            } else {
+                                System.out.println("⚠️ Fonction setupCube3D non trouvée dans le HTML");
+                                // Créer la fonction si elle n'existe pas
+                                webEngine.executeScript(
+                                        "function setupCube3D() { console.log('Fonction setupCube3D appelée'); }" +
+                                                "setupCube3D();"
+                                );
+                            }
+                        } catch (Exception e) {
+                            System.err.println("⚠️ Erreur lors de l'exécution du script: " + e.getMessage());
+                            // Créer une fonction de secours
+                            webEngine.executeScript(
+                                    "console.log('Script de secours exécuté');" +
+                                            "window.setupCube3D = function() { console.log('Setup 3D activé'); };"
+                            );
+                        }
+                    });
+                } else if (newState == Worker.State.FAILED) {
+                    System.err.println("❌ Échec du chargement de la page HTML");
+                }
+            });
+
             webEngine.load(modelUrl.toString());
             System.out.println("🌐 Modèle 3D chargé : " + modelUrl);
         } else {
@@ -175,9 +209,15 @@ public class HomeController implements Initializable {
         if (zoomSlider != null) {
             zoomSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
                 int zoomValue = newVal.intValue();
-                zoomValueLabel.setText(zoomValue + "%");
+                if (zoomValueLabel != null) {
+                    zoomValueLabel.setText(zoomValue + "%");
+                }
                 if (webEngine != null) {
-                    webEngine.executeScript("setZoomLevel(" + zoomValue + ")");
+                    try {
+                        webEngine.executeScript("setZoomLevel(" + zoomValue + ")");
+                    } catch (Exception e) {
+                        System.err.println("⚠️ Erreur lors du zoom: " + e.getMessage());
+                    }
                 }
             });
         }
@@ -185,12 +225,18 @@ public class HomeController implements Initializable {
         if (opacitySlider != null) {
             opacitySlider.valueProperty().addListener((obs, oldVal, newVal) -> {
                 int opacityValue = newVal.intValue();
-                opacityValueLabel.setText(opacityValue + "%");
+                if (opacityValueLabel != null) {
+                    opacityValueLabel.setText(opacityValue + "%");
+                }
                 if (triangleStatusText != null) {
                     triangleStatusText.setText("Transparence: " + opacityValue + "%");
                 }
                 if (webEngine != null) {
-                    webEngine.executeScript("setModelOpacity(" + (opacityValue / 100.0) + ")");
+                    try {
+                        webEngine.executeScript("setModelOpacity(" + (opacityValue / 100.0) + ")");
+                    } catch (Exception e) {
+                        System.err.println("⚠️ Erreur lors du réglage de l'opacité: " + e.getMessage());
+                    }
                 }
             });
         }
@@ -198,9 +244,15 @@ public class HomeController implements Initializable {
         // Wireframe toggle
         if (wireframeToggle != null) {
             wireframeToggle.selectedProperty().addListener((obs, oldVal, newVal) -> {
-                renderModeLabel.setText(newVal ? "Mode: Fil de Fer" : "Mode: Réel");
+                if (renderModeLabel != null) {
+                    renderModeLabel.setText(newVal ? "Mode: Fil de Fer" : "Mode: Réel");
+                }
                 if (webEngine != null) {
-                    webEngine.executeScript("toggleWireframe(" + newVal + ")");
+                    try {
+                        webEngine.executeScript("toggleWireframe(" + newVal + ")");
+                    } catch (Exception e) {
+                        System.err.println("⚠️ Erreur lors du changement de mode: " + e.getMessage());
+                    }
                 }
             });
         }
@@ -211,6 +263,11 @@ public class HomeController implements Initializable {
         if (upperViewBtn != null) upperViewBtn.setToggleGroup(viewToggleGroup);
         if (lowerViewBtn != null) lowerViewBtn.setToggleGroup(viewToggleGroup);
         if (explodedViewBtn != null) explodedViewBtn.setToggleGroup(viewToggleGroup);
+
+        // Initialiser la vue par défaut
+        if (fullViewBtn != null) {
+            fullViewBtn.setSelected(true);
+        }
     }
 
     private void initializeValues() {
@@ -573,7 +630,11 @@ public class HomeController implements Initializable {
         }
 
         if (webEngine != null) {
-            webEngine.executeScript("toggleAutoRotation(" + isAutoRotating + ")");
+            try {
+                webEngine.executeScript("toggleAutoRotation(" + isAutoRotating + ")");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du toggle rotation: " + e.getMessage());
+            }
         }
 
         if (isAutoRotating) {
@@ -593,7 +654,11 @@ public class HomeController implements Initializable {
         }
 
         if (webEngine != null) {
-            webEngine.executeScript("toggleAutoRotation(false)");
+            try {
+                webEngine.executeScript("toggleAutoRotation(false)");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors de l'arrêt de la rotation: " + e.getMessage());
+            }
         }
 
         if (autoRotateBtn != null) autoRotateBtn.getStyleClass().remove("active");
@@ -603,7 +668,11 @@ public class HomeController implements Initializable {
     @FXML
     private void resetView() {
         if (webEngine != null) {
-            webEngine.executeScript("resetView()");
+            try {
+                webEngine.executeScript("resetView()");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors de la réinitialisation: " + e.getMessage());
+            }
         }
         showAlert("Réinitialisation", "Vue réinitialisée avec succès", AlertType.INFORMATION);
     }
@@ -630,7 +699,11 @@ public class HomeController implements Initializable {
     private void setFullView() {
         if (viewModeLabel != null) viewModeLabel.setText("Vue: Bouche Complète");
         if (webEngine != null) {
-            webEngine.executeScript("setViewMode('full')");
+            try {
+                webEngine.executeScript("setViewMode('full')");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du changement de vue: " + e.getMessage());
+            }
         }
         if (fullViewBtn != null) fullViewBtn.setSelected(true);
     }
@@ -639,7 +712,11 @@ public class HomeController implements Initializable {
     private void setUpperView() {
         if (viewModeLabel != null) viewModeLabel.setText("Vue: Arcade Supérieure");
         if (webEngine != null) {
-            webEngine.executeScript("setViewMode('upper')");
+            try {
+                webEngine.executeScript("setViewMode('upper')");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du changement de vue: " + e.getMessage());
+            }
         }
         if (upperViewBtn != null) upperViewBtn.setSelected(true);
     }
@@ -648,7 +725,11 @@ public class HomeController implements Initializable {
     private void setLowerView() {
         if (viewModeLabel != null) viewModeLabel.setText("Vue: Arcade Inférieure");
         if (webEngine != null) {
-            webEngine.executeScript("setViewMode('lower')");
+            try {
+                webEngine.executeScript("setViewMode('lower')");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du changement de vue: " + e.getMessage());
+            }
         }
         if (lowerViewBtn != null) lowerViewBtn.setSelected(true);
     }
@@ -657,7 +738,11 @@ public class HomeController implements Initializable {
     private void setExplodedView() {
         if (viewModeLabel != null) viewModeLabel.setText("Vue: Explosée");
         if (webEngine != null) {
-            webEngine.executeScript("setViewMode('exploded')");
+            try {
+                webEngine.executeScript("setViewMode('exploded')");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du changement de vue: " + e.getMessage());
+            }
         }
         if (explodedViewBtn != null) explodedViewBtn.setSelected(true);
     }
@@ -700,7 +785,11 @@ public class HomeController implements Initializable {
 
     private void executeColorScript(String color) {
         if (webEngine != null) {
-            webEngine.executeScript("setModelColor('" + color + "')");
+            try {
+                webEngine.executeScript("setModelColor('" + color + "')");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors du changement de couleur: " + e.getMessage());
+            }
         }
     }
 
@@ -739,7 +828,11 @@ public class HomeController implements Initializable {
 
         // Réinitialiser la vue 3D
         if (webEngine != null) {
-            webEngine.executeScript("resetAll()");
+            try {
+                webEngine.executeScript("resetAll()");
+            } catch (Exception e) {
+                System.err.println("⚠️ Erreur lors de la réinitialisation totale: " + e.getMessage());
+            }
         }
 
         // Réinitialiser le cube
@@ -751,12 +844,14 @@ public class HomeController implements Initializable {
     // ==================== MÉTHODES UTILITAIRES ====================
 
     private void updateStats(int triangles, int vertices, int fps, int memoryMB) {
-        if (triangleCountLabel != null) triangleCountLabel.setText(String.format("%,d", triangles));
-        if (vertexCountLabel != null) vertexCountLabel.setText(String.format("%,d", vertices));
-        if (fpsLabel != null) fpsLabel.setText(fps + "");
-        if (memoryLabel != null) memoryLabel.setText(memoryMB + " MB");
-        if (triangleStatusText != null) triangleStatusText.setText("Triangles: " + String.format("%,d", triangles));
-        if (fpsStatusText != null) fpsStatusText.setText("FPS: " + fps);
+        Platform.runLater(() -> {
+            if (triangleCountLabel != null) triangleCountLabel.setText(String.format("%,d", triangles));
+            if (vertexCountLabel != null) vertexCountLabel.setText(String.format("%,d", vertices));
+            if (fpsLabel != null) fpsLabel.setText(fps + "");
+            if (memoryLabel != null) memoryLabel.setText(memoryMB + " MB");
+            if (triangleStatusText != null) triangleStatusText.setText("Triangles: " + String.format("%,d", triangles));
+            if (fpsStatusText != null) fpsStatusText.setText("FPS: " + fps);
+        });
     }
 
     private void showAlert(String title, String message, AlertType type) {

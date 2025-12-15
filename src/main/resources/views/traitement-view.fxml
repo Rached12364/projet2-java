@@ -31,7 +31,7 @@
                 <Label text="Type d'acte:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="label-subtitle"/>
                 <ComboBox fx:id="typeActeComboBox" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="combo-box"/>
 
-                <Label text="Coût (€):" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="label-subtitle"/>
+                <Label text="Coût (DT):" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="label-subtitle"/>
                 <TextField fx:id="coutField" promptText="Montant du traitement" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="text-field"/>
             </GridPane>
 

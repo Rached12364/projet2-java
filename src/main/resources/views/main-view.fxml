@@ -58,7 +58,7 @@
 
                 <!-- Informations du docteur -->
                 <VBox alignment="CENTER" spacing="2" styleClass="profile-info">
-                    <Label text="Dr. Rachel" styleClass="profile-name"/>
+                    <Label text="Dr. Rached" styleClass="profile-name"/>
                     <Label text="Chirurgien-Dentiste" styleClass="profile-title"/>
                 </VBox>
 

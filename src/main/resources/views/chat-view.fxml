@@ -6,245 +6,239 @@
 <?import javafx.geometry.*?>
 <?import javafx.collections.FXCollections?>
 
+<?import javafx.scene.shape.Circle?>
+
 <?import java.lang.String?>
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.cabinetdentaire.presentation.controllers.AIController"
-            stylesheets="@ia.css">
+            fx:controller="com.example.cabinetdentaire.presentation.controllers.ChatController"
+            style="-fx-background-color: #f5f7fa;">
 
-    <!-- EN-TÊTE -->
+    <!-- En-tête -->
     <top>
-        <VBox style="-fx-background-color: linear-gradient(to right, #2c3e50, #4a6491); -fx-padding: 20;">
-            <HBox spacing="15" alignment="CENTER_LEFT">
-                <ImageView>
-                    <Image url="@/images/ai-icon.png" />
-                </ImageView>
-                <VBox>
-                    <Label text="🤖 Intelligence Artificielle Dentaire"
-                           style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
-                    <Label text="Analyse automatique des radiographies et diagnostics assistés"
-                           style="-fx-text-fill: #bdc3c7; -fx-font-size: 14px;"/>
-                </VBox>
+        <HBox style="-fx-background-color: linear-gradient(to right, #6A11CB, #8B5FBF); -fx-background-radius: 0 0 20 20; -fx-padding: 15;"
+              alignment="CENTER_LEFT" spacing="15">
+            <Button text="←" style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-size: 18px; -fx-background-radius: 20; -fx-padding: 5 10;"
+                    onAction="#handleBack"/>
+            <VBox>
+                <Label fx:id="chatTitleLabel" text="💬 Chat - Secrétariat"
+                       style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0.5, 0, 1);"/>
+                <Label fx:id="onlineStatusLabel" text="🟢 Connecté - Cabinet Dentaire"
+                       style="-fx-text-fill: #e0e0e0; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="📞 Appel" style="-fx-background-color: rgba(39, 174, 96, 0.9); -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 20; -fx-padding: 8 15;"
+                        onAction="#handleCall"/>
+                <Button text="📹 Vidéo" style="-fx-background-color: rgba(52, 152, 219, 0.9); -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 20; -fx-padding: 8 15;"
+                        onAction="#handleVideo"/>
+                <Button text="🇫🇷" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 22px; -fx-padding: 5;">
+                    <tooltip>
+                        <Tooltip text="Cabinet Dentaire Français 🇫🇷"/>
+                    </tooltip>
+                </Button>
+                <Button text="⚙️" style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-size: 18px; -fx-background-radius: 20; -fx-padding: 8;"
+                        onAction="#handleSettings"/>
             </HBox>
-
-            <!-- Navigation rapide -->
-            <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
-                <Button text="📁 Nouvelle analyse"
-                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                <Button text="📊 Historique"
-                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white;"/>
-                <Button text="⚙️ Paramètres IA"
-                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white;"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="Status: " style="-fx-text-fill: white;"/>
-                <Label fx:id="statusLabel" text="🟢 Connecté"
-                       style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
-            </HBox>
-        </VBox>
+        </HBox>
     </top>
 
-    <!-- CONTENU PRINCIPAL -->
+    <!-- Zone centrale - Messages -->
     <center>
-        <SplitPane dividerPositions="0.4" style="-fx-background-color: #f5f7fa;">
+        <VBox spacing="0">
+            <!-- Sélection du destinataire -->
+            <HBox style="-fx-background-color: white; -fx-padding: 12; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;"
+                  alignment="CENTER" spacing="10">
+                <Label text="📞 Destinataire :" style="-fx-text-fill: #6A11CB; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <ComboBox fx:id="recipientComboBox" prefWidth="250" style="-fx-background-color: #f8f9fa; -fx-background-radius: 20; -fx-border-color: #8B5FBF; -fx-border-width: 1.5;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Secrétariat"/>
+                            <String fx:value="Dr. Martin"/>
+                            <String fx:value="Laboratoire Dentaire"/>
+                            <String fx:value="Infirmière Sarah"/>
+                            <String fx:value="Toute l'équipe"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🗑️ Tout effacer" style="-fx-background-color: transparent; -fx-text-fill: #e74c3c; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-color: #e74c3c; -fx-border-width: 1.5; -fx-border-radius: 15;"
+                        onAction="#clearChat">
+                    <tooltip>
+                        <Tooltip text="Effacer tout le chat"/>
+                    </tooltip>
+                </Button>
+                <Button text="💾 Exporter" style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-color: #3498db; -fx-border-width: 1.5; -fx-border-radius: 15;"
+                        onAction="#exportChat">
+                    <tooltip>
+                        <Tooltip text="Exporter la conversation"/>
+                    </tooltip>
+                </Button>
+            </HBox>
 
-            <!-- PANEL GAUCHE : UPLOAD ET IMAGE -->
-            <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: white;">
-
-                <!-- Section Upload -->
-                <VBox spacing="10">
-                    <Label text="1. Importer une radiographie"
-                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-
-                    <Button fx:id="uploadButton" text="📤 Parcourir les fichiers..."
-                            onAction="#handleUploadImage"
-                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20;"/>
-
-                    <Label fx:id="fileNameLabel" text="Aucun fichier sélectionné"
-                           style="-fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
-                </VBox>
-
-                <!-- Aperçu image -->
-                <VBox spacing="10">
-                    <Label text="Aperçu de la radiographie"
-                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-
-                    <StackPane fx:id="imageContainer"
-                               style="-fx-border-color: #ddd; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-color: #f8f9fa;">
-                        <ImageView fx:id="imageView"
-                                   fitHeight="300"
-                                   preserveRatio="true">
-                            <image>
-                                <Image url="@/images/placeholder-xray.png" />
-                            </image>
-                        </ImageView>
-                        <Label fx:id="imagePlaceholder" text="📷 Aperçu de la radiographie"
-                               style="-fx-text-fill: #95a5a6; -fx-font-size: 16px;"
-                               visible="true"/>
-                    </StackPane>
-
-                    <HBox spacing="10" alignment="CENTER">
-                        <Button text="🔄 Rotation" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
-                        <Button text="🔍 Zoom" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
-                        <Button text="✂️ Recadrer" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
-                    </HBox>
-                </VBox>
-
-                <!-- Informations patient -->
-                <VBox spacing="10">
-                    <Label text="2. Informations patient"
-                           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-
-                    <GridPane hgap="10" vgap="10">
-                        <Label text="ID Patient:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                        <TextField fx:id="patientIdField" promptText="PT-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-
-                        <Label text="Type radiographie:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                        <ComboBox fx:id="xrayTypeCombo" promptText="Sélectionnez un type" GridPane.rowIndex="1" GridPane.columnIndex="1">
-                            <items>
-                                <FXCollections fx:factory="observableArrayList">
-                                    <String value="Panoramique"/>
-                                    <String value="Rétro-alvéolaire"/>
-                                    <String value="Bite-wing"/>
-                                    <String value="Périapicale"/>
-                                    <String value="Céphalométrique"/>
-                                    <String value="CBCT (3D)"/>
-                                </FXCollections>
-                            </items>
-                        </ComboBox>
-
-                        <Label text="Description:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                        <TextArea fx:id="descriptionTextArea"
-                                  promptText="Notes cliniques, symptômes, antécédents..."
-                                  wrapText="true"
-                                  prefRowCount="4"
-                                  GridPane.rowIndex="2" GridPane.columnIndex="1"
-                                  GridPane.columnSpan="2"/>
-                    </GridPane>
-                </VBox>
-
-                <!-- Bouton Analyse -->
-                <Button fx:id="analyzeButton" text="🔬 Lancer l'analyse IA"
-                        onAction="#handleAnalyze"
-                        style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15;"
-                        disable="true"/>
-            </VBox>
-
-            <!-- PANEL DROIT : RÉSULTATS -->
-            <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #f8f9fa;">
-
-                <!-- En-tête résultats -->
-                <HBox spacing="15" alignment="CENTER_LEFT">
-                    <Label text="📋 Résultats de l'analyse"
-                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-                    <Region HBox.hgrow="ALWAYS"/>
-                    <ProgressIndicator fx:id="progressIndicator" visible="false"/>
-                    <Label fx:id="analysisTimeLabel" text="Temps: --"
-                           style="-fx-text-fill: #7f8c8d;"/>
-                </HBox>
-
-                <!-- Onglets résultats -->
-                <TabPane tabClosingPolicy="UNAVAILABLE">
-
-                    <!-- Tab 1 : Rapport complet -->
-                    <Tab text="📄 Rapport détaillé">
-                        <VBox spacing="10">
-                            <TextArea fx:id="aiResultTextArea"
-                                      editable="false"
-                                      wrapText="true"
-                                      prefRowCount="20"
-                                      style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;"/>
-                        </VBox>
-                    </Tab>
-
-                    <!-- Tab 2 : Diagnostic -->
-                    <Tab text="⚕️ Diagnostic">
-                        <VBox spacing="15" style="-fx-padding: 15;">
-                            <HBox spacing="20">
-                                <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8;">
-                                    <Label text="Niveau d'urgence" style="-fx-font-weight: bold;"/>
-                                    <Label fx:id="urgencyLabel" text="Niveau 2"
-                                           style="-fx-font-size: 24px; -fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
-                                    <ProgressBar fx:id="urgencyBar" progress="0.4" prefWidth="200"/>
-                                    <Label text="Surveillance recommandée" style="-fx-text-fill: #7f8c8d;"/>
-                                </VBox>
-
-                                <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8;">
-                                    <Label text="Score de santé" style="-fx-font-weight: bold;"/>
-                                    <Label fx:id="healthScoreLabel" text="78/100"
-                                           style="-fx-font-size: 24px; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
-                                    <ProgressBar fx:id="healthScoreBar" progress="0.78" prefWidth="200"/>
-                                    <Label text="Bon état général" style="-fx-text-fill: #7f8c8d;"/>
-                                </VBox>
-                            </HBox>
-
-                            <Label text="Pathologies détectées:" style="-fx-font-weight: bold;"/>
-                            <ListView fx:id="pathologiesList" prefHeight="150">
-                                <!-- Items seront ajoutés dynamiquement -->
-                            </ListView>
-                        </VBox>
-                    </Tab>
-
-                    <!-- Tab 3 : Recommandations -->
-                    <Tab text="💡 Recommandations">
-                        <VBox spacing="15" style="-fx-padding: 15;">
-                            <Label text="Traitements recommandés:" style="-fx-font-weight: bold;"/>
-                            <TableView fx:id="treatmentsTable" prefHeight="200">
-                                <columns>
-                                    <TableColumn text="Traitement" prefWidth="200"/>
-                                    <TableColumn text="Priorité" prefWidth="100"/>
-                                    <TableColumn text="Coût estimé" prefWidth="120"/>
-                                </columns>
-                            </TableView>
-
-                            <Label text="Conseils patient:" style="-fx-font-weight: bold;"/>
-                            <TextArea fx:id="patientAdviceTextArea"
-                                      editable="false"
-                                      wrapText="true"
-                                      prefRowCount="4"
-                                      style="-fx-background-color: white;"/>
-                        </VBox>
-                    </Tab>
-                </TabPane>
-
-                <!-- Actions -->
-                <HBox spacing="15" alignment="CENTER">
-                    <Button text="📄 Générer rapport PDF"
-                            onAction="#handleGenerateReport"
-                            style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-padding: 10 20;"/>
-
-                    <Button text="📤 Exporter résultats"
-                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20;"/>
-
-                    <Button text="🗑️ Effacer tout"
-                            onAction="#handleClear"
-                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 10 20;"/>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <CheckBox fx:id="simulationCheckBox"
-                              text="Mode simulation"
-                              selected="true"
-                              style="-fx-font-weight: bold;"/>
-                </HBox>
-            </VBox>
-        </SplitPane>
+            <!-- Zone des messages -->
+            <ScrollPane fx:id="chatScrollPane" style="-fx-background: transparent; -fx-border-color: transparent;"
+                        fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox fx:id="chatContainer" spacing="15" style="-fx-padding: 20; -fx-background-color: #f8f9fa;"/>
+            </ScrollPane>
+        </VBox>
     </center>
 
-    <!-- PIED DE PAGE -->
+    <!-- Zone de saisie -->
     <bottom>
-        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 15; -fx-background-color: #2c3e50;">
-            <Label text="🤖 Cabinet Dentaire AI v1.0"
-                   style="-fx-text-fill: #ecf0f1;"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="apiStatusLabel" text="API: 🟢 Connectée"
-                   style="-fx-text-fill: #2ecc71;"/>
-            <Label text="|" style="-fx-text-fill: #7f8c8d;"/>
-            <Label fx:id="modelLabel" text="Modèle: GPT-4 Vision"
-                   style="-fx-text-fill: #ecf0f1;"/>
-            <Label text="|" style="-fx-text-fill: #7f8c8d;"/>
-            <Label text="Dernière mise à jour: Aujourd'hui"
-                   style="-fx-text-fill: #bdc3c7;"/>
-        </HBox>
+        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #e0e0e0; -fx-border-width: 1 0 0 0;">
+            <!-- Barre d'outils de formatage -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="✏️ Formatage :" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                <ToggleButton fx:id="boldToggle" text="G" style="-fx-background-color: #f8f9fa; -fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-background-radius: 5; -fx-border-color: #ddd; -fx-border-width: 1;">
+                    <tooltip>
+                        <Tooltip text="Texte en gras"/>
+                    </tooltip>
+                </ToggleButton>
+                <ToggleButton fx:id="italicToggle" text="I" style="-fx-background-color: #f8f9fa; -fx-text-fill: #2c3e50; -fx-font-style: italic; -fx-background-radius: 5; -fx-border-color: #ddd; -fx-border-width: 1;">
+                    <tooltip>
+                        <Tooltip text="Texte en italique"/>
+                    </tooltip>
+                </ToggleButton>
+                <ToggleButton fx:id="underlineToggle" text="S" style="-fx-background-color: #f8f9fa; -fx-text-fill: #2c3e50; -fx-underline: true; -fx-background-radius: 5; -fx-border-color: #ddd; -fx-border-width: 1;">
+                    <tooltip>
+                        <Tooltip text="Texte souligné"/>
+                    </tooltip>
+                </ToggleButton>
+                <Separator orientation="VERTICAL" style="-fx-padding: 0 5;"/>
+                <Button text="📎" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10;"
+                        onAction="#attachFile">
+                    <tooltip>
+                        <Tooltip text="Joindre un fichier"/>
+                    </tooltip>
+                </Button>
+                <Button text="📷" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10;"
+                        onAction="#takePhoto">
+                    <tooltip>
+                        <Tooltip text="Prendre une photo"/>
+                    </tooltip>
+                </Button>
+                <Button text="🎤" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10;"
+                        onAction="#startVoiceRecording">
+                    <tooltip>
+                        <Tooltip text="Enregistrement vocal"/>
+                    </tooltip>
+                </Button>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="typingIndicator" text="" style="-fx-text-fill: #27ae60; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Suggestions de messages -->
+            <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #f8f9fa; -fx-background-radius: 15; -fx-border-color: #e0e0e0; -fx-border-width: 1;">
+                <Label text="💡 Suggestions rapides :" style="-fx-text-fill: #6A11CB; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                <Button text="Bonjour 😊" style="-fx-background-color: #e8f4fd; -fx-text-fill: #3498db; -fx-font-size: 12px; -fx-background-radius: 15; -fx-padding: 5 10;"
+                        onAction="#sendSuggestion1"/>
+                <Button text="Rendez-vous ? 📅" style="-fx-background-color: #f0e6ff; -fx-text-fill: #8B5FBF; -fx-font-size: 12px; -fx-background-radius: 15; -fx-padding: 5 10;"
+                        onAction="#sendSuggestion2"/>
+                <Button text="Merci ! 💙" style="-fx-background-color: #e8f6f3; -fx-text-fill: #27ae60; -fx-font-size: 12px; -fx-background-radius: 15; -fx-padding: 5 10;"
+                        onAction="#sendSuggestion3"/>
+                <Button text="Urgent ! 🚨" style="-fx-background-color: #fef9e7; -fx-text-fill: #f39c12; -fx-font-size: 12px; -fx-background-radius: 15; -fx-padding: 5 10;"
+                        onAction="#sendSuggestion4"/>
+                <Button text="➕" style="-fx-background-color: transparent; -fx-text-fill: #7f8c8d; -fx-font-size: 16px;"
+                        onAction="#showEmojiPicker">
+                    <tooltip>
+                        <Tooltip text="Plus de suggestions"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <!-- Zone de saisie principale -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #8B5FBF; -fx-border-width: 2; -fx-border-radius: 20;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="✍️ Votre message :" style="-fx-text-fill: #6A11CB; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="0/500 caractères" style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;"/>
+                </HBox>
+                <TextArea fx:id="messageInput"
+                          promptText="🎤 Tapez votre message ici... (Ctrl+Entrée pour envoyer)"
+                          wrapText="true"
+                          prefRowCount="3"
+                          style="-fx-background-color: #f8f9fa; -fx-border-color: #ddd; -fx-border-radius: 15; -fx-padding: 10; -fx-font-size: 14px;"/>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <HBox spacing="5">
+                        <Button text="🇫🇷" style="-fx-background-color: transparent; -fx-text-fill: #8B5FBF; -fx-font-size: 18px;"
+                                onAction="#addTunisianFlag">
+                            <tooltip>
+                                <Tooltip text="Ajouter drapeau français"/>
+                            </tooltip>
+                        </Button>
+                        <Button text="😊" style="-fx-background-color: transparent; -fx-text-fill: #f39c12; -fx-font-size: 18px;"
+                                onAction="#showEmojiPicker">
+                            <tooltip>
+                                <Tooltip text="Sélecteur d'emojis"/>
+                            </tooltip>
+                        </Button>
+                        <Button text="📋" style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-font-size: 18px;"
+                                onAction="#pasteText">
+                            <tooltip>
+                                <Tooltip text="Coller"/>
+                            </tooltip>
+                        </Button>
+                        <Button text="✂️" style="-fx-background-color: transparent; -fx-text-fill: #e74c3c; -fx-font-size: 18px;"
+                                onAction="#cutText">
+                            <tooltip>
+                                <Tooltip text="Couper"/>
+                            </tooltip>
+                        </Button>
+                        <Button text="📝" style="-fx-background-color: transparent; -fx-text-fill: #27ae60; -fx-font-size: 18px;"
+                                onAction="#checkSpelling">
+                            <tooltip>
+                                <Tooltip text="Vérifier l'orthographe"/>
+                            </tooltip>
+                        </Button>
+                        <Button text="📋" style="-fx-background-color: transparent; -fx-text-fill: #9b59b6; -fx-font-size: 18px;"
+                                onAction="#copyText">
+                            <tooltip>
+                                <Tooltip text="Copier"/>
+                            </tooltip>
+                        </Button>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Effacer" style="-fx-background-color: #f8f9fa; -fx-text-fill: #e74c3c; -fx-font-size: 13px; -fx-background-radius: 15; -fx-border-color: #e74c3c; -fx-border-width: 1.5; -fx-padding: 8 15;"
+                            onAction="#clearMessage"/>
+                    <Button fx:id="sendButton" text="🚀 Envoyer"
+                            style="-fx-background-color: linear-gradient(to right, #6A11CB, #8B5FBF); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 20; -fx-padding: 10 25;"
+                            onAction="#sendMessage"/>
+                </HBox>
+            </VBox>
+        </VBox>
     </bottom>
 
+    <!-- Pied de page -->
+    <bottom>
+        <HBox style="-fx-background-color: linear-gradient(to right, #2c3e50, #34495e); -fx-padding: 10;"
+              alignment="CENTER" spacing="15">
+            <Label text="💬 Chat Cabinet Dentaire v2.0"
+                   style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Label fx:id="messageCountLabel" text="📊 0 messages"
+                       style="-fx-text-fill: #bdc3c7; -fx-font-size: 11px;"/>
+                <Label text="•" style="-fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="connectionStatus" text="🟢 Connecté"
+                       style="-fx-text-fill: #2ecc71; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <Label text="•" style="-fx-text-fill: #7f8c8d;"/>
+                <Button text="🔔" style="-fx-background-color: transparent; -fx-text-fill: #f39c12; -fx-font-size: 14px;"
+                        onAction="#toggleNotifications">
+                    <tooltip>
+                        <Tooltip text="Notifications"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="5" alignment="CENTER">
+                <Label fx:id="timeLabel" text="🕐 00:00:00"
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;"/>
+                <Label text="|" style="-fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="dateLabel" text="📅 13/12/2025"
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;"/>
+            </HBox>
+        </HBox>
+    </bottom>
 </BorderPane>

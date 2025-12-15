@@ -8,37 +8,41 @@
 <?import javafx.scene.web.WebView?>
 
 <?import javafx.scene.Group?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <BorderPane fx:controller="com.example.cabinetdentaire.presentation.controllers.HomeController"
             xmlns:fx="http://javafx.com/fxml"
             fx:id="dashboardPane"
             stylesheets="@home.css"
-            styleClass="dashboard-container">
+            styleClass="dashboard-container"
+            prefWidth="1400" prefHeight="900">
 
     <top>
-        <HBox styleClass="dashboard-header" spacing="20" alignment="CENTER">
+        <HBox styleClass="dashboard-header" spacing="20" alignment="CENTER" prefHeight="100">
             <HBox styleClass="header-left" spacing="15" alignment="CENTER_LEFT">
-                <StackPane styleClass="logo-container">
-                    <Circle radius="25" styleClass="logo-circle"/>
-                    <Text styleClass="logo-text" text="D" />
+                <StackPane styleClass="logo-container" prefWidth="80" prefHeight="80">
+                    <ImageView fitWidth="70" fitHeight="70" preserveRatio="true">
+                        <Image url="@detalia.png" />
+                    </ImageView>
                 </StackPane>
-                <VBox spacing="2" alignment="CENTER_LEFT">
-                    <Text styleClass="header-title" text="Dental Care Pro" />
-                    <Text styleClass="header-subtitle" text="Tableau de Bord Dentaire" />
+                <VBox spacing="2" alignment="CENTER_LEFT" prefWidth="300">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Text styleClass="header-title" text="AI-DentCare" style="-fx-font-size: 24px;" />
+                        <!-- Image à côté du titre -->
+                        <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                            <Image url="@detalia.png" />
+                        </ImageView>
+                    </HBox>
+                    <Text styleClass="header-subtitle" text="Tableau de Bord Dentaire" style="-fx-font-size: 16px;" />
                 </VBox>
             </HBox>
 
             <Region HBox.hgrow="ALWAYS"/>
 
-            <HBox styleClass="header-right" spacing="15" alignment="CENTER">
-                <Button styleClass="icon-btn" fx:id="notificationBtn">
+            <HBox styleClass="header-right" spacing="15" alignment="CENTER" prefWidth="100">
+                <Button styleClass="icon-btn" fx:id="notificationBtn" prefWidth="50" prefHeight="50">
                     <graphic>
-                        <Text text="🔔" style="-fx-font-size: 18px;"/>
-                    </graphic>
-                </Button>
-
-                <Button styleClass="user-btn" text="Dr. Rached">
-                    <graphic>
-                        <Circle radius="20" styleClass="user-avatar"/>
+                        <Text text="🔔" style="-fx-font-size: 22px;"/>
                     </graphic>
                 </Button>
             </HBox>
@@ -46,205 +50,210 @@
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" styleClass="scroll-pane" vbarPolicy="AS_NEEDED">
-            <VBox spacing="20" styleClass="main-content">
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane" vbarPolicy="AS_NEEDED" prefWidth="1400" prefHeight="750">
+            <VBox spacing="25" styleClass="main-content" prefWidth="1400">
                 <padding>
-                    <Insets top="20" right="20" bottom="20" left="20"/>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
                 </padding>
 
-                <HBox spacing="20" styleClass="top-section">
-                    <VBox styleClass="model3d-container" spacing="15">
-                        <HBox alignment="CENTER_LEFT" spacing="10">
-                            <Text styleClass="section-title" text="Modèle 3D Dentaire" />
-                            <Label fx:id="viewModeLabel" text="Vue: Bouche Complète" styleClass="view-mode-label"/>
-                            <Label fx:id="renderModeLabel" text="Mode: Réel" styleClass="render-mode-label"/>
+                <HBox spacing="25" styleClass="top-section" prefHeight="550">
+                    <!-- Modèle 3D Dentaire - Fenêtre principale agrandie -->
+                    <VBox styleClass="model3d-container" spacing="20" prefWidth="900" prefHeight="550">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Text styleClass="section-title" text="Modèle 3D Dentaire" style="-fx-font-size: 22px;" />
+                            <Label fx:id="viewModeLabel" text="Vue: Bouche Complète" styleClass="view-mode-label" style="-fx-font-size: 14px;"/>
+                            <Label fx:id="renderModeLabel" text="Mode: Réel" styleClass="render-mode-label" style="-fx-font-size: 14px;"/>
                         </HBox>
 
-                        <StackPane styleClass="model3d-view" fx:id="model3dPane">
-                            <WebView fx:id="model3dWebView" prefWidth="500" prefHeight="350"/>
+                        <StackPane styleClass="model3d-view" fx:id="model3dPane" prefWidth="900" prefHeight="400">
+                            <WebView fx:id="model3dWebView" prefWidth="900" prefHeight="400"/>
                         </StackPane>
 
-                        <GridPane styleClass="advanced-controls-grid" hgap="10" vgap="10">
-                            <Label text="Rotation:" styleClass="control-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <HBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
-                                <Button styleClass="control-btn-small" text="Auto" onAction="#toggleAutoRotation" fx:id="autoRotateBtn"/>
-                                <Button styleClass="control-btn-small" text="Arrêter" onAction="#stopRotation" fx:id="stopRotationBtn"/>
-                                <Button styleClass="control-btn-small" text="Reset" onAction="#resetView" fx:id="resetRotationBtn"/>
+                        <GridPane styleClass="advanced-controls-grid" hgap="15" vgap="15" prefWidth="900">
+                            <!-- Contrôles restent les mêmes -->
+                            <Label text="Rotation:" styleClass="control-label" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 15px;"/>
+                            <HBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Button styleClass="control-btn-small" text="Auto" onAction="#toggleAutoRotation" fx:id="autoRotateBtn" prefWidth="80" prefHeight="35"/>
+                                <Button styleClass="control-btn-small" text="Arrêter" onAction="#stopRotation" fx:id="stopRotationBtn" prefWidth="80" prefHeight="35"/>
+                                <Button styleClass="control-btn-small" text="Reset" onAction="#resetView" fx:id="resetRotationBtn" prefWidth="80" prefHeight="35"/>
                             </HBox>
 
-                            <Label text="Zoom:" styleClass="control-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="1">
-                                <Button styleClass="icon-btn-small" onAction="#zoomOut" text="−"/>
-                                <Slider fx:id="zoomSlider" min="30" max="200" value="100" showTickMarks="true" showTickLabels="false" majorTickUnit="50" minorTickCount="4" styleClass="zoom-control-slider"/>
-                                <Button styleClass="icon-btn-small" onAction="#zoomIn" text="+"/>
-                                <Label fx:id="zoomValueLabel" text="100%" styleClass="value-label"/>
+                            <Label text="Zoom:" styleClass="control-label" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 15px;"/>
+                            <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                <Button styleClass="icon-btn-small" onAction="#zoomOut" text="−" prefWidth="40" prefHeight="40"/>
+                                <Slider fx:id="zoomSlider" min="30" max="200" value="100" showTickMarks="true" showTickLabels="false" majorTickUnit="50" minorTickCount="4" styleClass="zoom-control-slider" prefWidth="250"/>
+                                <Button styleClass="icon-btn-small" onAction="#zoomIn" text="+" prefWidth="40" prefHeight="40"/>
+                                <Label fx:id="zoomValueLabel" text="100%" styleClass="value-label" style="-fx-font-size: 15px;"/>
                             </HBox>
 
-                            <Label text="Vue:" styleClass="control-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                            <HBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="1">
-                                <ToggleButton text="Complète" styleClass="view-toggle-btn" fx:id="fullViewBtn" selected="true" onAction="#setFullView"/>
-                                <ToggleButton text="Supérieure" styleClass="view-toggle-btn" fx:id="upperViewBtn" onAction="#setUpperView"/>
-                                <ToggleButton text="Inférieure" styleClass="view-toggle-btn" fx:id="lowerViewBtn" onAction="#setLowerView"/>
-                                <ToggleButton text="Explosée" styleClass="view-toggle-btn" fx:id="explodedViewBtn" onAction="#setExplodedView"/>
+                            <Label text="Vue:" styleClass="control-label" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-size: 15px;"/>
+                            <HBox spacing="8" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                <ToggleButton text="Complète" styleClass="view-toggle-btn" fx:id="fullViewBtn" selected="true" onAction="#setFullView" prefWidth="100" prefHeight="35"/>
+                                <ToggleButton text="Supérieure" styleClass="view-toggle-btn" fx:id="upperViewBtn" onAction="#setUpperView" prefWidth="100" prefHeight="35"/>
+                                <ToggleButton text="Inférieure" styleClass="view-toggle-btn" fx:id="lowerViewBtn" onAction="#setLowerView" prefWidth="100" prefHeight="35"/>
+                                <ToggleButton text="Explosée" styleClass="view-toggle-btn" fx:id="explodedViewBtn" onAction="#setExplodedView" prefWidth="100" prefHeight="35"/>
                             </HBox>
 
-                            <Label text="Affichage:" styleClass="control-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="3" GridPane.columnIndex="1">
-                                <ToggleButton fx:id="wireframeToggle" text="Fil de Fer" styleClass="toggle-btn-small" onAction="#toggleWireframe"/>
-                                <Label text="Opacité:" styleClass="sub-control-label"/>
-                                <Slider fx:id="opacitySlider" min="10" max="100" value="80" showTickMarks="false" styleClass="small-slider"/>
-                                <Label fx:id="opacityValueLabel" text="80%" styleClass="value-label"/>
+                            <Label text="Affichage:" styleClass="control-label" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-size: 15px;"/>
+                            <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                <ToggleButton fx:id="wireframeToggle" text="Fil de Fer" styleClass="toggle-btn-small" onAction="#toggleWireframe" prefWidth="100" prefHeight="35"/>
+                                <Label text="Opacité:" styleClass="sub-control-label" style="-fx-font-size: 14px;"/>
+                                <Slider fx:id="opacitySlider" min="10" max="100" value="80" showTickMarks="false" styleClass="small-slider" prefWidth="150"/>
+                                <Label fx:id="opacityValueLabel" text="80%" styleClass="value-label" style="-fx-font-size: 15px;"/>
                             </HBox>
 
-                            <Label text="Couleur:" styleClass="control-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                            <HBox spacing="5" GridPane.rowIndex="4" GridPane.columnIndex="1">
-                                <Button styleClass="color-btn" fx:id="colorBtnBlue" onAction="#setColorBlue">
+                            <Label text="Couleur:" styleClass="control-label" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-size: 15px;"/>
+                            <HBox spacing="8" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                <Button styleClass="color-btn" fx:id="colorBtnBlue" onAction="#setColorBlue" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#2196F3"/>
+                                        <Circle radius="12" fill="#2196F3"/>
                                     </graphic>
                                 </Button>
-                                <Button styleClass="color-btn" fx:id="colorBtnGreen" onAction="#setColorGreen">
+                                <Button styleClass="color-btn" fx:id="colorBtnGreen" onAction="#setColorGreen" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#00C853"/>
+                                        <Circle radius="12" fill="#00C853"/>
                                     </graphic>
                                 </Button>
-                                <Button styleClass="color-btn" fx:id="colorBtnPink" onAction="#setColorPink">
+                                <Button styleClass="color-btn" fx:id="colorBtnPink" onAction="#setColorPink" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#FF4081"/>
+                                        <Circle radius="12" fill="#FF4081"/>
                                     </graphic>
                                 </Button>
-                                <Button styleClass="color-btn" fx:id="colorBtnPurple" onAction="#setColorPurple">
+                                <Button styleClass="color-btn" fx:id="colorBtnPurple" onAction="#setColorPurple" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#8A2BE2"/>
+                                        <Circle radius="12" fill="#8A2BE2"/>
                                     </graphic>
                                 </Button>
-                                <Button styleClass="color-btn" fx:id="colorBtnOrange" onAction="#setColorOrange">
+                                <Button styleClass="color-btn" fx:id="colorBtnOrange" onAction="#setColorOrange" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#FF9800"/>
+                                        <Circle radius="12" fill="#FF9800"/>
                                     </graphic>
                                 </Button>
-                                <Button styleClass="color-btn" fx:id="colorBtnCyan" onAction="#setColorCyan">
+                                <Button styleClass="color-btn" fx:id="colorBtnCyan" onAction="#setColorCyan" prefWidth="45" prefHeight="45">
                                     <graphic>
-                                        <Circle radius="8" fill="#00BCD4"/>
+                                        <Circle radius="12" fill="#00BCD4"/>
                                     </graphic>
                                 </Button>
                             </HBox>
                         </GridPane>
 
-                        <HBox spacing="15" alignment="CENTER">
-                            <GridPane styleClass="model-stats-grid" hgap="10" vgap="5">
-                                <Label text="Triangles:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                <Label fx:id="triangleCountLabel" text="15,600" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                                <Label text="Vertices:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                <Label fx:id="vertexCountLabel" text="23,400" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                                <Label text="FPS:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
-                                <Label fx:id="fpsLabel" text="60" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
-                                <Label text="Mémoire:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-                                <Label fx:id="memoryLabel" text="128 MB" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                        <HBox spacing="20" alignment="CENTER" prefWidth="900">
+                            <GridPane styleClass="model-stats-grid" hgap="15" vgap="8">
+                                <Label text="Triangles:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="triangleCountLabel" text="15,600" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-size: 14px;"/>
+                                <Label text="Vertices:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="vertexCountLabel" text="23,400" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-size: 14px;"/>
+                                <Label text="FPS:" styleClass="model-stat-label" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="fpsLabel" text="60" styleClass="model-stat-value" GridPane.rowIndex="0" GridPane.columnIndex="3" style="-fx-font-size: 14px;"/>
+                                <Label text="Mémoire:" styleClass="model-stat-label" GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="memoryLabel" text="128 MB" styleClass="model-stat-value" GridPane.rowIndex="1" GridPane.columnIndex="3" style="-fx-font-size: 14px;"/>
                             </GridPane>
 
                             <Region HBox.hgrow="ALWAYS"/>
 
-                            <HBox spacing="10" alignment="CENTER_RIGHT">
-                                <Button styleClass="action-btn-secondary" text="Capture 📸" onAction="#takeScreenshot" fx:id="screenshotBtn"/>
-                                <Button styleClass="action-btn-secondary" text="Plein Écran ⛶" onAction="#toggleFullscreen" fx:id="fullscreenBtn"/>
-                                <Button styleClass="action-btn-secondary" text="Réinitialiser 🔄" onAction="#resetAll" fx:id="resetAllBtn"/>
+                            <HBox spacing="15" alignment="CENTER_RIGHT">
+                                <Button styleClass="action-btn-secondary" text="Plein Écran ⛶" onAction="#toggleFullscreen" fx:id="fullscreenBtn" prefWidth="150" prefHeight="40"/>
+                                <Button styleClass="action-btn-secondary" text="Réinitialiser 🔄" onAction="#resetAll" fx:id="resetAllBtn" prefWidth="150" prefHeight="40"/>
                             </HBox>
                         </HBox>
                     </VBox>
 
-                    <VBox spacing="15" styleClass="right-side-container">
-                        <VBox styleClass="cube3d-window" spacing="10">
-                            <Text styleClass="section-title" text="Cube 3D Tournant" />
+                    <!-- Colonne de droite - Fenêtres agrandies -->
+                    <VBox spacing="25" styleClass="right-side-container" prefWidth="450" prefHeight="550">
+                        <!-- Modèle Welcom 3D - Fenêtre agrandie -->
+                        <VBox styleClass="cube3d-window" spacing="15" prefWidth="450" prefHeight="350">
+                            <Text styleClass="section-title" text="  Welcom  " style="-fx-font-size: 27px;" />
 
-                            <StackPane styleClass="cube3d-view-container">
-                                <Rectangle width="250" height="180" styleClass="cube3d-window-bg"/>
-                                <StackPane styleClass="cube3d-main-container" fx:id="cube3dContainer">
+                            <StackPane styleClass="cube3d-view-container" prefWidth="450" prefHeight="250">
+                                <Rectangle width="450" height="250" styleClass="cube3d-window-bg"/>
+                                <StackPane styleClass="cube3d-main-container" fx:id="cube3dContainer" prefWidth="450" prefHeight="250">
                                     <Group fx:id="cubeGroup">
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-back" fx:id="cubeBack"/>
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-front" fx:id="cubeFront"/>
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-left" fx:id="cubeLeft"/>
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-right" fx:id="cubeRight"/>
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-top" fx:id="cubeTop"/>
-                                        <Rectangle width="60" height="60" styleClass="cube-face cube-bottom" fx:id="cubeBottom"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-back" fx:id="cubeBack"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-front" fx:id="cubeFront"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-left" fx:id="cubeLeft"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-right" fx:id="cubeRight"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-top" fx:id="cubeTop"/>
+                                        <Rectangle width="100" height="100" styleClass="cube-face cube-bottom" fx:id="cubeBottom"/>
                                     </Group>
                                 </StackPane>
                             </StackPane>
 
-                            <HBox spacing="10" alignment="CENTER" styleClass="cube-controls">
-                                <Button styleClass="cube-control-btn" text="▶️" onAction="#toggleCubeRotation" fx:id="cubeToggleBtn"/>
-                                <Button styleClass="cube-control-btn" text="🔄" onAction="#resetCube" fx:id="cubeResetBtn"/>
-                                <Button styleClass="cube-control-btn" text="🎨" onAction="#changeCubeColor" fx:id="cubeColorBtn"/>
-                                <Button styleClass="cube-control-btn" text="🌐" onAction="#toggleRotationAxis" fx:id="axisToggleBtn"/>
+                            <HBox spacing="15" alignment="CENTER" styleClass="cube-controls" prefWidth="450">
+                                <Button styleClass="cube-control-btn" text="▶️" onAction="#toggleCubeRotation" fx:id="cubeToggleBtn" prefWidth="60" prefHeight="40"/>
+                                <Button styleClass="cube-control-btn" text="🔄" onAction="#resetCube" fx:id="cubeResetBtn" prefWidth="60" prefHeight="40"/>
+                                <Button styleClass="cube-control-btn" text="🎨" onAction="#changeCubeColor" fx:id="cubeColorBtn" prefWidth="60" prefHeight="40"/>
+                                <Button styleClass="cube-control-btn" text="🌐" onAction="#toggleRotationAxis" fx:id="axisToggleBtn" prefWidth="60" prefHeight="40"/>
                             </HBox>
 
-                            <GridPane styleClass="cube-info-grid" hgap="10" vgap="5">
-                                <Label text="Rotation:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                <Label fx:id="cubeRotationLabel" text="3D Active (XYZ)" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <GridPane styleClass="cube-info-grid" hgap="15" vgap="8" prefWidth="450">
+                                <Label text="Rotation:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="cubeRotationLabel" text="3D Active (XYZ)" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-size: 14px;"/>
 
-                                <Label text="Couleur:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                <Label fx:id="cubeColorLabel" text="Violet" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Couleur:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="cubeColorLabel" text="Violet" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-size: 14px;"/>
 
-                                <Label text="FPS:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
-                                <Label fx:id="cubeFpsLabel" text="60" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                <Label text="FPS:" styleClass="cube-info-label" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="cubeFpsLabel" text="60" styleClass="cube-info-value" GridPane.rowIndex="0" GridPane.columnIndex="3" style="-fx-font-size: 14px;"/>
 
-                                <Label text="Mode:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-                                <Label fx:id="cubeModeLabel" text="3D Multi-Axes" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                <Label text="Mode:" styleClass="cube-info-label" GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-font-size: 14px;"/>
+                                <Label fx:id="cubeModeLabel" text="3D Multi-Axes" styleClass="cube-info-value" GridPane.rowIndex="1" GridPane.columnIndex="3" style="-fx-font-size: 14px;"/>
                             </GridPane>
                         </VBox>
 
-                        <GridPane styleClass="stats-grid" hgap="15" vgap="15">
-                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="0" spacing="5">
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <Circle radius="20" styleClass="stat-icon patients-icon"/>
-                                    <VBox spacing="2">
-                                        <Text styleClass="stat-value" text="156" fx:id="statValue1"/>
-                                        <Text styleClass="stat-label" text="Consultations Totales" />
+                        <!-- Statistiques - Fenêtres agrandies -->
+                        <GridPane styleClass="stats-grid" hgap="20" vgap="20" prefWidth="450" prefHeight="180">
+                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="0" spacing="8" prefWidth="200" prefHeight="80">
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Circle radius="25" styleClass="stat-icon patients-icon"/>
+                                    <VBox spacing="3">
+                                        <Text styleClass="stat-value" text="156" fx:id="statValue1" style="-fx-font-size: 22px;"/>
+                                        <Text styleClass="stat-label" text="Consultations Totales" style="-fx-font-size: 13px;" />
                                     </VBox>
                                 </HBox>
-                                <Text styleClass="stat-trend positive" text="↑ 13% ce mois" />
+                                <Text styleClass="stat-trend positive" text="↑ 13% ce mois" style="-fx-font-size: 13px;" />
                             </VBox>
 
-                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="5">
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <Circle radius="20" styleClass="stat-icon treatments-icon"/>
-                                    <VBox spacing="2">
-                                        <Text styleClass="stat-value" text="48" fx:id="statValue2"/>
-                                        <Text styleClass="stat-label" text="Traitements" />
+                            <VBox styleClass="stat-card" GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="8" prefWidth="200" prefHeight="80">
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Circle radius="25" styleClass="stat-icon treatments-icon"/>
+                                    <VBox spacing="3">
+                                        <Text styleClass="stat-value" text="48" fx:id="statValue2" style="-fx-font-size: 22px;"/>
+                                        <Text styleClass="stat-label" text="Traitements" style="-fx-font-size: 13px;" />
                                     </VBox>
                                 </HBox>
-                                <Text styleClass="stat-trend positive" text="↑ 8% ce mois" />
+                                <Text styleClass="stat-trend positive" text="↑ 8% ce mois" style="-fx-font-size: 13px;" />
                             </VBox>
 
-                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="5">
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <Circle radius="20" styleClass="stat-icon active-patients-icon"/>
-                                    <VBox spacing="2">
-                                        <Text styleClass="stat-value" text="23" fx:id="statValue3"/>
-                                        <Text styleClass="stat-label" text="Patients Actifs" />
+                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="8" prefWidth="200" prefHeight="80">
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Circle radius="25" styleClass="stat-icon active-patients-icon"/>
+                                    <VBox spacing="3">
+                                        <Text styleClass="stat-value" text="23" fx:id="statValue3" style="-fx-font-size: 22px;"/>
+                                        <Text styleClass="stat-label" text="Patients Actifs" style="-fx-font-size: 13px;" />
                                     </VBox>
                                 </HBox>
-                                <Text styleClass="stat-trend positive" text="↑ 5% ce mois" />
+                                <Text styleClass="stat-trend positive" text="↑ 5% ce mois" style="-fx-font-size: 13px;" />
                             </VBox>
 
-                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="5">
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <Circle radius="20" styleClass="stat-icon reminders-icon"/>
-                                    <VBox spacing="2">
-                                        <Text styleClass="stat-value" text="12" fx:id="statValue4"/>
-                                        <Text styleClass="stat-label" text="Rappels" />
+                            <VBox styleClass="stat-card" GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="8" prefWidth="200" prefHeight="80">
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Circle radius="25" styleClass="stat-icon reminders-icon"/>
+                                    <VBox spacing="3">
+                                        <Text styleClass="stat-value" text="12" fx:id="statValue4" style="-fx-font-size: 22px;"/>
+                                        <Text styleClass="stat-label" text="Rappels" style="-fx-font-size: 13px;" />
                                     </VBox>
                                 </HBox>
-                                <Text styleClass="stat-trend warning" text="1 à planifier" />
+                                <Text styleClass="stat-trend warning" text="1 à planifier" style="-fx-font-size: 13px;" />
                             </VBox>
                         </GridPane>
                     </VBox>
                 </HBox>
 
-                <HBox spacing="20" styleClass="bottom-section">
-                    <VBox styleClass="chart-container" spacing="10">
-                        <Text styleClass="section-title" text="Tendance des Consultations" />
-                        <LineChart fx:id="consultationChart" styleClass="trend-chart" prefHeight="250">
+                <!-- Section graphique - Fenêtre agrandie -->
+                <HBox spacing="25" styleClass="bottom-section" prefHeight="300">
+                    <VBox styleClass="chart-container" spacing="15" prefWidth="1350">
+                        <Text styleClass="section-title" text="Tendance des Consultations" style="-fx-font-size: 22px;" />
+                        <LineChart fx:id="consultationChart" styleClass="trend-chart" prefWidth="1350" prefHeight="250">
                             <xAxis>
                                 <CategoryAxis label="Mois" />
                             </xAxis>
@@ -253,74 +262,28 @@
                             </yAxis>
                         </LineChart>
                     </VBox>
-
-                    <VBox styleClass="notifications-container" spacing="10">
-                        <Text styleClass="section-title" text="Notifications Récentes" />
-                        <VBox styleClass="notifications-list" spacing="8">
-                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
-                                <Circle radius="5" styleClass="notification-indicator new"/>
-                                <VBox spacing="2">
-                                    <Text styleClass="notification-title" text="Paiement Reçu ✓" />
-                                    <Text styleClass="notification-desc" text="Votre paiement a été traité avec succès." />
-                                    <Text styleClass="notification-time" text="10/07/2024 - 14:30" />
-                                </VBox>
-                            </HBox>
-
-                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
-                                <Circle radius="5" styleClass="notification-indicator info"/>
-                                <VBox spacing="2">
-                                    <Text styleClass="notification-title" text="Mise à Jour Système" />
-                                    <Text styleClass="notification-desc" text="Correctifs de sécurité appliqués." />
-                                    <Text styleClass="notification-time" text="10/07/2024 - 11:15" />
-                                </VBox>
-                            </HBox>
-
-                            <HBox styleClass="notification-item" spacing="10" alignment="CENTER_LEFT">
-                                <Circle radius="5" styleClass="notification-indicator warning"/>
-                                <VBox spacing="2">
-                                    <Text styleClass="notification-title" text="Rappel Rendez-vous" />
-                                    <Text styleClass="notification-desc" text="M. Dupont à 15h00 demain." />
-                                    <Text styleClass="notification-time" text="09/07/2024 - 16:45" />
-                                </VBox>
-                            </HBox>
-                        </VBox>
-                    </VBox>
                 </HBox>
 
-                <HBox spacing="20" styleClass="actions-section">
-                    <VBox styleClass="distribution-container" spacing="10">
-                        <Text styleClass="section-title" text="Distribution des Statuts" />
-                        <PieChart fx:id="statusChart" styleClass="distribution-chart" prefHeight="250"/>
-                    </VBox>
-
-                    <VBox styleClass="quick-actions" spacing="10">
-                        <Text styleClass="section-title" text="Actions Rapides" />
-                        <Button styleClass="action-btn primary" text="📅 Nouveau Rendez-vous"/>
-                        <Button styleClass="action-btn secondary" text="👤 Nouveau Patient"/>
-                        <Button styleClass="action-btn tertiary" text="💰 Gérer Paiements"/>
-                        <Button styleClass="action-btn" text="📊 Générer Rapport"/>
-                    </VBox>
-                </HBox>
             </VBox>
         </ScrollPane>
     </center>
 
     <bottom>
-        <HBox styleClass="status-bar" spacing="20" alignment="CENTER">
+        <HBox styleClass="status-bar" spacing="25" alignment="CENTER" prefHeight="50">
             <padding>
-                <Insets top="10" right="25" bottom="10" left="25"/>
+                <Insets top="15" right="30" bottom="15" left="30"/>
             </padding>
 
-            <Text styleClass="status-text" text="Dental Care Pro v2.1 | Cube 3D Tournant Actif" />
+            <Text styleClass="status-text" text="AI-DentCare v2.1 |   Welcom " style="-fx-font-size: 16px;" />
             <Region HBox.hgrow="ALWAYS"/>
 
-            <HBox spacing="10" alignment="CENTER">
-                <Circle radius="4" fill="#00C853" styleClass="status-indicator"/>
-                <Label fx:id="rotationStatusText" styleClass="status-text" text="Cube: Rotation Multi-Axes"/>
-                <Text styleClass="status-text" text="|" />
-                <Label fx:id="fpsStatusText" styleClass="status-text" text="FPS: 60"/>
-                <Text styleClass="status-text" text="|" />
-                <Label fx:id="triangleStatusText" styleClass="status-text" text="Transparence: 60%"/>
+            <HBox spacing="15" alignment="CENTER">
+                <Circle radius="6" fill="#00C853" styleClass="status-indicator"/>
+                <Label fx:id="rotationStatusText" styleClass="status-text" text="Occlusion: Simulation 3D" style="-fx-font-size: 14px;"/>
+                <Text styleClass="status-text" text="|" style="-fx-font-size: 14px;" />
+                <Label fx:id="fpsStatusText" styleClass="status-text" text="FPS: 60" style="-fx-font-size: 14px;"/>
+                <Text styleClass="status-text" text="|" style="-fx-font-size: 14px;" />
+                <Label fx:id="triangleStatusText" styleClass="status-text" text="Transparence: 60%" style="-fx-font-size: 14px;"/>
             </HBox>
 
             <Region HBox.hgrow="ALWAYS"/>
