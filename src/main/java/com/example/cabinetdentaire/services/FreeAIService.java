@@ -29,7 +29,8 @@ public class FreeAIService {
 
     private static final String OPENROUTER_API_KEY = "free";
     private static final String OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-    private static final String GEMINI_API_KEY = "AIzaSyAIY4ME-0DsWOMZt3D-FkVJKB9xBltNxfw";
+    // Clé lue depuis l'environnement : ne jamais écrire une clé API dans le code.
+    private static final String GEMINI_API_KEY = System.getenv().getOrDefault("GEMINI_API_KEY", "");
 
     // Modèles gratuits disponibles
     public enum FreeModel {

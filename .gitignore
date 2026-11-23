@@ -36,3 +36,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Projet ###
+.idea/
+*.db
+*.env
+.env
+dependency-reduced-pom.xml
